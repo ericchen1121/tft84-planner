@@ -2312,6 +2312,7 @@ function renderSolverLabels(){
  $('sona-position-note').hidden=!sona;
  $('min-five-field').hidden=!sona;
  $('max-low-field').hidden=!sona;
+ for(const id of ['min_five_cost','max_low_cost'])$(id).disabled=!sona;
  for(const id of ['min_frontline','min_backline_target_cost'])$(id).disabled=sona;
  const featureSlot=$(sona?'sona-feature-slot':'sona-feature-advanced'),feature=$('sona-feature-control');
  if(feature.parentElement!==featureSlot)featureSlot.append(feature);
