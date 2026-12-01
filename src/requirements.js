@@ -34,7 +34,7 @@ function renderChampionRules(only){
  const roster=[...DATA.units].sort(compareChampionOptions);
  for(const [index,prefix] of championRulePrefixes.entries()){
   if(only&&only!==prefix)continue;
-  const selected=state.championRules[index],other=state.championRules[1-index],fixed=state.defaults.required_unit_ids;
+  const selected=state.championRules[index],other=state.championRules[1-index],fixed=lockedChampionIds();
   const query=$(prefix+'-query').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const grid=$(prefix+'-options'),list=$(prefix+'-list'),scroll=grid.scrollTop;
   grid.replaceChildren();list.replaceChildren();
@@ -63,7 +63,7 @@ function renderChampionRules(only){
   }
   grid.scrollTop=scroll;
   if(!grid.children.length)grid.append(el('p','field-hint',t('No matching champions.')));
-  $(prefix+'-count').textContent=t('{n} champions selected',{n:selected.size+(index===0?fixed.length:0)});
+  $(prefix+'-count').textContent=t('{n} champions selected',{n:index===0?new Set([...selected,...fixed]).size:selected.size});
   $(prefix+'-clear').disabled=!selected.size;
  }
 }

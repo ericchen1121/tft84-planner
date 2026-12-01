@@ -310,7 +310,7 @@ html[lang="zh-Hant"] .eyebrow,html[lang="zh-Hant"] .stat-card small{letter-spaci
   <div class="workspace">
     <section id="desktop-criteria" class="criteria panel" aria-labelledby="criteria-title">
       <div class="panel-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2 id="criteria-title">Search criteria</h2></div><div class="desktop-panel-actions"><button id="reset" class="text-button muted">Reset</button><button id="desktop-toggle-criteria" type="button" class="outline-button desktop-toggle" aria-controls="criteria-form" aria-expanded="true">Hide criteria</button></div></div>
-      <form id="criteria-form"><p id="sona-rules" class="field-hint" hidden>10 population · Sona and Smeech required · At least 3 Collab</p><p id="sona-position-note" class="field-hint" hidden>No frontline or four-cost backline minimum.</p><div id="sona-feature-slot" hidden></div><div class="criteria-basic"><div class="population-field"><label class="field-title" for="population">Team population <span>Total slots</span></label><div class="stepper large-stepper"><button type="button" data-step="population:-1" aria-label="Decrease population">−</button><input id="population" name="population" type="number" min="1" max="16" value="8"><span>slots</span><button type="button" data-step="population:1" aria-label="Increase population">+</button></div>
+      <form id="criteria-form"><p id="sona-rules" class="field-hint" hidden>10 population · Sona and Smeech required · At least 3 Collab</p><p id="sona-position-note" class="field-hint" hidden>No frontline or four-cost backline minimum.</p><div id="sona-feature-slot" hidden><label id="sona-rakan-option" class="toggle-line"><span>Require Rakan<small>Always include Rakan alongside Sona and Smeech.</small></span><input id="require_rakan" name="require_rakan" type="checkbox" disabled><span class="switch" aria-hidden="true"></span></label></div><div class="criteria-basic"><div class="population-field"><label class="field-title" for="population">Team population <span>Total slots</span></label><div class="stepper large-stepper"><button type="button" data-step="population:-1" aria-label="Decrease population">−</button><input id="population" name="population" type="number" min="1" max="16" value="8"><span>slots</span><button type="button" data-step="population:1" aria-label="Increase population">+</button></div>
         </div><div class="field-pair cost-fields"><div class="target-cost-field"><label class="field-title" for="min_target_cost"><i class="cost-dot cost-4" id="target-cost-dot"></i><span id="target-cost-min-label">4-cost minimum</span></label><input id="min_target_cost" name="min_target_cost" type="number" min="0" max="16" value="4"></div><div id="min-five-field" hidden><label class="field-title" for="min_five_cost"><i class="cost-dot cost-5"></i>5-cost minimum</label><input id="min_five_cost" name="min_five_cost" type="number" min="0" max="16" value="0"></div><div id="max-low-field" hidden><label class="field-title" for="max_low_cost">3-cost or lower maximum</label><input id="max_low_cost" name="max_low_cost" type="number" min="0" max="8" value="4"></div><div><label class="field-title" for="max_five_cost"><i class="cost-dot cost-5"></i>5-cost maximum</label><input id="max_five_cost" name="max_five_cost" type="number" min="0" max="16" value="1"></div></div>
         
         <div id="max-four-field" hidden><label class="field-title" for="max_four_cost"><i class="cost-dot cost-4"></i>4-cost maximum</label><input id="max_four_cost" name="max_four_cost" type="number" min="0" max="16" value="16"></div><div><div id="synergy-score-field"><label class="field-title" for="min_trait_score">Minimum synergy score <output id="score-output">16</output></label><input id="min_trait_score" name="min_trait_score" type="range" min="0" max="30" value="16"><div class="range-labels"><span>0</span><span>30</span></div><p class="field-hint">The default score uses the highest reached trait tier.</p></div><div id="smeech-rule" hidden><strong class="field-title" id="smeech-minimum"></strong><p class="field-hint">Two K/DA champions activate one trait.</p></div>
@@ -438,10 +438,12 @@ const LOW_COST_RULES={
   1:{population:6,min_frontline:2,max_five_cost:0}
 };
 
+export const SONA_RAKAN_ID='u91';
+
 export function solverDefaults(cost=4){
   if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:16,max_low_cost:4,
     min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
-    required_unit_ids:['u93','u92']};
+    required_unit_ids:['u93','u92'],exclude_unit_ids:['u71','u72','u75','u79','u85'],require_rakan:false};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
   const rules=LOW_COST_RULES[cost];
@@ -582,7 +584,7 @@ export function prepare(data, settings={}) {
     return {...u,index,group:groupIds.get(group),front,four,target,five:+(u.cost===5),low:+(u.cost<=3),
       carry:+(target&&isBacklineCarry(u,c)),
       ts,traitMass:ts.reduce((sum,t)=>sum+(thresholds[t]?weights[t]:0),0)};
-  }).filter(u=>!excluded.has(u.id)&&(c.include_seven_cost||u.cost!==7))
+  }).filter(u=>!excluded.has(u.id)&&(c.include_seven_cost||u.cost!==7||(c.mode==='sona'&&requiredUnits.has(u.id))))
     .sort((a,b)=>Number(requiredUnits.has(b.id))-Number(requiredUnits.has(a.id))||b.carry-a.carry||(b.target*b.front)-(a.target*a.front)||b.front-a.front||b.ts.length-a.ts.length||a.index-b.index);
   const initialScore=data.traits.reduce((s,_,i)=>s+points[i*stride+bonuses[i]],0);
   const initialMass=data.traits.reduce((s,_,i)=>s+(thresholds[i]?bonuses[i]:0),0);
@@ -1181,10 +1183,12 @@ const LOW_COST_RULES={
   1:{population:6,min_frontline:2,max_five_cost:0}
 };
 
+const SONA_RAKAN_ID='u91';
+
 function solverDefaults(cost=4){
   if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:16,max_low_cost:4,
     min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
-    required_unit_ids:['u93','u92']};
+    required_unit_ids:['u93','u92'],exclude_unit_ids:['u71','u72','u75','u79','u85'],require_rakan:false};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
   const rules=LOW_COST_RULES[cost];
@@ -1325,7 +1329,7 @@ function prepare(data, settings={}) {
     return {...u,index,group:groupIds.get(group),front,four,target,five:+(u.cost===5),low:+(u.cost<=3),
       carry:+(target&&isBacklineCarry(u,c)),
       ts,traitMass:ts.reduce((sum,t)=>sum+(thresholds[t]?weights[t]:0),0)};
-  }).filter(u=>!excluded.has(u.id)&&(c.include_seven_cost||u.cost!==7))
+  }).filter(u=>!excluded.has(u.id)&&(c.include_seven_cost||u.cost!==7||(c.mode==='sona'&&requiredUnits.has(u.id))))
     .sort((a,b)=>Number(requiredUnits.has(b.id))-Number(requiredUnits.has(a.id))||b.carry-a.carry||(b.target*b.front)-(a.target*a.front)||b.front-a.front||b.ts.length-a.ts.length||a.index-b.index);
   const initialScore=data.traits.reduce((s,_,i)=>s+points[i*stride+bonuses[i]],0);
   const initialMass=data.traits.reduce((s,_,i)=>s+(thresholds[i]?bonuses[i]:0),0);
@@ -1550,6 +1554,8 @@ const UI_ZH=Object.freeze({
   'A required champion is excluded from the pool.':'必選棋子已從棋池排除。',
   'Try a lower score or adjust the champion and trait requirements.':'可降低羈絆分數，或調整棋子和羈絆條件。',
   'Required by this solver':'此求解器固定必選',
+  'Require Rakan':'必須上場銳空',
+  'Always include Rakan alongside Sona and Smeech.':'每套陣容都會上場索娜、斯米奇與銳空。',
   '10 population · Sona and Smeech required · At least 3 Collab':'10 人口 · 必須上場索娜與斯米奇 · 至少 3 合作',
   'Select this match’s Collab group first.':'請先選擇本局合作組合。',
   'Select this match’s Collab group and search.':'選擇本局合作組合後即可搜尋。',
@@ -2166,7 +2172,7 @@ function renderChampionRules(only){
  const roster=[...DATA.units].sort(compareChampionOptions);
  for(const [index,prefix] of championRulePrefixes.entries()){
   if(only&&only!==prefix)continue;
-  const selected=state.championRules[index],other=state.championRules[1-index],fixed=state.defaults.required_unit_ids;
+  const selected=state.championRules[index],other=state.championRules[1-index],fixed=lockedChampionIds();
   const query=$(prefix+'-query').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const grid=$(prefix+'-options'),list=$(prefix+'-list'),scroll=grid.scrollTop;
   grid.replaceChildren();list.replaceChildren();
@@ -2195,7 +2201,7 @@ function renderChampionRules(only){
   }
   grid.scrollTop=scroll;
   if(!grid.children.length)grid.append(el('p','field-hint',t('No matching champions.')));
-  $(prefix+'-count').textContent=t('{n} champions selected',{n:selected.size+(index===0?fixed.length:0)});
+  $(prefix+'-count').textContent=t('{n} champions selected',{n:index===0?new Set([...selected,...fixed]).size:selected.size});
   $(prefix+'-clear').disabled=!selected.size;
  }
 }
@@ -2234,13 +2240,13 @@ const rarity={1:'#8594aa',2:'#6fd6a6',3:'#78a7ff',4:'#b49aff',5:'#e4c17f',7:'#ef
 const solverStates=Object.fromEntries(Object.entries(SOLVER_VIEWS).map(([view,cost])=>{
  const defaults=solverDefaults(cost);
  return [view,{defaults,config:{...defaults},records:[],filtered:[],page:0,pageSize:12,
-  excluded:new Set(),championRules:[new Set(),new Set()],extras:{},bonuses:{},required:{},requiredMode:'at_least',workers:[],
+  excluded:new Set(),championRules:[new Set(),new Set(defaults.exclude_unit_ids)],extras:{},bonuses:{},required:{},requiredMode:'at_least',workers:[],
   running:false,status:'LOADING',searchId:0,preset:null,dirty:false,elapsed:''}];
 }));
 let state=solverStates.solver,initialPickers;
 const appUI={view:'solver',infoUnit:null,collabGroup:null,collabFilters:['','']};
 const criteriaNumbers=['population','min_target_cost','max_four_cost','max_low_cost','min_five_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_target_cost','max_seconds'];
-const criteriaChoices=['include_unique_traits','include_seven_cost','score_mode','sona_feature_trait'];
+const criteriaChoices=['include_unique_traits','include_seven_cost','score_mode','sona_feature_trait','require_rakan'];
 const solverPickers=['result-query','champion-filter','score-filter','sort','required-query','must-unit-query','ban-unit-query','pool-query','extra-unit','extra-trait','emblem-trait'];
 const baseMembership=DATA.traits.map(t=>DATA.units.filter(u=>u.traits.includes(t.name)).length);
 const traitByName=new Map(DATA.traits.map((t,i)=>[t.name,{...t,index:i,unique:baseMembership[i]===1}]));
@@ -2255,6 +2261,10 @@ function renderSearchStatus(){
 function setStatus(text,kind='',solver=state){solver.statusBuilder=typeof text==='function'?text:()=>text;solver.statusKind=kind;if(solver===state)renderSearchStatus();}
 function markDirty(){renderDesktopLayout();state.dirty=true;$('settings-changed').hidden=false;syncLabels();}
 function syncLabels(){$('score-output').value=$('min_trait_score').value;$('range-label').textContent=$('frontline_max_range').value;}
+function lockedChampionIds(){
+ const {mode,required_unit_ids}=state.defaults;
+ return mode==='sona'&&$('require_rakan').checked?[...required_unit_ids,SONA_RAKAN_ID]:required_unit_ids;
+}
 function readConfig(){
  const form=$('criteria-form'),c={...state.defaults};
  if(c.mode==='sona'&&appUI.collabGroup===null)throw Error('Select this match’s Collab group first.');
@@ -2265,7 +2275,7 @@ function readConfig(){
  c.include_unique_traits=form.elements.namedItem('include_unique_traits').checked;
  c.include_seven_cost=form.elements.namedItem('include_seven_cost').checked;
  c.score_mode=$('score_mode').value;c.sona_feature_trait=$('sona_feature_trait').value||null;
- c.exclude_unit_ids=[...new Set([...state.excluded,...state.championRules[1]])];c.required_unit_ids=[...new Set([...c.required_unit_ids,...state.championRules[0]])];c.extra_traits=JSON.parse(JSON.stringify(state.extras));c.trait_bonuses={...state.bonuses};
+ c.exclude_unit_ids=[...new Set([...state.excluded,...state.championRules[1]])];c.required_unit_ids=[...new Set([...lockedChampionIds(),...state.championRules[0]])];c.extra_traits=JSON.parse(JSON.stringify(state.extras));c.trait_bonuses={...state.bonuses};
  c.collab_unit_ids=appUI.collabGroup===null?[]:COLLAB_GROUPS[appUI.collabGroup];
  c.required_traits={...state.required};c.required_trait_mode=state.requiredMode;
  if(c.required_unit_ids.some(id=>c.exclude_unit_ids.includes(id)))throw Error('A required champion is excluded from the pool.');
@@ -2310,6 +2320,7 @@ function renderSolverLabels(){
  $('criteria-form').classList.toggle('sona-mode',sona);
  $('sona-rules').hidden=!sona;
  $('sona-position-note').hidden=!sona;
+ $('require_rakan').disabled=!sona;
  $('min-five-field').hidden=!sona;
  $('max-low-field').hidden=!sona;
  for(const id of ['min_five_cost','max_low_cost'])$(id).disabled=!sona;
@@ -2580,8 +2591,8 @@ self.onmessage=e=>{try{
  }catch(e){finish('INCOMPLETE',()=>t('Worker error: {error}',{error:e.message}),solver);}
 }
 function renderPool(){
- const q=$('pool-query').value.toLowerCase().trim(),fragment=document.createDocumentFragment();
- for(const u of DATA.units.filter(u=>(unitSearchText(u)+' '+traitSearchText(u.traits)).toLowerCase().includes(q))){const label=el('label','pool-item'+(state.excluded.has(u.id)?' disabled':''));label.append(portrait(u,{name:false}));const info=el('div','pool-info');info.append(el('strong','',unitLabel(u)),el('small','',u.traits.map(name=>traitLabel(name)).join(' · ')),el('small','',t('{cost}-cost · Range {range}{slots}{unlock}',{cost:u.cost,range:u.range,slots:u.slots>1?t(' · {n} slots',{n:u.slots}):'',unlock:u.unlock?t(' · Unlock'):''})));const check=el('input');check.type='checkbox';check.checked=!state.excluded.has(u.id);check.disabled=state.defaults.required_unit_ids.includes(u.id);check.setAttribute('aria-label',t('Include {name}',{name:unitLabel(u)}));check.addEventListener('change',()=>{if(check.checked)state.excluded.delete(u.id);else state.excluded.add(u.id);label.classList.toggle('disabled',!check.checked);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});markDirty();});label.append(info,check);fragment.append(label);}
+ const q=$('pool-query').value.toLowerCase().trim(),fragment=document.createDocumentFragment(),fixed=lockedChampionIds();
+ for(const u of DATA.units.filter(u=>(unitSearchText(u)+' '+traitSearchText(u.traits)).toLowerCase().includes(q))){const label=el('label','pool-item'+(state.excluded.has(u.id)?' disabled':''));label.append(portrait(u,{name:false}));const info=el('div','pool-info');info.append(el('strong','',unitLabel(u)),el('small','',u.traits.map(name=>traitLabel(name)).join(' · ')),el('small','',t('{cost}-cost · Range {range}{slots}{unlock}',{cost:u.cost,range:u.range,slots:u.slots>1?t(' · {n} slots',{n:u.slots}):'',unlock:u.unlock?t(' · Unlock'):''})));const check=el('input');check.type='checkbox';check.checked=!state.excluded.has(u.id);check.disabled=fixed.includes(u.id);check.setAttribute('aria-label',t('Include {name}',{name:unitLabel(u)}));check.addEventListener('change',()=>{if(check.checked)state.excluded.delete(u.id);else state.excluded.add(u.id);label.classList.toggle('disabled',!check.checked);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});markDirty();});label.append(info,check);fragment.append(label);}
  $('pool-grid').replaceChildren(fragment);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});
 }
 function renderExtras(){
@@ -2642,9 +2653,13 @@ async function exportCsv(){
 function bindEvents(){
  $('criteria-form').addEventListener('submit',runSearch);$('criteria-form').addEventListener('input',e=>{if(!e.target.closest('.collab-section'))markDirty();});
  bindCollabFilters();
+ $('require_rakan').addEventListener('change',()=>{
+  if($('require_rakan').checked){state.excluded.delete(SONA_RAKAN_ID);state.championRules[1].delete(SONA_RAKAN_ID);}
+  renderChampionRules();
+ });
  $('clear-collab').addEventListener('click',()=>selectCollab(null));
  for(const button of document.querySelectorAll('[data-step]'))button.addEventListener('click',()=>{const [id,delta]=button.dataset.step.split(':'),input=$(id);input.value=Math.max(Number(input.min),Math.min(Number(input.max),Number(input.value)+Number(delta)));markDirty();});
- $('reset').addEventListener('click',()=>{$('criteria-form').reset();selectCollab(null);state.excluded.clear();state.championRules.forEach(set=>set.clear());renderChampionRules();state.extras={};state.bonuses={};state.required={};state.requiredMode='at_least';applyCriteria(state.defaults);renderRequirements();populateRequiredTraits();renderExtras();renderBonuses();markDirty();notify(t('Default criteria restored.'));});
+ $('reset').addEventListener('click',()=>{$('criteria-form').reset();selectCollab(null);state.excluded.clear();state.championRules=[new Set(),new Set(state.defaults.exclude_unit_ids)];state.extras={};state.bonuses={};state.required={};state.requiredMode='at_least';applyCriteria(state.defaults);renderChampionRules();renderRequirements();populateRequiredTraits();renderExtras();renderBonuses();markDirty();notify(t('Default criteria restored.'));});
  $('language').addEventListener('change',()=>applyLanguage($('language').value));
  $('add-emblem').addEventListener('click',()=>{const trait=$('emblem-trait').value;setBonus(trait,(state.bonuses[trait]||0)+1);});
  $('stop').addEventListener('click',()=>finish('INCOMPLETE','Stopped by you'));
@@ -2655,7 +2670,7 @@ function bindEvents(){
  $('export').addEventListener('click',exportCsv);$('open-pool').addEventListener('click',()=>{renderPool();$('pool-dialog').showModal();});$('open-help').addEventListener('click',()=>$('help-dialog').showModal());
  for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>$(button.dataset.close).close());
  for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- $('pool-query').addEventListener('input',renderPool);$('select-all').addEventListener('click',()=>{state.excluded.clear();renderPool();markDirty();});$('select-none').addEventListener('click',()=>{state.excluded=new Set(DATA.units.filter(u=>!state.defaults.required_unit_ids.includes(u.id)).map(u=>u.id));renderPool();markDirty();});
+ $('pool-query').addEventListener('input',renderPool);$('select-all').addEventListener('click',()=>{state.excluded.clear();renderPool();markDirty();});$('select-none').addEventListener('click',()=>{const fixed=lockedChampionIds();state.excluded=new Set(DATA.units.filter(u=>!fixed.includes(u.id)).map(u=>u.id));renderPool();markDirty();});
  $('add-extra').addEventListener('click',()=>{const id=$('extra-unit').value,trait=$('extra-trait').value;if(DATA.units.find(u=>u.id===id).traits.includes(trait)){notify(t('This champion already has that trait.'));return;}state.extras[id]=[...new Set([...(state.extras[id]||[]),trait])];renderExtras();markDirty();});
  window.addEventListener('beforeunload',e=>{if(Object.values(solverStates).some(solver=>solver.running)){e.preventDefault();e.returnValue='';}});
 }
