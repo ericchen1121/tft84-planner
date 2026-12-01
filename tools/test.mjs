@@ -256,7 +256,7 @@ for(const min of [3,5])compare(matchFixture,{...matchCriteria,required_traits:{C
 assert(!presetMatch({...DEFAULTS,collab_unit_ids:groups[0]},DEFAULTS));
 
 const smeech=solverDefaults('smeech');
-assert.deepEqual([smeech.population,smeech.min_target_cost,smeech.max_four_cost,smeech.min_backline_target_cost,smeech.max_five_cost,smeech.min_active_traits,smeech.include_unique_traits],[9,0,16,0,1,9,false]);
+assert.deepEqual([smeech.population,smeech.min_target_cost,smeech.max_four_cost,smeech.min_backline_target_cost,smeech.max_five_cost,smeech.min_active_traits,smeech.include_unique_traits,smeech.min_trait_score],[9,0,16,0,1,9,false,0]);
 const combo={...DEFAULTS,population:4,min_four_cost:0,min_frontline:0,min_backline_four_cost:0,min_trait_score:0};
 for(const required_unit_ids of [[],['u7'],['u7','u49'],['u51']]){
  for(const min_active_traits of [0,1,2,3])compare(sample,{...combo,required_unit_ids,min_active_traits,exclude_unit_ids:['u51']});
