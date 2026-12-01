@@ -102,7 +102,10 @@
 .sona-mode .criteria-basic{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
 .sona-mode .criteria-basic .population-field{grid-column:auto}
 .sona-mode .criteria-traits :is(.required-section,.emblem-section){grid-column:1/-1}
-#sona-feature-slot{margin-top:12px}
+#sona-feature-slot{margin-top:18px}
+.sona-rakan-setting{margin-bottom:16px}
+#sona-rakan-option{display:inline-flex;justify-content:flex-start;gap:10px;margin:0}
+#sona-rakan-hint{margin-top:5px}
 #sona-feature-slot select{width:min(100%,360px)}
 @media(max-width:520px){.sona-mode .criteria-basic{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
