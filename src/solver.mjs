@@ -179,7 +179,37 @@ export function prepare(data, settings={}) {
 }
 
 export function solve(data,settings={},options={}) {
-  const p=prepare(data,settings),{c,pool:U,points,thresholds,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential,bands,bonusBandMass}=p;
+  return solvePrepared(data,prepare(data,settings),options);
+}
+
+export function solveSonaBatch(data,settings,options={}){
+  const p=prepare(data,settings),{c,pool,requiredUnits}=p;
+  const fixed=pool.filter(unit=>requiredUnits.has(unit.id));
+  const first=fixed.length,shards=pool.length-first;
+  if(first!==requiredUnits.size||!first||!shards||fixed.reduce((slots,unit)=>slots+unit.slots,0)>=c.population){
+    return solvePrepared(data,p,options);
+  }
+  const started=Date.now(),deadline=options.deadline??started+c.max_seconds*1000;
+  const limit=options.maxMatches??240;
+  const cursors=options.after?.cursors?.slice()??Array(shards).fill(null);
+  let next=options.after?.next??0,remaining=cursors.filter(cursor=>cursor!==false).length,matches=0,nodes=0;
+  while(matches<limit&&remaining&&Date.now()<deadline){
+    const shard=next;next=(next+1)%shards;
+    if(cursors[shard]===false)continue;
+    // Interleave disjoint first-optional-champion subtrees so one prefix cannot fill a batch.
+    const result=solvePrepared(data,p,{...options,deadline,firstIndices:[0],firstOptional:first+shard,
+      after:cursors[shard],maxMatches:Math.min(4,limit-matches),onProgress:undefined});
+    matches+=result.matches;nodes+=result.nodes;
+    if(result.status==='INCOMPLETE')return {status:'INCOMPLETE',cursor:null,matches,nodes};
+    cursors[shard]=result.cursor??false;
+    if(cursors[shard]===false)remaining--;
+  }
+  const status=remaining?(matches===limit?'BATCH':'INCOMPLETE'):'COMPLETE';
+  return {status,cursor:status==='BATCH'?{next,cursors}:null,matches,nodes};
+}
+
+function solvePrepared(data,p,options) {
+  const {c,pool:U,points,thresholds,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential,bands,bonusBandMass}=p;
   const counts=new Uint8Array(bonuses),chosen=new Uint8Array(c.population),groups=new Uint8Array(data.units.length);
   const auto=sonaAutoBand(c),recordSize=solverRecordSize(c),chunkRows=4096;
   let output=new Uint8Array(recordSize*chunkRows),pos=0,matches=0,nodes=0,finished=0,stopped=false;
@@ -258,10 +288,11 @@ export function solve(data,settings={},options={}) {
     }
     const nc=Math.max(0,c.min_target_cost-target),nt=Math.max(0,c.min_frontline-front),nb=Math.max(0,c.min_backline_target_cost-back);
     if(left<Math.max(nc,nt+nb)||nc>ST[start]||nt>SF[start]||nb>SB[start]||U.length-start<Math.max(nc,nt+nb)||mass+M[start*stride+left]+bonusBandMass<c.min_trait_score)return;
-    const end=depth<requiredUnits.size?start+1:U.length;
+    const shardStart=depth===requiredUnits.size?options.firstOptional:undefined;
+    const end=depth<requiredUnits.size?start+1:shardStart===undefined?U.length:shardStart+1;
     // Skip DFS subtrees that precede the last row of the previous batch.
     const nextCursorIndex=followingCursor?after[depth]:-1;
-    for(let i=Math.max(start,nextCursorIndex);i<end&&i<U.length;i++){
+    for(let i=Math.max(start,nextCursorIndex,shardStart??0);i<end&&i<U.length;i++){
       const u=U[i];
       if(u.slots>left||four+u.four>c.max_four_cost||five+u.five>c.max_five_cost||groups[u.group])continue;
       if(nc>ST[i]||nt>SF[i]||nb>SB[i])break;

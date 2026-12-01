@@ -106,6 +106,7 @@ function renderSolverLabels(){
  $('target-backline-label').textContent=cost===4?t('4-cost backline'):t('{cost} backline carry minimum',{cost:label});
  $('max-four-field').hidden=cost===4;
  $('sort-core').textContent=t('Most {cost} champions',{cost:label});
+ $('sort-contribution').hidden=!sona;$('sort-contribution').disabled=!sona;
 }
 function activateSolver(view){
  const next=solverStates[view],changed=next!==state;
@@ -123,6 +124,7 @@ function activateSolver(view){
   $('form-error').hidden=true;
   updateStats();
   for(const [id,value]of Object.entries(state.pickers||initialPickers))$(id).value=value;
+  if(state.defaults.mode==='sona'&&!state.pickers)$('sort').value='contribution';
   populateRequiredTraits();renderRequirements();renderChampionRules();renderExtras();renderBonuses();
   if(typeof renderDesktopLayout==='function')renderDesktopLayout();
  }
@@ -163,10 +165,23 @@ function traitChip(trait){
  const url=ART.traits[trait.name]?.url;if(url){const img=new Image();img.alt='';img.src=url;img.loading='lazy';img.addEventListener('error',()=>img.remove());chip.append(img);}else chip.append(el('span','','✦'));
  chip.append(el('span','',traitLabel(trait.name)),el('b','',stars?trait.count+'★':trait.count));if(trait.bonus)chip.append(el('small','bonus-tag','+'+trait.bonus));return chip;
 }
+function sonaInactiveChampions(chunk,offset,c){
+ const counts=new Map(Object.entries(c.trait_bonuses)),choices=[];
+ for(let k=0;k<c.population;k++){
+  const unit=DATA.units[chunk[offset+k]];
+  if(!unit)continue;
+  const traits=effectiveTraits(unit,c);
+  for(const name of traits)counts.set(name,(counts.get(name)||0)+solverTraitWeight(name));
+  if(!c.required_unit_ids.includes(unit.id))choices.push(traits);
+ }
+ return choices.filter(traits=>!traits.some(name=>(counts.get(name)||0)>=Math.min(...traitByName.get(name).breakpoints))).length;
+}
 function ingest(chunk,solver=state){
  const {population,target_cost}=solver.config,size=solverRecordSize(solver.config),auto=sonaAutoBand(solver.config);
  for(let i=0;i<chunk.length;i+=size){let four=0,target=0,unlocks=0;for(let k=0;k<population;k++){const u=DATA.units[chunk[i+k]];if(u){four+=+(u.cost===4);target+=+(u.cost===target_cost);unlocks+=+u.unlock;}}
-  solver.records.push({chunk,offset:i,score:chunk[i+population],four,target,unlocks,sonaBand:auto?SONA_BANDS[chunk[i+population+1]]:null});}
+  const sonaBand=auto?SONA_BANDS[chunk[i+population+1]]:null;
+  const inactive=solver.config.mode==='sona'?sonaInactiveChampions(chunk,i,sonaBand?{...solver.config,sona_feature_trait:sonaBand}:solver.config):0;
+  solver.records.push({chunk,offset:i,score:chunk[i+population],four,target,unlocks,sonaBand,inactive});}
 }
 function lineupConfig(r){return r.sonaBand?{...state.config,sona_feature_trait:r.sonaBand}:state.config;}
 function sonaBandText(r){
@@ -192,7 +207,7 @@ function filterResults(reset=true){
   if(q){const c=lineupConfig(r),haystack=(ids.map(i=>unitSearchText(DATA.units[i])+' '+traitSearchText(effectiveTraits(DATA.units[i],c))).join(' ')+' '+traitSearchText(Object.keys(state.config.trait_bonuses||{}))).toLowerCase();if(!q.split(/\s+/).every(word=>haystack.includes(word)))return false;}
   return true;
  });
- state.filtered.sort((a,b)=>sort==='core'?b.target-a.target||b.score-a.score:sort==='unlocks'?a.unlocks-b.unlocks||b.score-a.score:b.score-a.score||b.target-a.target);
+ state.filtered.sort((a,b)=>sort==='contribution'?a.inactive-b.inactive||b.score-a.score:sort==='core'?b.target-a.target||b.score-a.score:sort==='unlocks'?a.unlocks-b.unlocks||b.score-a.score:b.score-a.score||b.target-a.target);
  renderResults();
 }
 function renderResults(){
@@ -299,7 +314,7 @@ async function runSearch(event,after=null){
  const pool=prepare(DATA,c).pool;
  if(!pool.length){finish('COMPLETE');return;}
  const paged=c.mode==='sona',n=paged?1:Math.min(c.threads,pool.length);let done=0,complete=true;
- const workerCode=$('solver-source').textContent.replace(/^export /gm,'')+`\nself.onmessage=e=>{try{const {data,c,firstIndices,deadline,after,maxMatches}=e.data;const result=solve(data,c,{firstIndices,deadline,after,maxMatches,onChunk:a=>self.postMessage({chunk:a},[a.buffer]),onProgress:p=>self.postMessage({progress:p})});self.postMessage({done:result});}catch(error){self.postMessage({error:error.message});}};`;
+ const workerCode=$('solver-source').textContent.replace(/^export /gm,'')+`\nself.onmessage=e=>{try{const {data,c,firstIndices,deadline,after,maxMatches}=e.data;const search=c.mode==='sona'?solveSonaBatch:solve;const result=search(data,c,{firstIndices,deadline,after,maxMatches,onChunk:a=>self.postMessage({chunk:a},[a.buffer]),onProgress:p=>self.postMessage({progress:p})});self.postMessage({done:result});}catch(error){self.postMessage({error:error.message});}};`;
  solver.workerUrl=URL.createObjectURL(new Blob([workerCode],{type:'application/javascript'}));solver.progress=new Array(n).fill(null);solver.lastUpdate=0;
  solver.clockTimer=setInterval(()=>{solver.elapsed=((performance.now()-solver.started)/1000).toFixed(0)+'s';if(state===solver)$('elapsed').textContent=solver.elapsed;},1000);
  const deadline=Date.now()+c.max_seconds*1000;
