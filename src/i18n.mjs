@@ -45,6 +45,12 @@ export const TRAIT_ZH=Object.freeze({
 });
 export const UI_ZH=Object.freeze({
   'Sona Solver':'琴女求解器',
+  'Any band':'任意',
+  'Recommended Sona band: {trait}':'索娜推薦樂團：{trait}',
+  'Sona band: Any':'索娜樂團：任意',
+  'sona_band':'索娜樂團',
+  'Sona counts as one champion for her featured trait.':'索娜會為所選羈絆增加一位成員。',
+  'Sona features {trait}':'索娜額外羈絆 {trait}',
   '5-cost minimum':'五費棋至少',
   'Score ≥ {score} · 5-costs {min}–{max}':'羈絆分數 ≥ {score} · 五費棋 {min}～{max} 張',
   'Five-cost minimum cannot exceed the maximum.':'五費棋的最少張數不能超過最多張數。',
@@ -279,7 +285,7 @@ export const UI_ZH=Object.freeze({
   'Advanced options':'進階選項','Scoring method':'計分方式',
   'Active trait members':'已啟動羈絆的人數','Highest reached breakpoint':'已達成的最高門檻','All trait members':'所有羈絆的人數',
   'Frontline range ≤':'前排攻擊距離 ≤','Search limit (sec)':'搜尋上限（秒）',
-  'Sona featured trait':'Sona 額外選擇的羈絆','None specified':'未指定',
+  'Sona featured trait':'索娜的額外羈絆','None specified':'未指定',
   'Use a trait actually offered in your game.':'請選擇遊戲當場提供的羈絆。',
   'Extra trait assignments':'指定棋子的額外羈絆','Champion for extra trait':'額外羈絆的棋子',
   'Extra trait':'額外羈絆','Add extra trait':'新增額外羈絆',

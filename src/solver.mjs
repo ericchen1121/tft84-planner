@@ -31,6 +31,10 @@ export const EMBLEM_TRAITS=Object.freeze([
   'Ionic Spark','K|DA','Prodigy','R&B','Renegade','Trickshot','True Damage'
 ]);
 
+export const SONA_BANDS=Object.freeze(['K|DA','True Damage','Pentakill','Heartsteel','Ionic Spark']);
+export function sonaAutoBand(c){return c.mode==='sona'&&!c.sona_feature_trait;}
+export function solverRecordSize(c){return c.population+1+Number(sonaAutoBand(c));}
+
 export function effectiveTraits(u,c) {
   return [...new Set([...u.traits,...(c.extra_traits?.[u.id]||[]),...(c.collab_unit_ids?.includes(u.id)?['Collab']:[]),...(u.name==='Sona'&&c.sona_feature_trait?[c.sona_feature_trait]:[])])];
 }
@@ -121,6 +125,13 @@ export function prepare(data, settings={}) {
   const membership=data.traits.map(t=>allTraits.filter(ts=>ts.includes(t.name)).length);
   // A one-unit opening tier can still belong to a multi-champion trait (Heartsteel, R&B).
   const ordinary=data.traits.map(t=>isNonUniqueTrait(t,data.units.filter(u=>u.traits.includes(t.name)).length));
+  const sonaIndex=data.units.findIndex(u=>u.name==='Sona');
+  const bands=sonaAutoBand(c)?SONA_BANDS.flatMap((name,option)=>{
+    const index=tids.get(name);
+    return index===undefined?[]:[{index,option,weight:allTraits[sonaIndex]?.includes(name)?0:solverTraitWeight(name)}];
+  }):[];
+  const bonusBandMass=Math.max(0,...bands.map(band=>band.weight));
+  for(const rule of requirements)rule.bandWeight=bands.find(band=>band.index===rule.index)?.weight||0;
   const bonuses=new Uint8Array(data.traits.map(t=>c.trait_bonuses[t.name]||0));
   const weights=new Uint8Array(data.traits.map(t=>solverTraitWeight(t.name)));
   const stride=Math.max(c.population,...data.traits.map((_,i)=>c.population*weights[i]+bonuses[i]))+1;
@@ -150,7 +161,7 @@ export function prepare(data, settings={}) {
     front[i]=front[i+1]+pool[i].front;target[i]=target[i+1]+pool[i].target;back[i]=back[i+1]+pool[i].carry;five[i]=five[i+1]+pool[i].five;
     for(let s=1;s<=c.population;s++)mass[i*stride+s]=Math.max(mass[(i+1)*stride+s],s>=pool[i].slots?pool[i].traitMass+mass[(i+1)*stride+s-pool[i].slots]:0);
   }
-  if(initialMass+mass[c.population]>255)throw Error('Combined trait bonuses exceed the supported score range. Reduce bonus counts.');
+  if(initialMass+mass[c.population]+bonusBandMass>255)throw Error('Combined trait bonuses exceed the supported score range. Reduce bonus counts.');
   const distinctThresholds=new Uint8Array(data.traits.map((t,i)=>ordinary[i]?thresholds[i]:0));
   const distinctTraits=[...distinctThresholds.keys()].filter(i=>distinctThresholds[i]);
   const potential=c.min_active_traits?distinctTraits.map(t=>{
@@ -159,13 +170,13 @@ export function prepare(data, settings={}) {
     return suffix;
   }):[];
   const requiredSuffix=requirements.map(r=>{const suffix=new Uint16Array(N+1);for(let i=N-1;i>=0;i--)suffix[i]=suffix[i+1]+Number(pool[i].ts.includes(r.index));return suffix;});
-  return {c,pool,points,thresholds,stride,front,target,back,five,mass,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential};
+  return {c,pool,points,thresholds,stride,front,target,back,five,mass,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential,bands,bonusBandMass};
 }
 
 export function solve(data,settings={},options={}) {
-  const p=prepare(data,settings),{c,pool:U,points,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential}=p;
+  const p=prepare(data,settings),{c,pool:U,points,thresholds,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential,bands,bonusBandMass}=p;
   const counts=new Uint8Array(bonuses),chosen=new Uint8Array(c.population),groups=new Uint8Array(data.units.length);
-  const recordSize=c.population+1,chunkRows=4096;
+  const auto=sonaAutoBand(c),recordSize=solverRecordSize(c),chunkRows=4096;
   let output=new Uint8Array(recordSize*chunkRows),pos=0,matches=0,nodes=0,finished=0,stopped=false;
   const started=Date.now(),deadline=options.deadline||started+c.max_seconds*1000;
   let lastReport=started;
@@ -180,7 +191,7 @@ export function solve(data,settings={},options={}) {
   function flush(){if(pos){options.onChunk?.(output.slice(0,pos));output=new Uint8Array(recordSize*chunkRows);pos=0;}}
   function add(u){let delta=0;for(let j=0;j<u.ts.length;j++){const t=u.ts[j],n=counts[t],next=n+weights[t];counts[t]=next;if(c.min_active_traits&&distinctThresholds[t]>n&&distinctThresholds[t]<=next)activeDistinct++;delta+=points[t*stride+next]-points[t*stride+n];}return delta;}
   function remove(u){for(let j=0;j<u.ts.length;j++){const t=u.ts[j];counts[t]-=weights[t];if(c.min_active_traits&&distinctThresholds[t]>counts[t]&&distinctThresholds[t]<=counts[t]+weights[t])activeDistinct--;}}
-  function save(depth,score){
+  function save(depth,score,band){
     if(matches===maxMatches){hasMore=true;stopped=true;return;}
     matches++;histogram[score]++;
     if(matches===maxMatches)cursor=Array.from(chosen.subarray(0,depth),index=>poolIndex.get(index));
@@ -188,6 +199,23 @@ export function solve(data,settings={},options={}) {
     if(pos+recordSize>output.length)flush();
     for(let k=0;k<c.population;k++)output[pos++]=k<depth?chosen[k]:255;
     output[pos++]=score;
+    if(band!==undefined)output[pos++]=band;
+  }
+  function recommendBand(depth,baseScore){
+    let best=null,bestScore=-1,activates=false;
+    for(const band of bands){
+      if(!requirements.every(r=>{
+        const n=counts[r.index]+(r.index===band.index?band.weight:0);
+        return n>=r.min&&n<=r.max;
+      }))continue;
+      const t=band.index,n=counts[t],next=n+band.weight;
+      const score=baseScore+points[t*stride+next]-points[t*stride+n];
+      const activatesTrait=n<thresholds[t]&&next>=thresholds[t];
+      if(score>bestScore||score===bestScore&&activatesTrait&&!activates){
+        best=band;bestScore=score;activates=activatesTrait;
+      }
+    }
+    if(best&&bestScore>=c.min_trait_score)save(depth,bestScore,best.option);
   }
   function visit(start,left,depth,four,five,target,front,back,score,mass,followingCursor){
     nodes++;
@@ -199,7 +227,7 @@ export function solve(data,settings={},options={}) {
     if(stopped||five+Math.min(left,SFive[start])<c.min_five_cost)return;
     for(let k=0;k<requirements.length;k++){
       const r=requirements[k],n=counts[r.index];
-      if(n>r.max||n+Math.min(left,requiredSuffix[k][start])*r.weight<r.min)return;
+      if(n>r.max||n+Math.min(left,requiredSuffix[k][start])*r.weight+r.bandWeight<r.min)return;
     }
     if(c.min_active_traits>activeDistinct){
       if(!left)return;
@@ -217,9 +245,14 @@ export function solve(data,settings={},options={}) {
       }
       if(needed>0)return;
     }
-    if(left===0){if(followingCursor||depth<requiredUnits.size)return;if(target>=c.min_target_cost&&front>=c.min_frontline&&back>=c.min_backline_target_cost&&score>=c.min_trait_score)save(depth,score);return;}
+    if(left===0){
+      if(followingCursor||depth<requiredUnits.size||target<c.min_target_cost||front<c.min_frontline||back<c.min_backline_target_cost)return;
+      if(auto)recommendBand(depth,score);
+      else if(score>=c.min_trait_score)save(depth,score);
+      return;
+    }
     const nc=Math.max(0,c.min_target_cost-target),nt=Math.max(0,c.min_frontline-front),nb=Math.max(0,c.min_backline_target_cost-back);
-    if(left<Math.max(nc,nt+nb)||nc>ST[start]||nt>SF[start]||nb>SB[start]||U.length-start<Math.max(nc,nt+nb)||mass+M[start*stride+left]<c.min_trait_score)return;
+    if(left<Math.max(nc,nt+nb)||nc>ST[start]||nt>SF[start]||nb>SB[start]||U.length-start<Math.max(nc,nt+nb)||mass+M[start*stride+left]+bonusBandMass<c.min_trait_score)return;
     const end=depth<requiredUnits.size?start+1:U.length;
     // Skip DFS subtrees that precede the last row of the previous batch.
     const nextCursorIndex=followingCursor?after[depth]:-1;
