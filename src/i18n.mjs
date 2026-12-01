@@ -49,7 +49,7 @@ export const UI_ZH=Object.freeze({
   'Filters, sorting, and CSV apply to the results found so far.':'篩選、排序與 CSV 匯出適用於已找到的陣容。',
   'Score ≥ {score} · 5-costs {min}–{max} · ≤{low} low-cost champions':'羈絆分數 ≥ {score} · 五費棋 {min}～{max} 張 · 3 費以下最多 {low} 張',
   'Trait contribution':'羈絆貢獻優先',
-  'No frontline or four-cost backline minimum.':'前排與 4 費後排不限張數。',
+  'No four-cost backline minimum.':'4 費後排不限張數。',
   'Any band':'任意',
   'Recommended Sona band: {trait}':'索娜推薦樂團：{trait}',
   'Sona band: Any':'索娜樂團：任意',

@@ -17,7 +17,7 @@ export const SONA_RAKAN_ID='u91';
 
 export function solverDefaults(cost=4){
   if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:16,max_low_cost:4,
-    min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
+    min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_backline_four_cost:0,min_backline_target_cost:0,
     required_unit_ids:['u93','u92'],exclude_unit_ids:['u71','u72','u75','u79','u85'],require_rakan:false};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
@@ -101,7 +101,7 @@ export function filterRequiredRecords(data,bytes,settings={}){
 export function prepare(data, settings={}) {
   const c={...DEFAULTS,...settings};
   if(c.mode==='sona'){
-    c.min_frontline=0;
+    c.frontline_max_range=DEFAULTS.frontline_max_range;
     c.min_backline_four_cost=0;
     c.min_backline_target_cost=0;
   }
