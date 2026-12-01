@@ -33,7 +33,10 @@ function markDirty(){state.dirty=true;$('settings-changed').hidden=false;syncLab
 function syncLabels(){$('score-output').value=$('min_trait_score').value;$('range-label').textContent=$('frontline_max_range').value;}
 function readConfig(){
  const form=$('criteria-form'),c={...state.defaults};
- for(const k of criteriaNumbers)c[k]=Number(form.elements.namedItem(k).value);
+ for(const k of criteriaNumbers){
+  const input=form.elements.namedItem(k);
+  if(!input.disabled)c[k]=Number(input.value);
+ }
  c.include_unique_traits=form.elements.namedItem('include_unique_traits').checked;
  c.include_seven_cost=form.elements.namedItem('include_seven_cost').checked;
  c.score_mode=$('score_mode').value;c.sona_feature_trait=$('sona_feature_trait').value||null;
@@ -80,6 +83,9 @@ function renderSolverLabels(){
  $('four-cost-hero').hidden=smeech||cost!==4;
  $('low-cost-hero').hidden=!smeech&&cost===4;
  $('smeech-rule').hidden=!smeech;
+ $('synergy-score-field').hidden=smeech;
+ $('min_trait_score').disabled=smeech;
+ $('smeech-minimum').textContent=smeech?t('{n}+ active non-unique traits',{n:state.defaults.min_active_traits}):'';
  const unique=$('criteria-form').elements.namedItem('include_unique_traits');
  unique.disabled=smeech;if(smeech)unique.checked=false;
  $('low-cost-title').textContent=t(smeech?'Smeech Solver':cost+'-cost Solver');
@@ -192,7 +198,7 @@ function renderResults(){
   const btn=el('button','board-link');btn.append(document.createTextNode(t('View board')),el('span','','↗'));btn.addEventListener('click',()=>showBoard(r));const actions=el('div','lineup-actions');actions.append(teamCodeButton(ordered),btn);bottom.append(metrics,actions);card.append(bottom);fragment.append(card);
  }
  $('lineup-grid').replaceChildren(fragment);$('empty-state').hidden=rows.length>0||state.running||state.status==='LOADING';
- $('empty-message').textContent=t(state.records.length?'Clear the result filters to see more lineups.':'Try a lower synergy score or fewer frontline units.');
+ $('empty-message').textContent=t(state.records.length?'Clear the result filters to see more lineups.':c.min_active_traits?'Try fewer frontline units or adjust the champion conditions.':'Try a lower synergy score or fewer frontline units.');
  $('visible-count').textContent=t('{n} results',{n:fmt(state.filtered.length)});
  $('page-label').textContent=t('{start}–{end} of {n}',{start:state.filtered.length?fmt(start+1):0,end:fmt(Math.min(start+state.pageSize,state.filtered.length)),n:fmt(state.filtered.length)});
  $('prev').disabled=state.page===0;$('next').disabled=state.page>=maxPage-1;

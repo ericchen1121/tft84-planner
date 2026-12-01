@@ -174,7 +174,7 @@ Run npm run refresh:augments to fetch and rebuild this dataset. dist/augments.js
 
 ## Smeech Solver
 
-The Smeech solver starts with nine population, five frontline champions, and at most one five-cost champion. It has no four-cost minimum or cap. It requires at least nine distinct active non-unique traits. Two K/DA champions activate one trait under the solver's two-stars-per-champion convention. Smeech searches run on demand. Use `npm run benchmark -- --smeech` to enumerate and verify every default lineup.
+The Smeech solver starts with nine population, five frontline champions, and at most one five-cost champion. It has no four-cost minimum or cap. The criteria panel requires at least nine distinct active non-unique traits and displays that requirement in place of the score slider. Two K/DA champions activate one trait under the solver's two-stars-per-champion convention. Smeech searches run on demand. Use `npm run benchmark -- --smeech` to enumerate and verify every default lineup.
 
 Required and forbidden champion checkboxes apply during the search in every solver. Champion dropdowns use ascending cost and English name within each cost.
 
