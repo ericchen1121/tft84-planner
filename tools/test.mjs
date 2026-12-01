@@ -313,6 +313,9 @@ function collectSona(config,options={}){
  return {result,bytes:Buffer.concat(chunks)};
 }
 const whole=collectSona(sonaConfig),batches=[];
+const stalePositionLimits={min_frontline:16,min_backline_four_cost:16,min_backline_target_cost:16};
+assert.deepEqual(collectSona({...sonaConfig,...stalePositionLimits}).bytes,whole.bytes);
+assert.equal(prepare(data,{...solverDefaults(4),...stalePositionLimits}).c.min_frontline,16);
 let cursor=null,seen=0;
 do{
  const batch=collectSona(sonaConfig,{after:cursor,maxMatches:3});

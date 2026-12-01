@@ -98,6 +98,11 @@ export function filterRequiredRecords(data,bytes,settings={}){
 
 export function prepare(data, settings={}) {
   const c={...DEFAULTS,...settings};
+  if(c.mode==='sona'){
+    c.min_frontline=0;
+    c.min_backline_four_cost=0;
+    c.min_backline_target_cost=0;
+  }
   c.min_target_cost??=c.target_cost===4?c.min_four_cost:0;
   c.min_backline_target_cost??=c.target_cost===4?c.min_backline_four_cost:0;
   if(![1,2,3,4].includes(c.target_cost))throw Error('Target cost must be from 1 to 4.');

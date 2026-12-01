@@ -85,7 +85,9 @@ function renderSolverLabels(){
  const cost=state.defaults.target_cost,label=t(cost+'-cost'),smeech=state.defaults.min_active_traits>0,sona=state.defaults.mode==='sona';
  $('criteria-form').classList.toggle('sona-mode',sona);
  $('sona-rules').hidden=!sona;
+ $('sona-position-note').hidden=!sona;
  $('min-five-field').hidden=!sona;
+ for(const id of ['min_frontline','min_backline_target_cost'])$(id).disabled=sona;
  const featureSlot=$(sona?'sona-feature-slot':'sona-feature-advanced'),feature=$('sona-feature-control');
  if(feature.parentElement!==featureSlot)featureSlot.append(feature);
  $('sona-feature-slot').hidden=!sona;
