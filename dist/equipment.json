@@ -2,16 +2,16 @@
   "set": "TFTSet19",
   "mode": "PBE",
   "patch": "19.1",
-  "snapshot_date": "2026-11-26",
+  "snapshot_date": "2026-12-01",
   "source": "https://www.metatft.com/items?set=TFTSet19",
   "metadata": {
     "set": "TFTSet19",
     "setName": "Set 19",
     "patch": "pbe",
-    "generated": "2026-11-26T06:41:21.997Z",
-    "coreHash": "1ab9e13d70181a41cb707d684ab7e077fd22fe12",
-    "release": "rls-19.1.0.6037882.Set19.Shipping.pbe",
-    "manifest": "06BB7C972BA1E6E1",
+    "generated": "2026-12-01T09:41:07.660Z",
+    "coreHash": "d934355b694e30daca35ca6cd4e0d832949bbc4f",
+    "release": "rls-19.1.0.6056524.Set19.Shipping.pbe",
+    "manifest": "531D4B0E09D27E8A",
     "tooltips": "curvetable"
   },
   "lookups": [

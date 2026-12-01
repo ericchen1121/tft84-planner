@@ -28,3 +28,46 @@ function bindRequirements(){
  $('clear-required').addEventListener('click',()=>{state.required={};populateRequiredTraits();renderRequirements();markDirty();});
  renderRequirements();
 }
+const championRulePrefixes=['must-unit','ban-unit'];
+
+function renderChampionRules(only){
+ const roster=[...DATA.units].sort(compareChampionOptions);
+ for(const [index,prefix] of championRulePrefixes.entries()){
+  if(only&&only!==prefix)continue;
+  const selected=state.championRules[index],other=state.championRules[1-index];
+  const query=$(prefix+'-query').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const grid=$(prefix+'-options'),list=$(prefix+'-list'),scroll=grid.scrollTop;
+  grid.replaceChildren();list.replaceChildren();
+  for(const unit of roster){
+   const name=unitLabel(unit),labelText=t('{name} · {cost}g',{name,cost:unit.cost});
+   if(selected.has(unit.id)){
+    const chip=el('span','extra-chip',labelText),remove=el('button','','×');
+    remove.type='button';remove.setAttribute('aria-label',t('Remove {name}',{name}));
+    remove.addEventListener('click',()=>{selected.delete(unit.id);renderChampionRules();markDirty();});
+    chip.append(remove);list.append(chip);
+   }
+   if(!query.every(word=>unitSearchText(unit).toLowerCase().includes(word)))continue;
+   const row=el('label','required-choice'),check=el('input');
+   check.type='checkbox';check.value=unit.id;check.checked=selected.has(unit.id);
+   row.classList.toggle('selected',check.checked);
+   check.addEventListener('change',()=>{
+    if(check.checked){selected.add(unit.id);other.delete(unit.id);}else selected.delete(unit.id);
+    renderChampionRules();markDirty();
+    [...$(prefix+'-options').querySelectorAll('input')].find(input=>input.value===unit.id)?.focus({preventScroll:true});
+   });
+   row.append(check,el('span','',labelText));grid.append(row);
+  }
+  grid.scrollTop=scroll;
+  if(!grid.children.length)grid.append(el('p','field-hint',t('No matching champions.')));
+  $(prefix+'-count').textContent=t('{n} champions selected',{n:selected.size});
+  $(prefix+'-clear').disabled=!selected.size;
+ }
+}
+
+function bindChampionRules(){
+ for(const [index,prefix] of championRulePrefixes.entries()){
+  $(prefix+'-query').addEventListener('input',()=>renderChampionRules(prefix));
+  $(prefix+'-clear').addEventListener('click',()=>{state.championRules[index].clear();renderChampionRules();markDirty();});
+ }
+ renderChampionRules();
+}

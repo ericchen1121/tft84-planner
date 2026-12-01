@@ -4,7 +4,7 @@ export const DEFAULTS = Object.freeze({
   min_frontline:5,frontline_max_range:2,min_backline_four_cost:2,
   include_unique_traits:true,include_seven_cost:true,score_mode:'breakpoint',
   backline_role_keywords:['Marksman','Caster','Specialist_Ammo'],
-  exclude_unit_ids:[],collab_unit_ids:[],extra_traits:{},trait_bonuses:{},required_traits:{},required_trait_mode:'at_least',sona_feature_trait:null,max_seconds:590,threads:4
+  required_unit_ids:[],min_active_traits:0,exclude_unit_ids:[],collab_unit_ids:[],extra_traits:{},trait_bonuses:{},required_traits:{},required_trait_mode:'at_least',sona_feature_trait:null,max_seconds:590,threads:4
 });
 
 const LOW_COST_RULES={
@@ -14,6 +14,7 @@ const LOW_COST_RULES={
 };
 
 export function solverDefaults(cost=4){
+  if(cost==='smeech')return {...solverDefaults(4),population:9,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
   const rules=LOW_COST_RULES[cost];
   return {...DEFAULTS,...rules,target_cost:cost,min_four_cost:0,max_four_cost:2,
@@ -29,6 +30,10 @@ export const EMBLEM_TRAITS=Object.freeze([
 
 export function effectiveTraits(u,c) {
   return [...new Set([...u.traits,...(c.extra_traits?.[u.id]||[]),...(c.collab_unit_ids?.includes(u.id)?['Collab']:[]),...(u.name==='Sona'&&c.sona_feature_trait?[c.sona_feature_trait]:[])])];
+}
+
+export function isNonUniqueTrait(trait,nativeMembership){
+  return nativeMembership>1||trait.breakpoints.some(n=>n>1);
 }
 
 export function solverTraitWeight(name){
@@ -62,10 +67,18 @@ function traitRequirements(data,c){
 // A requirement can only narrow the complete default preset, so no fresh DFS
 // is needed when all other rules still match the verified preset.
 export function filterRequiredRecords(data,bytes,settings={}){
-  const c={...DEFAULTS,...settings},rules=traitRequirements(data,c);if(!rules.length)return bytes;
+  const c={...DEFAULTS,...settings},rules=traitRequirements(data,c);
+  const required=new Set(c.required_unit_ids),excluded=new Set(c.exclude_unit_ids);
+  if(!rules.length&&!required.size&&!excluded.size)return bytes;
   const stride=c.population+1,out=new Uint8Array(bytes.length);let length=0;
-  const membership=data.units.map(u=>new Set(effectiveTraits(u,c)));
+  const membership=rules.length?data.units.map(u=>new Set(effectiveTraits(u,c))):[];
+  const requiredIndices=[...required].map(id=>data.units.findIndex(u=>u.id===id));
+  const excludedIndices=new Set(data.units.flatMap((u,i)=>excluded.has(u.id)?[i]:[]));
   for(let offset=0;offset<bytes.length;offset+=stride){
+    if(required.size||excluded.size){
+      const lineup=bytes.subarray(offset,offset+c.population);
+      if(requiredIndices.some(index=>!lineup.includes(index))||lineup.some(index=>excludedIndices.has(index)))continue;
+    }
     const ok=rules.every(rule=>{
       let n=c.trait_bonuses[rule.name]||0;
       for(let j=0;j<c.population;j++){const index=bytes[offset+j];if(index!==255&&membership[index].has(rule.name))n+=rule.weight;}
@@ -81,7 +94,7 @@ export function prepare(data, settings={}) {
   c.min_target_cost??=c.target_cost===4?c.min_four_cost:0;
   c.min_backline_target_cost??=c.target_cost===4?c.min_backline_four_cost:0;
   if(![1,2,3,4].includes(c.target_cost))throw Error('Target cost must be from 1 to 4.');
-  for(const k of ['population','min_four_cost','max_four_cost','min_target_cost','min_backline_target_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_four_cost','max_seconds','threads'])
+  for(const k of ['population','min_active_traits','min_four_cost','max_four_cost','min_target_cost','min_backline_target_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_four_cost','max_seconds','threads'])
     if(!Number.isInteger(c[k])||c[k]<0) throw Error(`Invalid ${k.replaceAll('_',' ')}`);
   if(c.population<1||c.population>16||c.max_seconds<1||c.threads<1||c.threads>16)throw Error('Population: 1–16; time limit: at least 1 second; workers: 1–16.');
   if(!['active_members','breakpoint','all_members'].includes(c.score_mode))throw Error('Unknown scoring method.');
@@ -94,16 +107,21 @@ export function prepare(data, settings={}) {
   const ids=new Set(data.units.map(u=>u.id));
   if([...excluded].some(id=>!ids.has(id))||Object.keys(c.extra_traits).some(id=>!ids.has(id)))throw Error('Unknown champion in settings.');
   if(!Array.isArray(c.collab_unit_ids)||c.collab_unit_ids.some(id=>!ids.has(id)))throw Error('Unknown champion in settings.');
+  if(!Array.isArray(c.required_unit_ids)||c.required_unit_ids.some(id=>!ids.has(id)))throw Error('Unknown champion in settings.');
+  const requiredUnits=new Set(c.required_unit_ids);
+  // Mandatory units sort to the front, so DFS can force that prefix without testing each finished lineup.
   const allTraits=data.units.map(u=>effectiveTraits(u,c));
   if(allTraits.some(ts=>ts.some(t=>!tids.has(t))))throw Error('Unknown extra trait.');
   const membership=data.traits.map(t=>allTraits.filter(ts=>ts.includes(t.name)).length);
+  // A one-unit opening tier can still belong to a multi-champion trait (Heartsteel, R&B).
+  const ordinary=data.traits.map(t=>isNonUniqueTrait(t,data.units.filter(u=>u.traits.includes(t.name)).length));
   const bonuses=new Uint8Array(data.traits.map(t=>c.trait_bonuses[t.name]||0));
   const weights=new Uint8Array(data.traits.map(t=>solverTraitWeight(t.name)));
   const stride=Math.max(c.population,...data.traits.map((_,i)=>c.population*weights[i]+bonuses[i]))+1;
   const points=new Uint16Array(data.traits.length*stride);
   const thresholds=new Uint8Array(data.traits.length);
   data.traits.forEach((t,i)=>{
-    const enabled=c.include_unique_traits||membership[i]>1;
+    const enabled=c.include_unique_traits||(c.min_active_traits?ordinary[i]:membership[i]>1);
     thresholds[i]=enabled?Math.min(...t.breakpoints):0;
     if(enabled)for(let n=0;n<stride;n++)points[i*stride+n]=solverTraitPoints(t,n,c.score_mode);
   });
@@ -118,7 +136,7 @@ export function prepare(data, settings={}) {
       carry:+(target&&isBacklineCarry(u,c)),
       ts,traitMass:ts.reduce((sum,t)=>sum+(thresholds[t]?weights[t]:0),0)};
   }).filter(u=>!excluded.has(u.id)&&(c.include_seven_cost||u.cost!==7))
-    .sort((a,b)=>b.carry-a.carry||(b.target*b.front)-(a.target*a.front)||b.front-a.front||b.ts.length-a.ts.length||a.index-b.index);
+    .sort((a,b)=>Number(requiredUnits.has(b.id))-Number(requiredUnits.has(a.id))||b.carry-a.carry||(b.target*b.front)-(a.target*a.front)||b.front-a.front||b.ts.length-a.ts.length||a.index-b.index);
   const initialScore=data.traits.reduce((s,_,i)=>s+points[i*stride+bonuses[i]],0);
   const initialMass=data.traits.reduce((s,_,i)=>s+(thresholds[i]?bonuses[i]:0),0);
   const N=pool.length,front=new Uint16Array(N+1),target=new Uint16Array(N+1),back=new Uint16Array(N+1),mass=new Uint16Array((N+1)*stride);
@@ -127,22 +145,32 @@ export function prepare(data, settings={}) {
     for(let s=1;s<=c.population;s++)mass[i*stride+s]=Math.max(mass[(i+1)*stride+s],s>=pool[i].slots?pool[i].traitMass+mass[(i+1)*stride+s-pool[i].slots]:0);
   }
   if(initialMass+mass[c.population]>255)throw Error('Combined trait bonuses exceed the supported score range. Reduce bonus counts.');
+  const distinctThresholds=new Uint8Array(data.traits.map((t,i)=>ordinary[i]?thresholds[i]:0));
+  const distinctTraits=[...distinctThresholds.keys()].filter(i=>distinctThresholds[i]);
+  const potential=c.min_active_traits?distinctTraits.map(t=>{
+    const suffix=new Uint16Array(N+1);
+    for(let i=N-1;i>=0;i--)suffix[i]=suffix[i+1]+(pool[i].ts.includes(t)?weights[t]:0);
+    return suffix;
+  }):[];
   const requiredSuffix=requirements.map(r=>{const suffix=new Uint16Array(N+1);for(let i=N-1;i>=0;i--)suffix[i]=suffix[i+1]+Number(pool[i].ts.includes(r.index));return suffix;});
-  return {c,pool,points,thresholds,stride,front,target,back,mass,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix};
+  return {c,pool,points,thresholds,stride,front,target,back,mass,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential};
 }
 
 export function solve(data,settings={},options={}) {
-  const p=prepare(data,settings),{c,pool:U,points,stride,front:SF,target:ST,back:SB,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix}=p;
+  const p=prepare(data,settings),{c,pool:U,points,stride,front:SF,target:ST,back:SB,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential}=p;
   const counts=new Uint8Array(bonuses),chosen=new Uint8Array(c.population),groups=new Uint8Array(data.units.length);
   const recordSize=c.population+1,chunkRows=4096;
   let output=new Uint8Array(recordSize*chunkRows),pos=0,matches=0,nodes=0,finished=0,stopped=false;
   const started=Date.now(),deadline=options.deadline||started+c.max_seconds*1000;
   let lastReport=started;
   const histogram=new Array(256).fill(0);
+  const missingRequired=requiredUnits.size>U.filter(u=>requiredUnits.has(u.id)).length;
+  const deficits=new Uint8Array(256);
+  let activeDistinct=distinctTraits.filter(t=>counts[t]>=distinctThresholds[t]).length;
   const partitions=options.firstIndices||U.map((_,i)=>i);
   function flush(){if(pos){options.onChunk?.(output.slice(0,pos));output=new Uint8Array(recordSize*chunkRows);pos=0;}}
-  function add(u){let delta=0;for(let j=0;j<u.ts.length;j++){const t=u.ts[j],n=counts[t],next=n+weights[t];counts[t]=next;delta+=points[t*stride+next]-points[t*stride+n];}return delta;}
-  function remove(u){for(let j=0;j<u.ts.length;j++){const t=u.ts[j];counts[t]-=weights[t];}}
+  function add(u){let delta=0;for(let j=0;j<u.ts.length;j++){const t=u.ts[j],n=counts[t],next=n+weights[t];counts[t]=next;if(c.min_active_traits&&distinctThresholds[t]>n&&distinctThresholds[t]<=next)activeDistinct++;delta+=points[t*stride+next]-points[t*stride+n];}return delta;}
+  function remove(u){for(let j=0;j<u.ts.length;j++){const t=u.ts[j];counts[t]-=weights[t];if(c.min_active_traits&&distinctThresholds[t]>counts[t]&&distinctThresholds[t]<=counts[t]+weights[t])activeDistinct--;}}
   function save(depth,score){
     matches++;histogram[score]++;
     if(options.countOnly)return;
@@ -162,10 +190,27 @@ export function solve(data,settings={},options={}) {
       const r=requirements[k],n=counts[r.index];
       if(n>r.max||n+Math.min(left,requiredSuffix[k][start])*r.weight<r.min)return;
     }
-    if(left===0){if(target>=c.min_target_cost&&front>=c.min_frontline&&back>=c.min_backline_target_cost&&score>=c.min_trait_score)save(depth,score);return;}
+    if(c.min_active_traits>activeDistinct){
+      if(!left)return;
+      let needed=c.min_active_traits-activeDistinct;
+      deficits.fill(0);
+      for(let k=0;k<distinctTraits.length;k++){
+        const t=distinctTraits[k], deficit=distinctThresholds[t]-counts[t];
+        if(deficit>0&&deficit<=potential[k][start])deficits[deficit]++;
+      }
+      // Spend an optimistic remaining trait-count budget on the cheapest activations first.
+      let budget=M[start*stride+left];
+      for(let deficit=1;needed>0&&deficit<=budget;deficit++){
+        const canActivate=Math.min(needed,deficits[deficit],Math.floor(budget/deficit));
+        needed-=canActivate;budget-=canActivate*deficit;
+      }
+      if(needed>0)return;
+    }
+    if(left===0){if(depth<requiredUnits.size)return;if(target>=c.min_target_cost&&front>=c.min_frontline&&back>=c.min_backline_target_cost&&score>=c.min_trait_score)save(depth,score);return;}
     const nc=Math.max(0,c.min_target_cost-target),nt=Math.max(0,c.min_frontline-front),nb=Math.max(0,c.min_backline_target_cost-back);
     if(left<Math.max(nc,nt+nb)||nc>ST[start]||nt>SF[start]||nb>SB[start]||U.length-start<Math.max(nc,nt+nb)||mass+M[start*stride+left]<c.min_trait_score)return;
-    for(let i=start;i<U.length;i++){
+    const end=depth<requiredUnits.size?start+1:U.length;
+    for(let i=start;i<end&&i<U.length;i++){
       const u=U[i];
       if(u.slots>left||four+u.four>c.max_four_cost||five+u.five>c.max_five_cost||groups[u.group])continue;
       if(nc>ST[i]||nt>SF[i]||nb>SB[i])break;
@@ -179,7 +224,7 @@ export function solve(data,settings={},options={}) {
   for(const first of partitions){
     if(Date.now()>=deadline){stopped=true;break;}
     const u=U[first];
-    if(u&&u.slots<=c.population&&u.four<=c.max_four_cost&&u.five<=c.max_five_cost){
+    if(!missingRequired&&(!requiredUnits.size||first===0)&&u&&u.slots<=c.population&&u.four<=c.max_four_cost&&u.five<=c.max_five_cost){
       chosen[0]=u.index;groups[u.group]=1;const score=initialScore+add(u);
       visit(first+1,c.population-u.slots,1,u.four,u.five,u.target,u.front,u.carry,score,initialMass+u.traitMass);
       remove(u);groups[u.group]=0;

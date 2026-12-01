@@ -1,6 +1,6 @@
 {
   "set": "TFTSet19",
-  "reviewed_at": "2026-11-26",
+  "reviewed_at": "2026-12-01",
   "source": "https://www.metatft.com/new-set",
   "notes": "Editorial multi-label classification reviewed against the MetaTFT effects and visible categories. Reference tags are retained as provenance, not blindly treated as effect labels. Growth means later-round rewards or permanent scaling, not a timed trigger within combat. Prismatic-cap means an explicit Prismatic trait quest, not augment rarity. Equipment subtypes describe possible grants, including conditional or temporary grants; normal item stats do not automatically add Combat. Generic unknown loot is not guessed into equipment subtypes. Labels are maintained by full variant identity and reviewed description hash.",
   "entries": {
@@ -5970,7 +5970,7 @@
     },
     "DA_Augment19_Manager_ManagementTrack|CT_Augment19_Manager_ManagementTrack|Prismatic|3-2": {
       "name": "Management Track",
-      "description_hash": "9aa94d6920b3ac0ccd5cca0556885510cca843c99a2ba58e077eb8a8653a0808",
+      "description_hash": "eac8401e9352bf2084be716e9577bf80860246ef8246e753fc0f679594cdb72d",
       "tags": [
         "equipment",
         "trait",
@@ -5994,7 +5994,7 @@
     },
     "DA_Augment19_Manager_ManagementTrackPlus|CT_Augment19_Manager_ManagementTrackPlus|Prismatic|4-2": {
       "name": "Management Track+",
-      "description_hash": "1d6626ff331175fe57762fafb78a38bce30579abf41653d7483e5527d4d688d7",
+      "description_hash": "719f3679e166b62b60f95f833df30c49f7f45aaeede5b0afa6c6deac735b2257",
       "tags": [
         "equipment",
         "trait",

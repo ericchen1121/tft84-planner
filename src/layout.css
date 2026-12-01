@@ -91,3 +91,6 @@
 .collab-section .portrait img{object-position:center}
 .collab-section .cost-label{display:none}
 @media(max-width:420px){.collab-toolbar .text-button{grid-column:1/-1;justify-self:start}}
+.criteria-traits .champion-rule-section{grid-column:1/-1}.champion-rule-section .required-options{margin-top:8px}.champion-rule-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.champion-rule-section label.required-choice{justify-content:flex-start}
+
+#info-balance-body ul{margin:0;padding-inline-start:22px;display:grid;gap:8px}
