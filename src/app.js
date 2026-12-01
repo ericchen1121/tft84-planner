@@ -15,7 +15,7 @@ const solverStates=Object.fromEntries(Object.entries(SOLVER_VIEWS).map(([view,co
 }));
 let state=solverStates.solver,initialPickers;
 const appUI={view:'solver',infoUnit:null,collabGroup:null,collabFilters:['','']};
-const criteriaNumbers=['population','min_target_cost','max_four_cost','min_five_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_target_cost','max_seconds'];
+const criteriaNumbers=['population','min_target_cost','max_four_cost','max_low_cost','min_five_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_target_cost','max_seconds'];
 const criteriaChoices=['include_unique_traits','include_seven_cost','score_mode','sona_feature_trait'];
 const solverPickers=['result-query','champion-filter','score-filter','sort','required-query','must-unit-query','ban-unit-query','pool-query','extra-unit','extra-trait','emblem-trait'];
 const baseMembership=DATA.traits.map(t=>DATA.units.filter(u=>u.traits.includes(t.name)).length);
@@ -29,7 +29,7 @@ function renderSearchStatus(){
  $('progress-caption').textContent=state.branches?t('{n} matches collected · {nodes} branches checked',{n:fmt(state.records.length),nodes:fmt(state.branches)}):t('Searching all eligible combinations…');
 }
 function setStatus(text,kind='',solver=state){solver.statusBuilder=typeof text==='function'?text:()=>text;solver.statusKind=kind;if(solver===state)renderSearchStatus();}
-function markDirty(){state.dirty=true;$('settings-changed').hidden=false;$('next-batch').hidden=true;syncLabels();}
+function markDirty(){state.dirty=true;$('settings-changed').hidden=false;syncLabels();}
 function syncLabels(){$('score-output').value=$('min_trait_score').value;$('range-label').textContent=$('frontline_max_range').value;}
 function readConfig(){
  const form=$('criteria-form'),c={...state.defaults};
@@ -49,7 +49,7 @@ function readConfig(){
  prepare(DATA,c);return c;
 }
 function isPreset(c,defaults=solverDefaults(c.target_cost)){
- return ['population','target_cost','max_four_cost','min_five_cost','max_five_cost','min_trait_score','min_active_traits','min_frontline','frontline_max_range','include_unique_traits','include_seven_cost','score_mode'].every(k=>c[k]===defaults[k])&&
+ return ['population','target_cost','max_four_cost','max_low_cost','min_five_cost','max_five_cost','min_trait_score','min_active_traits','min_frontline','frontline_max_range','include_unique_traits','include_seven_cost','score_mode'].every(k=>c[k]===defaults[k])&&
   (c.min_target_cost??c.min_four_cost)===defaults.min_target_cost&&(c.min_backline_target_cost??c.min_backline_four_cost)===defaults.min_backline_target_cost&&
   !c.sona_feature_trait&&!c.collab_unit_ids.length&&!Object.keys(c.extra_traits).length&&!Object.values(c.trait_bonuses||{}).some(n=>n>0);
 }
@@ -86,7 +86,10 @@ function renderSolverLabels(){
  $('criteria-form').classList.toggle('sona-mode',sona);
  $('sona-rules').hidden=!sona;
  $('sona-position-note').hidden=!sona;
+ $('sona-time-note').hidden=!sona;
  $('min-five-field').hidden=!sona;
+ $('max-low-field').hidden=!sona;
+ $('max_seconds').disabled=sona;
  for(const id of ['min_frontline','min_backline_target_cost'])$(id).disabled=sona;
  const featureSlot=$(sona?'sona-feature-slot':'sona-feature-advanced'),feature=$('sona-feature-control');
  if(feature.parentElement!==featureSlot)featureSlot.append(feature);
@@ -240,11 +243,11 @@ function renderResults(){
  if(c.collab_unit_ids.length)$('results-context').textContent+=' · '+t('Collab group applied');
  if(c.min_active_traits)$('results-context').textContent+=' · '+t('{n}+ active non-unique traits',{n:c.min_active_traits});
  if(c.mode==='sona'){
-  $('results-context').textContent=t('10 population · Sona and Smeech required · At least 3 Collab')+' · '+t('Score ≥ {score} · 5-costs {min}–{max}',{score:c.min_trait_score,min:c.min_five_cost,max:c.max_five_cost});
+  $('results-context').textContent=t('10 population · Sona and Smeech required · At least 3 Collab')+' · '+t('Score ≥ {score} · 5-costs {min}–{max} · ≤{low} low-cost champions',{score:c.min_trait_score,min:c.min_five_cost,max:c.max_five_cost,low:c.max_low_cost});
   $('results-context').textContent+=' · '+(c.sona_feature_trait?t('Sona features {trait}',{trait:traitLabel(c.sona_feature_trait)}):t('Sona band: Any'));
   if(bonusTotal)$('results-context').textContent+=t(' · +{n} trait bonuses',{n:bonusTotal});
  }
- $('results-disclaimer').textContent=t(c.mode==='sona'?'Filters and CSV apply to the current batch.':'Combinations, not strength rankings');
+ $('results-disclaimer').textContent=t(c.mode==='sona'?'Filters, sorting, and CSV apply to the results found so far.':'Combinations, not strength rankings');
  const required=requiredSummary(c);if(required)$('results-context').textContent+=' · '+required;
 }
 function showBoard(r){
@@ -275,8 +278,6 @@ function showBoard(r){
  if(!$('board-dialog').open)$('board-dialog').showModal();
 }
 function renderSearchControls(){
- $('next-batch').hidden=!state.batchCursor||state.running||state.dirty;
- $('next-batch').disabled=state.exporting;
  $('search').disabled=state.running||state.exporting||state.status==='LOADING';
  $('stop').hidden=!state.running;$('progress').hidden=!state.running;
  $('settings-changed').hidden=!state.dirty;
@@ -285,11 +286,10 @@ function finish(status,reason='',solver=state){
  for(const worker of solver.workers)worker.terminate();
  solver.workers=[];
  if(solver.workerUrl){URL.revokeObjectURL(solver.workerUrl);solver.workerUrl=null;}
- clearInterval(solver.clockTimer);solver.status=status;solver.running=false;
+ clearInterval(solver.clockTimer);clearTimeout(solver.deadlineTimer);solver.status=status;solver.running=false;
  solver.elapsed=((performance.now()-solver.started)/1000).toFixed(1)+'s';
- const partial=status==='INCOMPLETE',batch=status==='BATCH',count=solver.records.length;
- if(!batch)solver.batchCursor=null;
- setStatus(()=>batch?t('{n} lineups in this batch',{n:fmt(count)}):partial?t('{reason} · {n} partial matches',{reason:typeof reason==='function'?reason():t(reason||'Search stopped'),n:fmt(count)}):t(solver.config.mode==='sona'?'Last batch · {n} lineups':'Search complete · {n} qualifying lineups',{n:fmt(count)}),partial?'partial':'',solver);
+ const partial=status==='INCOMPLETE',count=solver.records.length;
+ setStatus(()=>partial?t('{reason} · {n} partial matches',{reason:typeof reason==='function'?reason():t(reason||'Search stopped'),n:fmt(count)}):t('Search complete · {n} qualifying lineups',{n:fmt(count)}),partial?'partial':'',solver);
  if(solver===state){
   renderSearchControls();updateStats();filterResults();
   if(partial)notify(t('Partial results: the search did not enumerate every lineup.'));
@@ -300,11 +300,10 @@ function showPreset(solver,bytes){
  setStatus(()=>t('Complete preset · {n} verified lineups',{n:fmt(solver.records.length)}),'',solver);
  if(solver===state){renderSearchControls();updateStats();filterResults(false);}
 }
-async function runSearch(event,after=null){
+async function runSearch(event){
  event?.preventDefault();if(state.running||state.status==='LOADING')return;if(state.exporting){notify(t('Wait for the CSV export to finish.'));return;}
- let c;try{if(!$('criteria-form').reportValidity())return;c=after?state.config:readConfig();}catch(e){$('form-error').textContent=t(e.message);$('form-error').hidden=false;return;}
+ let c;try{if(!$('criteria-form').reportValidity())return;c=readConfig();}catch(e){$('form-error').textContent=t(e.message);$('form-error').hidden=false;return;}
  const solver=state,id=++solver.searchId;
- solver.batchCursor=null;
  clearResults(c);solver.started=performance.now();solver.branches=0;solver.elapsed='';
  if(isPreset(c,solver.defaults)&&solver.preset){
   showPreset(solver,filterRequiredRecords(DATA,solver.preset,c));return;
@@ -313,11 +312,31 @@ async function runSearch(event,after=null){
  solver.status='RUNNING';solver.running=true;renderSearchControls();updateStats();setStatus(()=>t('Searching all eligible combinations…'),'running',solver);$('empty-state').hidden=true;
  const pool=prepare(DATA,c).pool;
  if(!pool.length){finish('COMPLETE');return;}
- const paged=c.mode==='sona',n=paged?1:Math.min(c.threads,pool.length);let done=0,complete=true;
- const workerCode=$('solver-source').textContent.replace(/^export /gm,'')+`\nself.onmessage=e=>{try{const {data,c,firstIndices,deadline,after,maxMatches}=e.data;const search=c.mode==='sona'?solveSonaBatch:solve;const result=search(data,c,{firstIndices,deadline,after,maxMatches,onChunk:a=>self.postMessage({chunk:a},[a.buffer]),onProgress:p=>self.postMessage({progress:p})});self.postMessage({done:result});}catch(error){self.postMessage({error:error.message});}};`;
+ const streaming=c.mode==='sona',n=streaming?1:Math.min(c.threads,pool.length);let done=0,complete=true;
+ const workerCode=$('solver-source').textContent.replace(/^export /gm,'')+`
+let stream;
+function step(){
+ const {data,c,deadline}=stream,maxMatches=512;
+ const buffer=new Uint8Array(maxMatches*solverRecordSize(c));let length=0;
+ const result=solveSonaBatch(data,c,{deadline,after:stream.cursor,maxMatches,onChunk:chunk=>{buffer.set(chunk,length);length+=chunk.length;}});
+ stream.nodes+=result.nodes;
+ stream.cursor=result.cursor;
+ if(length){const chunk=buffer.subarray(0,length);self.postMessage({chunk},[chunk.buffer]);}
+ if(result.status==='BATCH')self.postMessage({resume:true,progress:{nodes:stream.nodes}});
+ else self.postMessage({done:result});
+}
+self.onmessage=e=>{try{
+ if(e.data.resume){step();return;}
+ const {data,c,firstIndices,deadline}=e.data;
+ if(c.mode==='sona'){stream={data,c,deadline,nodes:0,cursor:null};step();return;}
+ const result=solve(data,c,{firstIndices,deadline,onChunk:a=>self.postMessage({chunk:a},[a.buffer]),onProgress:p=>self.postMessage({progress:p})});
+ self.postMessage({done:result});
+}catch(error){self.postMessage({error:error.message});}};
+`;
  solver.workerUrl=URL.createObjectURL(new Blob([workerCode],{type:'application/javascript'}));solver.progress=new Array(n).fill(null);solver.lastUpdate=0;
  solver.clockTimer=setInterval(()=>{solver.elapsed=((performance.now()-solver.started)/1000).toFixed(0)+'s';if(state===solver)$('elapsed').textContent=solver.elapsed;},1000);
  const deadline=Date.now()+c.max_seconds*1000;
+ if(streaming)solver.deadlineTimer=setTimeout(()=>{if(solver.running&&solver.searchId===id)finish('INCOMPLETE','Time limit reached',solver);},c.max_seconds*1000);
  try{
   for(let i=0;i<n;i++){
    const w=new Worker(solver.workerUrl);solver.workers.push(w);
@@ -328,11 +347,12 @@ async function runSearch(event,after=null){
      if(state===solver&&performance.now()-solver.lastUpdate>1200){solver.lastUpdate=performance.now();renderSearchStatus();updateStats();}
     }
     if(m.error){finish('INCOMPLETE',()=>t('Search error: {error}',{error:m.error}),solver);return;}
-    if(m.done?.status==='BATCH'){solver.batchCursor=m.done.cursor;finish('BATCH','',solver);return;}
+    // Acknowledge each consumed chunk after yielding to the UI. This keeps the worker queue bounded.
+    if(m.resume)setTimeout(()=>{if(solver.running&&solver.searchId===id)w.postMessage({resume:true});},30);
     if(m.done){done++;complete=complete&&m.done.status==='COMPLETE';if(done===n)finish(complete?'COMPLETE':'INCOMPLETE',complete?'':'Time limit reached',solver);}
    };
    w.onerror=e=>{if(solver.running&&id===solver.searchId)finish('INCOMPLETE',()=>t('Worker error: {error}',{error:e.message}),solver);};
-   w.postMessage({data:DATA,c,firstIndices:pool.map((_,k)=>k).filter(k=>k%n===i),deadline,after,maxMatches:paged?240:undefined});
+   w.postMessage({data:DATA,c,firstIndices:pool.map((_,k)=>k).filter(k=>k%n===i),deadline});
   }
  }catch(e){finish('INCOMPLETE',()=>t('Worker error: {error}',{error:e.message}),solver);}
 }
@@ -368,7 +388,7 @@ function setBonus(trait,n){
 function download(blob,name){const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function exportCsv(){
  if(state.running||!state.filtered.length)return;
- const exportRows=state.filtered.slice();state.exporting=true;$('next-batch').disabled=true;$('search').disabled=true;$('language').disabled=true;
+ const exportRows=state.filtered.slice();state.exporting=true;$('search').disabled=true;$('language').disabled=true;
  $('export').disabled=true;notify(t('Preparing {n} lineups…',{n:fmt(exportRows.length)}));
  const quote=s=>'"'+String(s).replaceAll('"','""')+'"';
  const c=state.config,lowCost=c.target_cost<4;
@@ -393,8 +413,8 @@ async function exportCsv(){
     text+=[...numbers,quote(team.map(u=>unitLabel(u)).join(' | ')),quote(active),quote(Object.entries(c.trait_bonuses||{}).map(([name,n])=>traitLabel(name)+':+'+n).join('; ')),quote(team.filter(u=>u.unlock).map(u=>unitLabel(u)).join(' | ')),t(state.status)].join(',')+'\r\n';
    }parts.push(text);await new Promise(resolve=>setTimeout(resolve,0));
   }
-  download(new Blob(parts,{type:'text/csv;charset=utf-8'}),`eightfold-${c.mode==='sona'?'sona-batch-':c.min_active_traits?'smeech-':lowCost?c.target_cost+'cost-':''}${getLanguage()}-${state.status==='BATCH'?'batch':state.status==='COMPLETE'?'complete':'PARTIAL'}-${exportRows.length}.csv`);notify(t('Exported {n} lineups.',{n:fmt(exportRows.length)}));
- }catch(e){notify(t('Export failed: {error}',{error:e.message}));}finally{state.exporting=false;$('search').disabled=false;$('export').disabled=false;$('language').disabled=false;$('next-batch').disabled=false;}
+  download(new Blob(parts,{type:'text/csv;charset=utf-8'}),`eightfold-${c.mode==='sona'?'sona-':c.min_active_traits?'smeech-':lowCost?c.target_cost+'cost-':''}${getLanguage()}-${state.status==='COMPLETE'?'complete':'PARTIAL'}-${exportRows.length}.csv`);notify(t('Exported {n} lineups.',{n:fmt(exportRows.length)}));
+ }catch(e){notify(t('Export failed: {error}',{error:e.message}));}finally{state.exporting=false;$('search').disabled=false;$('export').disabled=false;$('language').disabled=false;}
 }
 function bindEvents(){
  $('criteria-form').addEventListener('submit',runSearch);$('criteria-form').addEventListener('input',e=>{if(!e.target.closest('.collab-section'))markDirty();});
@@ -405,7 +425,6 @@ function bindEvents(){
  $('language').addEventListener('change',()=>applyLanguage($('language').value));
  $('add-emblem').addEventListener('click',()=>{const trait=$('emblem-trait').value;setBonus(trait,(state.bonuses[trait]||0)+1);});
  $('stop').addEventListener('click',()=>finish('INCOMPLETE','Stopped by you'));
- $('next-batch').addEventListener('click',()=>{if(!state.dirty&&state.batchCursor)runSearch(null,state.batchCursor);});
  $('result-query').addEventListener('input',()=>{clearTimeout(state.filterTimer);state.filterTimer=setTimeout(()=>filterResults(),180);});
  for(const id of ['champion-filter','score-filter','sort'])$(id).addEventListener('change',()=>filterResults());
  $('prev').addEventListener('click',()=>{if(state.page>0){state.page--;renderResults();$('lineup-grid').scrollIntoView({behavior:'smooth',block:'start'});}});

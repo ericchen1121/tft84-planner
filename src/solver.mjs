@@ -1,6 +1,6 @@
 /* Exact, weighted-population DFS. Shared by the browser workers and Node tests. */
 export const DEFAULTS = Object.freeze({
-  population:8,target_cost:4,min_four_cost:4,max_four_cost:16,min_five_cost:0,max_five_cost:1,min_trait_score:16,
+  population:8,target_cost:4,min_four_cost:4,max_four_cost:16,max_low_cost:16,min_five_cost:0,max_five_cost:1,min_trait_score:16,
   min_frontline:5,frontline_max_range:2,min_backline_four_cost:2,
   include_unique_traits:true,include_seven_cost:true,score_mode:'breakpoint',
   backline_role_keywords:['Marksman','Caster','Specialist_Ammo'],
@@ -14,7 +14,7 @@ const LOW_COST_RULES={
 };
 
 export function solverDefaults(cost=4){
-  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:10,
+  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:10,max_seconds:120,max_low_cost:4,
     min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
     required_unit_ids:['u93','u92']};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
@@ -99,6 +99,7 @@ export function filterRequiredRecords(data,bytes,settings={}){
 export function prepare(data, settings={}) {
   const c={...DEFAULTS,...settings};
   if(c.mode==='sona'){
+    c.max_seconds=Math.min(c.max_seconds,120);
     c.min_frontline=0;
     c.min_backline_four_cost=0;
     c.min_backline_target_cost=0;
@@ -106,7 +107,7 @@ export function prepare(data, settings={}) {
   c.min_target_cost??=c.target_cost===4?c.min_four_cost:0;
   c.min_backline_target_cost??=c.target_cost===4?c.min_backline_four_cost:0;
   if(![1,2,3,4].includes(c.target_cost))throw Error('Target cost must be from 1 to 4.');
-  for(const k of ['population','min_active_traits','min_four_cost','max_four_cost','min_target_cost','min_backline_target_cost','min_five_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_four_cost','max_seconds','threads'])
+  for(const k of ['population','min_active_traits','min_four_cost','max_four_cost','max_low_cost','min_target_cost','min_backline_target_cost','min_five_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_four_cost','max_seconds','threads'])
     if(!Number.isInteger(c[k])||c[k]<0) throw Error(`Invalid ${k.replaceAll('_',' ')}`);
   if(c.population<1||c.population>16||c.max_seconds<1||c.threads<1||c.threads>16)throw Error('Population: 1–16; time limit: at least 1 second; workers: 1–16.');
   if(!['active_members','breakpoint','all_members'].includes(c.score_mode))throw Error('Unknown scoring method.');
@@ -154,7 +155,7 @@ export function prepare(data, settings={}) {
     const front=+(u.range<=c.frontline_max_range),four=+(u.cost===4);
     const ts=allTraits[index].map(t=>tids.get(t)).filter(t=>thresholds[t]>0||requiredIds.has(t));
     const target=+(u.cost===c.target_cost);
-    return {...u,index,group:groupIds.get(group),front,four,target,five:+(u.cost===5),
+    return {...u,index,group:groupIds.get(group),front,four,target,five:+(u.cost===5),low:+(u.cost<=3),
       carry:+(target&&isBacklineCarry(u,c)),
       ts,traitMass:ts.reduce((sum,t)=>sum+(thresholds[t]?weights[t]:0),0)};
   }).filter(u=>!excluded.has(u.id)&&(c.include_seven_cost||u.cost!==7))
@@ -211,7 +212,8 @@ export function solveSonaBatch(data,settings,options={}){
 function solvePrepared(data,p,options) {
   const {c,pool:U,points,thresholds,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential,bands,bonusBandMass}=p;
   const counts=new Uint8Array(bonuses),chosen=new Uint8Array(c.population),groups=new Uint8Array(data.units.length);
-  const auto=sonaAutoBand(c),recordSize=solverRecordSize(c),chunkRows=4096;
+  const {after,maxMatches=Infinity}=options;
+  const auto=sonaAutoBand(c),recordSize=solverRecordSize(c),chunkRows=Math.max(1,Math.min(4096,maxMatches));
   let output=new Uint8Array(recordSize*chunkRows),pos=0,matches=0,nodes=0,finished=0,stopped=false;
   const started=Date.now(),deadline=options.deadline||started+c.max_seconds*1000;
   let lastReport=started;
@@ -220,7 +222,6 @@ function solvePrepared(data,p,options) {
   const deficits=new Uint8Array(256);
   let activeDistinct=distinctTraits.filter(t=>counts[t]>=distinctThresholds[t]).length;
   const partitions=options.firstIndices||U.map((_,i)=>i);
-  const {after,maxMatches=Infinity}=options;
   const poolIndex=maxMatches<Infinity?new Map(U.map((unit,i)=>[unit.index,i])):null;
   let cursor=null,hasMore=false;
   function flush(){if(pos){options.onChunk?.(output.slice(0,pos));output=new Uint8Array(recordSize*chunkRows);pos=0;}}
@@ -252,7 +253,7 @@ function solvePrepared(data,p,options) {
     }
     if(best&&bestScore>=c.min_trait_score)save(depth,bestScore,best.option);
   }
-  function visit(start,left,depth,four,five,target,front,back,score,mass,followingCursor){
+  function visit(start,left,depth,four,five,low,target,front,back,score,mass,followingCursor){
     nodes++;
     if((nodes&262143)===0){
       const now=Date.now();
@@ -294,11 +295,11 @@ function solvePrepared(data,p,options) {
     const nextCursorIndex=followingCursor?after[depth]:-1;
     for(let i=Math.max(start,nextCursorIndex,shardStart??0);i<end&&i<U.length;i++){
       const u=U[i];
-      if(u.slots>left||four+u.four>c.max_four_cost||five+u.five>c.max_five_cost||groups[u.group])continue;
+      if(u.slots>left||four+u.four>c.max_four_cost||five+u.five>c.max_five_cost||low+u.low>c.max_low_cost||groups[u.group])continue;
       if(nc>ST[i]||nt>SF[i]||nb>SB[i])break;
       chosen[depth]=u.index;groups[u.group]=1;
       const delta=add(u);
-      visit(i+1,left-u.slots,depth+1,four+u.four,five+u.five,target+u.target,front+u.front,back+u.carry,score+delta,mass+u.traitMass,followingCursor&&i===nextCursorIndex);
+      visit(i+1,left-u.slots,depth+1,four+u.four,five+u.five,low+u.low,target+u.target,front+u.front,back+u.carry,score+delta,mass+u.traitMass,followingCursor&&i===nextCursorIndex);
       remove(u);groups[u.group]=0;
       if(stopped)return;
     }
@@ -307,9 +308,9 @@ function solvePrepared(data,p,options) {
     if(after&&first<after[0])continue;
     if(Date.now()>=deadline){stopped=true;break;}
     const u=U[first];
-    if(!missingRequired&&(!requiredUnits.size||first===0)&&u&&u.slots<=c.population&&u.four<=c.max_four_cost&&u.five<=c.max_five_cost){
+    if(!missingRequired&&(!requiredUnits.size||first===0)&&u&&u.slots<=c.population&&u.four<=c.max_four_cost&&u.five<=c.max_five_cost&&u.low<=c.max_low_cost){
       chosen[0]=u.index;groups[u.group]=1;const score=initialScore+add(u);
-      visit(first+1,c.population-u.slots,1,u.four,u.five,u.target,u.front,u.carry,score,initialMass+u.traitMass,Boolean(after&&first===after[0]));
+      visit(first+1,c.population-u.slots,1,u.four,u.five,u.low,u.target,u.front,u.carry,score,initialMass+u.traitMass,Boolean(after&&first===after[0]));
       remove(u);groups[u.group]=0;
     }
     if(stopped)break;finished++;
