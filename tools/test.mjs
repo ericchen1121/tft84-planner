@@ -292,8 +292,8 @@ assert.deepEqual([sona.population,sona.min_five_cost,sona.max_five_cost,sona.min
 assert.deepEqual(sona.required_unit_ids.map(id=>data.units.find(u=>u.id===id).name),['Sona','Smeech']);
 assert.deepEqual(sona.required_traits,{});
 assert.equal(sona.max_low_cost,4);
-assert.equal(sona.max_seconds,120);
-assert.equal(prepare(data,{...sona,max_seconds:600}).c.max_seconds,120);
+assert.equal(sona.max_seconds,solverDefaults(4).max_seconds);
+assert.equal(prepare(data,{...sona,max_seconds:600}).c.max_seconds,600);
 assert.equal(prepare(data,sona).pool.length,data.units.length);
 assert.throws(()=>prepare(data,{...sona,min_five_cost:3,max_five_cost:2}),/cannot exceed/);
 const sonaFixture={...data,units:data.units.filter(u=>[...sona.required_unit_ids,'u10','u17','u18','u47','u74','u78','u71','u72','u82','u90'].includes(u.id))};

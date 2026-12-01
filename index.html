@@ -146,7 +146,9 @@ html[lang="zh-Hant"] .eyebrow,html[lang="zh-Hant"] .stat-card small{letter-spaci
 
 #info-balance-body ul{margin:0;padding-inline-start:22px;display:grid;gap:8px}
 
-.sona-mode :is(.population-field,.target-cost-field,.frontline-fields,.criteria-switches,.advanced,#desktop-trait-settings>summary){display:none}
+.sona-mode :is(.population-field,.target-cost-field,.frontline-fields,.criteria-switches,#desktop-trait-settings>summary){display:none}
+.sona-mode .advanced-body>:not(.advanced-time-row),.sona-mode .advanced-frontline-range{display:none}
+.sona-mode .advanced-time-row{grid-template-columns:1fr;max-width:320px}
 .sona-mode .criteria-basic{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
 .sona-mode .criteria-basic .population-field{grid-column:auto}
 .sona-mode .criteria-traits :is(.required-section,.emblem-section){grid-column:1/-1}
@@ -221,7 +223,7 @@ html[lang="zh-Hant"] .eyebrow,html[lang="zh-Hant"] .stat-card small{letter-spaci
   <div class="workspace">
     <section class="criteria panel" aria-labelledby="criteria-title">
       <div class="panel-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2 id="criteria-title">Search criteria</h2></div><button id="reset" class="text-button muted">Reset</button></div>
-      <form id="criteria-form"><p id="sona-rules" class="field-hint" hidden>10 population · Sona and Smeech required · At least 3 Collab</p><p id="sona-position-note" class="field-hint" hidden>No frontline or four-cost backline minimum.</p><p id="sona-time-note" class="field-hint" hidden>The search stops automatically after two minutes.</p><div id="sona-feature-slot" hidden></div><div class="criteria-basic"><div class="population-field"><label class="field-title" for="population">Team population <span>Total slots</span></label><div class="stepper large-stepper"><button type="button" data-step="population:-1" aria-label="Decrease population">−</button><input id="population" name="population" type="number" min="1" max="16" value="8"><span>slots</span><button type="button" data-step="population:1" aria-label="Increase population">+</button></div>
+      <form id="criteria-form"><p id="sona-rules" class="field-hint" hidden>10 population · Sona and Smeech required · At least 3 Collab</p><p id="sona-position-note" class="field-hint" hidden>No frontline or four-cost backline minimum.</p><div id="sona-feature-slot" hidden></div><div class="criteria-basic"><div class="population-field"><label class="field-title" for="population">Team population <span>Total slots</span></label><div class="stepper large-stepper"><button type="button" data-step="population:-1" aria-label="Decrease population">−</button><input id="population" name="population" type="number" min="1" max="16" value="8"><span>slots</span><button type="button" data-step="population:1" aria-label="Increase population">+</button></div>
         </div><div class="field-pair cost-fields"><div class="target-cost-field"><label class="field-title" for="min_target_cost"><i class="cost-dot cost-4" id="target-cost-dot"></i><span id="target-cost-min-label">4-cost minimum</span></label><input id="min_target_cost" name="min_target_cost" type="number" min="0" max="16" value="4"></div><div id="min-five-field" hidden><label class="field-title" for="min_five_cost"><i class="cost-dot cost-5"></i>5-cost minimum</label><input id="min_five_cost" name="min_five_cost" type="number" min="0" max="16" value="0"></div><div id="max-low-field" hidden><label class="field-title" for="max_low_cost">3-cost or lower maximum</label><input id="max_low_cost" name="max_low_cost" type="number" min="0" max="8" value="4"></div><div><label class="field-title" for="max_five_cost"><i class="cost-dot cost-5"></i>5-cost maximum</label><input id="max_five_cost" name="max_five_cost" type="number" min="0" max="16" value="1"></div></div>
         
         <div id="max-four-field" hidden><label class="field-title" for="max_four_cost"><i class="cost-dot cost-4"></i>4-cost maximum</label><input id="max_four_cost" name="max_four_cost" type="number" min="0" max="16" value="16"></div><div><div id="synergy-score-field"><label class="field-title" for="min_trait_score">Minimum synergy score <output id="score-output">16</output></label><input id="min_trait_score" name="min_trait_score" type="range" min="0" max="30" value="16"><div class="range-labels"><span>0</span><span>30</span></div><p class="field-hint">The default score uses the highest reached trait tier.</p></div><div id="smeech-rule" hidden><strong class="field-title" id="smeech-minimum"></strong><p class="field-hint">Two K/DA champions activate one trait.</p></div>
@@ -253,7 +255,7 @@ html[lang="zh-Hant"] .eyebrow,html[lang="zh-Hant"] .stat-card small{letter-spaci
         <label class="toggle-line"><span>Include 7-cost champions<small>Unlock requirements are not checked</small></span><input name="include_seven_cost" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
         </div><details class="advanced"><summary>Advanced options <span>⌄</span></summary><div class="advanced-body">
           <label class="field-title" for="score_mode">Scoring method</label><select id="score_mode" name="score_mode"><option value="breakpoint" selected>Highest reached breakpoint</option><option value="active_members">Active trait members</option><option value="all_members">All trait members</option></select>
-          <div class="field-pair"><div><label class="field-title" for="frontline_max_range">Frontline range ≤</label><input id="frontline_max_range" name="frontline_max_range" type="number" min="0" max="6" value="2"></div><div><label class="field-title" for="max_seconds">Search limit (sec)</label><input id="max_seconds" name="max_seconds" type="number" min="1" max="3600" value="590"></div></div>
+          <div class="field-pair advanced-time-row"><div class="advanced-frontline-range"><label class="field-title" for="frontline_max_range">Frontline range ≤</label><input id="frontline_max_range" name="frontline_max_range" type="number" min="0" max="6" value="2"></div><div><label class="field-title" for="max_seconds">Search limit (sec)</label><input id="max_seconds" name="max_seconds" type="number" min="1" max="3600" value="590"></div></div>
           <div id="sona-feature-advanced"><div id="sona-feature-control">
             <label class="field-title" for="sona_feature_trait">Sona featured trait</label><select id="sona_feature_trait" name="sona_feature_trait"><option value="">None specified</option></select>
             <p class="field-hint">Sona counts as one champion for her featured trait.</p>
@@ -351,7 +353,7 @@ const LOW_COST_RULES={
 };
 
 export function solverDefaults(cost=4){
-  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:10,max_seconds:120,max_low_cost:4,
+  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:10,max_low_cost:4,
     min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
     required_unit_ids:['u93','u92']};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
@@ -436,7 +438,6 @@ export function filterRequiredRecords(data,bytes,settings={}){
 export function prepare(data, settings={}) {
   const c={...DEFAULTS,...settings};
   if(c.mode==='sona'){
-    c.max_seconds=Math.min(c.max_seconds,120);
     c.min_frontline=0;
     c.min_backline_four_cost=0;
     c.min_backline_target_cost=0;
@@ -1095,7 +1096,7 @@ const LOW_COST_RULES={
 };
 
 function solverDefaults(cost=4){
-  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:10,max_seconds:120,max_low_cost:4,
+  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:10,max_low_cost:4,
     min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
     required_unit_ids:['u93','u92']};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
@@ -1180,7 +1181,6 @@ function filterRequiredRecords(data,bytes,settings={}){
 function prepare(data, settings={}) {
   const c={...DEFAULTS,...settings};
   if(c.mode==='sona'){
-    c.max_seconds=Math.min(c.max_seconds,120);
     c.min_frontline=0;
     c.min_backline_four_cost=0;
     c.min_backline_target_cost=0;
@@ -1449,7 +1449,6 @@ const TRAIT_ZH=Object.freeze({
 const UI_ZH=Object.freeze({
   'Sona Solver':'琴女求解器',
   '3-cost or lower maximum':'3 費以下最多',
-  'The search stops automatically after two minutes.':'搜尋最長 2 分鐘，時間到會自動停止。',
   'Filters, sorting, and CSV apply to the results found so far.':'篩選、排序與 CSV 匯出適用於已找到的陣容。',
   'Score ≥ {score} · 5-costs {min}–{max} · ≤{low} low-cost champions':'羈絆分數 ≥ {score} · 五費棋 {min}～{max} 張 · 3 費以下最多 {low} 張',
   'Trait contribution':'羈絆貢獻優先',
@@ -2211,10 +2210,8 @@ function renderSolverLabels(){
  $('criteria-form').classList.toggle('sona-mode',sona);
  $('sona-rules').hidden=!sona;
  $('sona-position-note').hidden=!sona;
- $('sona-time-note').hidden=!sona;
  $('min-five-field').hidden=!sona;
  $('max-low-field').hidden=!sona;
- $('max_seconds').disabled=sona;
  for(const id of ['min_frontline','min_backline_target_cost'])$(id).disabled=sona;
  const featureSlot=$(sona?'sona-feature-slot':'sona-feature-advanced'),feature=$('sona-feature-control');
  if(feature.parentElement!==featureSlot)featureSlot.append(feature);
