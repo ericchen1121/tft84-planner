@@ -46,7 +46,6 @@ export const TRAIT_ZH=Object.freeze({
 export const UI_ZH=Object.freeze({
   'Sona Solver':'琴女求解器',
   '3-cost or lower maximum':'3 費以下最多',
-  'The search stops automatically after two minutes.':'搜尋最長 2 分鐘，時間到會自動停止。',
   'Filters, sorting, and CSV apply to the results found so far.':'篩選、排序與 CSV 匯出適用於已找到的陣容。',
   'Score ≥ {score} · 5-costs {min}–{max} · ≤{low} low-cost champions':'羈絆分數 ≥ {score} · 五費棋 {min}～{max} 張 · 3 費以下最多 {low} 張',
   'Trait contribution':'羈絆貢獻優先',
