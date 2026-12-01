@@ -82,12 +82,13 @@
 .collab-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:center;gap:8px}
 .collab-toolbar select{width:100%;min-width:0}
 #collab-selected:not(:empty){margin-top:8px}
-#collab-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:8px;max-height:220px;overflow:auto}
+#collab-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px;max-height:220px;overflow:auto}
 #collab-options:not(:empty){margin-top:8px}
 #collab-options button,#collab-selected{display:flex;gap:4px;align-items:center}
 #collab-options button{justify-content:center;padding:6px}
 #collab-options button[aria-pressed="true"]{border-color:var(--gold)}
-.collab-section .portrait{width:clamp(24px,7vw,34px);height:clamp(24px,7vw,34px)}
+.collab-section :is(#collab-selected,#collab-options button)>div{width:34px;min-width:0}
+.collab-section .portrait{width:100%;height:auto;aspect-ratio:1}
 .collab-section .portrait img{object-position:center}
 .collab-section .cost-label{display:none}
 @media(max-width:420px){.collab-toolbar .text-button{grid-column:1/-1;justify-self:start}}
