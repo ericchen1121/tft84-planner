@@ -23,6 +23,8 @@ function brute(data,c){
   if(team.reduce((s,u)=>s+u.slots,0)!==c.population)return;
   if(new Set(team.map(u=>u.exclusive_group||u.id)).size!==team.length)return;
   if((c.required_unit_ids||[]).some(id=>!team.some(u=>u.id===id)))return;
+  if(team.filter(u=>u.cost===5).length<(c.min_five_cost||0))return;
+  if(c.mode==='sona'&&team.filter(u=>effectiveTraits(u,c).includes('Collab')).length<3)return;
   const target=team.filter(u=>u.cost===c.target_cost);
   if(target.length<(c.min_target_cost??c.min_four_cost)||team.filter(u=>u.cost===4).length>c.max_four_cost||team.filter(u=>u.cost===5).length>c.max_five_cost)return;
   if(team.filter(u=>u.range<=c.frontline_max_range).length<c.min_frontline)return;
@@ -275,12 +277,17 @@ assert.deepEqual(data.units.slice().sort((a,b)=>a.cost-b.cost||a.name.localeComp
 function populateOrder(){setLanguage('zh-Hant');populate();return selectNodes.get('extra-unit').options.map(o=>o.value);}
 
 const sona=solverDefaults('sona');
-assert.deepEqual([sona.population,sona.max_five_cost,sona.min_target_cost,sona.min_backline_target_cost,sona.min_frontline,sona.min_trait_score],[10,16,0,0,0,0]);
+assert.deepEqual([sona.population,sona.min_five_cost,sona.max_five_cost,sona.min_target_cost,sona.min_backline_target_cost,sona.min_frontline,sona.min_trait_score],[10,2,8,0,0,0,10]);
 assert.deepEqual(sona.required_unit_ids.map(id=>data.units.find(u=>u.id===id).name),['Sona','Smeech']);
-assert.deepEqual(sona.required_traits,{Collab:3});
+assert.deepEqual(sona.required_traits,{});
+assert.equal(prepare(data,sona).pool.length,data.units.length);
+assert.throws(()=>prepare(data,{...sona,min_five_cost:3,max_five_cost:2}),/cannot exceed/);
 const sonaFixture={...data,units:data.units.filter(u=>[...sona.required_unit_ids,'u10','u17','u18','u47','u74','u78','u71','u72','u82','u90'].includes(u.id))};
 const sonaConfig={...sona,collab_unit_ids:groups[0].filter(id=>sonaFixture.units.some(u=>u.id===id))};
 compare(sonaFixture,sonaConfig);
+for(const min_five_cost of [0,2,3,4])compare(sonaFixture,{...sonaConfig,min_five_cost});
+compare(sonaFixture,{...sonaConfig,max_five_cost:2,required_unit_ids:[...sona.required_unit_ids,'u78'],exclude_unit_ids:['u82']});
+compare(sonaFixture,{...sonaConfig,required_traits:{Collab:3},required_trait_mode:'exact_tier'});
 function collectSona(config,options={}){
  const chunks=[];
  const result=solve(sonaFixture,config,{...options,onChunk:chunk=>chunks.push(Buffer.from(chunk))});

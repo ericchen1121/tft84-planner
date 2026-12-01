@@ -1,6 +1,6 @@
 /* Exact, weighted-population DFS. Shared by the browser workers and Node tests. */
 export const DEFAULTS = Object.freeze({
-  population:8,target_cost:4,min_four_cost:4,max_four_cost:16,max_five_cost:1,min_trait_score:16,
+  population:8,target_cost:4,min_four_cost:4,max_four_cost:16,min_five_cost:0,max_five_cost:1,min_trait_score:16,
   min_frontline:5,frontline_max_range:2,min_backline_four_cost:2,
   include_unique_traits:true,include_seven_cost:true,score_mode:'breakpoint',
   backline_role_keywords:['Marksman','Caster','Specialist_Ammo'],
@@ -14,9 +14,9 @@ const LOW_COST_RULES={
 };
 
 export function solverDefaults(cost=4){
-  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:0,
-    min_four_cost:0,min_target_cost:0,max_five_cost:16,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
-    required_unit_ids:['u93','u92'],required_traits:{Collab:3}};
+  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:10,
+    min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
+    required_unit_ids:['u93','u92']};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
   const rules=LOW_COST_RULES[cost];
@@ -97,12 +97,15 @@ export function prepare(data, settings={}) {
   c.min_target_cost??=c.target_cost===4?c.min_four_cost:0;
   c.min_backline_target_cost??=c.target_cost===4?c.min_backline_four_cost:0;
   if(![1,2,3,4].includes(c.target_cost))throw Error('Target cost must be from 1 to 4.');
-  for(const k of ['population','min_active_traits','min_four_cost','max_four_cost','min_target_cost','min_backline_target_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_four_cost','max_seconds','threads'])
+  for(const k of ['population','min_active_traits','min_four_cost','max_four_cost','min_target_cost','min_backline_target_cost','min_five_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_four_cost','max_seconds','threads'])
     if(!Number.isInteger(c[k])||c[k]<0) throw Error(`Invalid ${k.replaceAll('_',' ')}`);
   if(c.population<1||c.population>16||c.max_seconds<1||c.threads<1||c.threads>16)throw Error('Population: 1–16; time limit: at least 1 second; workers: 1–16.');
   if(!['active_members','breakpoint','all_members'].includes(c.score_mode))throw Error('Unknown scoring method.');
   const tids=new Map(data.traits.map((t,i)=>[t.name,i]));
-  const requirements=traitRequirements(data,c),requiredIds=new Set(requirements.map(r=>r.index));
+  if(c.min_five_cost>c.max_five_cost)throw Error('Five-cost minimum cannot exceed the maximum.');
+  const requirements=traitRequirements(data,c);
+  if(c.mode==='sona')requirements.push(...traitRequirements(data,{required_traits:{Collab:3},required_trait_mode:'at_least'}));
+  const requiredIds=new Set(requirements.map(r=>r.index));
   if(!c.trait_bonuses||typeof c.trait_bonuses!=='object'||Array.isArray(c.trait_bonuses))throw Error('Trait bonuses must be a trait-to-count object.');
   for(const [trait,n]of Object.entries(c.trait_bonuses))
     if(!tids.has(trait)||!Number.isInteger(n)||n<0||n>16)throw Error('Choose a known trait and a bonus from 0 to 16.');
@@ -142,9 +145,9 @@ export function prepare(data, settings={}) {
     .sort((a,b)=>Number(requiredUnits.has(b.id))-Number(requiredUnits.has(a.id))||b.carry-a.carry||(b.target*b.front)-(a.target*a.front)||b.front-a.front||b.ts.length-a.ts.length||a.index-b.index);
   const initialScore=data.traits.reduce((s,_,i)=>s+points[i*stride+bonuses[i]],0);
   const initialMass=data.traits.reduce((s,_,i)=>s+(thresholds[i]?bonuses[i]:0),0);
-  const N=pool.length,front=new Uint16Array(N+1),target=new Uint16Array(N+1),back=new Uint16Array(N+1),mass=new Uint16Array((N+1)*stride);
+  const N=pool.length,front=new Uint16Array(N+1),target=new Uint16Array(N+1),back=new Uint16Array(N+1),five=new Uint16Array(N+1),mass=new Uint16Array((N+1)*stride);
   for(let i=N-1;i>=0;i--){
-    front[i]=front[i+1]+pool[i].front;target[i]=target[i+1]+pool[i].target;back[i]=back[i+1]+pool[i].carry;
+    front[i]=front[i+1]+pool[i].front;target[i]=target[i+1]+pool[i].target;back[i]=back[i+1]+pool[i].carry;five[i]=five[i+1]+pool[i].five;
     for(let s=1;s<=c.population;s++)mass[i*stride+s]=Math.max(mass[(i+1)*stride+s],s>=pool[i].slots?pool[i].traitMass+mass[(i+1)*stride+s-pool[i].slots]:0);
   }
   if(initialMass+mass[c.population]>255)throw Error('Combined trait bonuses exceed the supported score range. Reduce bonus counts.');
@@ -156,11 +159,11 @@ export function prepare(data, settings={}) {
     return suffix;
   }):[];
   const requiredSuffix=requirements.map(r=>{const suffix=new Uint16Array(N+1);for(let i=N-1;i>=0;i--)suffix[i]=suffix[i+1]+Number(pool[i].ts.includes(r.index));return suffix;});
-  return {c,pool,points,thresholds,stride,front,target,back,mass,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential};
+  return {c,pool,points,thresholds,stride,front,target,back,five,mass,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential};
 }
 
 export function solve(data,settings={},options={}) {
-  const p=prepare(data,settings),{c,pool:U,points,stride,front:SF,target:ST,back:SB,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential}=p;
+  const p=prepare(data,settings),{c,pool:U,points,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential}=p;
   const counts=new Uint8Array(bonuses),chosen=new Uint8Array(c.population),groups=new Uint8Array(data.units.length);
   const recordSize=c.population+1,chunkRows=4096;
   let output=new Uint8Array(recordSize*chunkRows),pos=0,matches=0,nodes=0,finished=0,stopped=false;
@@ -193,7 +196,7 @@ export function solve(data,settings={},options={}) {
       if(now>=deadline){stopped=true;return;}
       if(now-lastReport>400){options.onProgress?.({nodes,matches,finished,total:partitions.length,elapsed:(now-started)/1000});lastReport=now;}
     }
-    if(stopped)return;
+    if(stopped||five+Math.min(left,SFive[start])<c.min_five_cost)return;
     for(let k=0;k<requirements.length;k++){
       const r=requirements[k],n=counts[r.index];
       if(n>r.max||n+Math.min(left,requiredSuffix[k][start])*r.weight<r.min)return;

@@ -15,7 +15,7 @@ const solverStates=Object.fromEntries(Object.entries(SOLVER_VIEWS).map(([view,co
 }));
 let state=solverStates.solver,initialPickers;
 const appUI={view:'solver',infoUnit:null,collabGroup:null,collabFilters:['','']};
-const criteriaNumbers=['population','min_target_cost','max_four_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_target_cost','max_seconds'];
+const criteriaNumbers=['population','min_target_cost','max_four_cost','min_five_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_target_cost','max_seconds'];
 const criteriaChoices=['include_unique_traits','include_seven_cost','score_mode','sona_feature_trait'];
 const solverPickers=['result-query','champion-filter','score-filter','sort','required-query','must-unit-query','ban-unit-query','pool-query','extra-unit','extra-trait','emblem-trait'];
 const baseMembership=DATA.traits.map(t=>DATA.units.filter(u=>u.traits.includes(t.name)).length);
@@ -33,11 +33,7 @@ function markDirty(){renderDesktopLayout();state.dirty=true;$('settings-changed'
 function syncLabels(){$('score-output').value=$('min_trait_score').value;$('range-label').textContent=$('frontline_max_range').value;}
 function readConfig(){
  const form=$('criteria-form'),c={...state.defaults};
- if(c.mode==='sona'){
-  if(appUI.collabGroup===null)throw Error('Select this match’s Collab group first.');
-  c.collab_unit_ids=COLLAB_GROUPS[appUI.collabGroup];
-  return c;
- }
+ if(c.mode==='sona'&&appUI.collabGroup===null)throw Error('Select this match’s Collab group first.');
  for(const k of criteriaNumbers){
   const input=form.elements.namedItem(k);
   if(!input.disabled)c[k]=Number(input.value);
@@ -45,14 +41,15 @@ function readConfig(){
  c.include_unique_traits=form.elements.namedItem('include_unique_traits').checked;
  c.include_seven_cost=form.elements.namedItem('include_seven_cost').checked;
  c.score_mode=$('score_mode').value;c.sona_feature_trait=$('sona_feature_trait').value||null;
- c.exclude_unit_ids=[...new Set([...state.excluded,...state.championRules[1]])];c.required_unit_ids=[...state.championRules[0]];c.extra_traits=JSON.parse(JSON.stringify(state.extras));c.trait_bonuses={...state.bonuses};
+ c.exclude_unit_ids=[...new Set([...state.excluded,...state.championRules[1]])];c.required_unit_ids=[...new Set([...c.required_unit_ids,...state.championRules[0]])];c.extra_traits=JSON.parse(JSON.stringify(state.extras));c.trait_bonuses={...state.bonuses};
  c.collab_unit_ids=appUI.collabGroup===null?[]:COLLAB_GROUPS[appUI.collabGroup];
  c.required_traits={...state.required};c.required_trait_mode=state.requiredMode;
+ if(c.required_unit_ids.some(id=>c.exclude_unit_ids.includes(id)))throw Error('A required champion is excluded from the pool.');
  c.threads=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||4)-1));
  prepare(DATA,c);return c;
 }
 function isPreset(c,defaults=solverDefaults(c.target_cost)){
- return ['population','target_cost','max_four_cost','max_five_cost','min_trait_score','min_active_traits','min_frontline','frontline_max_range','include_unique_traits','include_seven_cost','score_mode'].every(k=>c[k]===defaults[k])&&
+ return ['population','target_cost','max_four_cost','min_five_cost','max_five_cost','min_trait_score','min_active_traits','min_frontline','frontline_max_range','include_unique_traits','include_seven_cost','score_mode'].every(k=>c[k]===defaults[k])&&
   (c.min_target_cost??c.min_four_cost)===defaults.min_target_cost&&(c.min_backline_target_cost??c.min_backline_four_cost)===defaults.min_backline_target_cost&&
   !c.sona_feature_trait&&!c.collab_unit_ids.length&&!Object.keys(c.extra_traits).length&&!Object.values(c.trait_bonuses||{}).some(n=>n>0);
 }
@@ -87,6 +84,7 @@ function renderSolverLabels(){
  const cost=state.defaults.target_cost,label=t(cost+'-cost'),smeech=state.defaults.min_active_traits>0,sona=state.defaults.mode==='sona';
  $('criteria-form').classList.toggle('sona-mode',sona);
  $('sona-rules').hidden=!sona;
+ $('min-five-field').hidden=!sona;
  $('four-cost-hero').hidden=sona||smeech||cost!==4;
  $('low-cost-hero').hidden=!sona&&!smeech&&cost===4;
  $('smeech-rule').hidden=!smeech;
@@ -205,7 +203,7 @@ function renderResults(){
   const btn=el('button','board-link');btn.append(document.createTextNode(t('View board')),el('span','','↗'));btn.addEventListener('click',()=>showBoard(r));const actions=el('div','lineup-actions');actions.append(teamCodeButton(ordered),btn);bottom.append(metrics,actions);card.append(bottom);fragment.append(card);
  }
  $('lineup-grid').replaceChildren(fragment);$('empty-state').hidden=rows.length>0||state.running||state.status==='LOADING';
- $('empty-message').textContent=t(c.mode==='sona'&&!state.records.length?'Select this match’s Collab group and search.':state.records.length?'Clear the result filters to see more lineups.':c.min_active_traits?'Try fewer frontline units or adjust the champion conditions.':'Try a lower synergy score or fewer frontline units.');
+ $('empty-message').textContent=t(c.mode==='sona'&&!state.records.length?(state.status==='READY'?'Select this match’s Collab group and search.':'Try a lower score or adjust the champion and trait requirements.'):state.records.length?'Clear the result filters to see more lineups.':c.min_active_traits?'Try fewer frontline units or adjust the champion conditions.':'Try a lower synergy score or fewer frontline units.');
  $('visible-count').textContent=t('{n} results',{n:fmt(state.filtered.length)});
  $('page-label').textContent=t('{start}–{end} of {n}',{start:state.filtered.length?fmt(start+1):0,end:fmt(Math.min(start+state.pageSize,state.filtered.length)),n:fmt(state.filtered.length)});
  $('prev').disabled=state.page===0;$('next').disabled=state.page>=maxPage-1;
@@ -214,9 +212,9 @@ function renderResults(){
  $('results-context').textContent=t(coreContext,{population:c.population,min:c.min_target_cost,max:c.max_four_cost,cost,unique:t(c.include_unique_traits?'Unique traits included':'Unique traits excluded'),bonus:bonusTotal?t(' · +{n} trait bonuses',{n:bonusTotal}):''});
  if(c.collab_unit_ids.length)$('results-context').textContent+=' · '+t('Collab group applied');
  if(c.min_active_traits)$('results-context').textContent+=' · '+t('{n}+ active non-unique traits',{n:c.min_active_traits});
- if(c.mode==='sona')$('results-context').textContent=t('10 population · Sona and Smeech required · At least 3 Collab');
+ if(c.mode==='sona')$('results-context').textContent=t('10 population · Sona and Smeech required · At least 3 Collab')+' · '+t('Score ≥ {score} · 5-costs {min}–{max}',{score:c.min_trait_score,min:c.min_five_cost,max:c.max_five_cost});
  $('results-disclaimer').textContent=t(c.mode==='sona'?'Filters and CSV apply to the current batch.':'Combinations, not strength rankings');
- const required=c.mode==='sona'?'':requiredSummary(c);if(required)$('results-context').textContent+=' · '+required;
+ const required=requiredSummary(c);if(required)$('results-context').textContent+=' · '+required;
 }
 function showBoard(r){
  state.boardRecord=r;
@@ -308,7 +306,7 @@ async function runSearch(event,after=null){
 }
 function renderPool(){
  const q=$('pool-query').value.toLowerCase().trim(),fragment=document.createDocumentFragment();
- for(const u of DATA.units.filter(u=>(unitSearchText(u)+' '+traitSearchText(u.traits)).toLowerCase().includes(q))){const label=el('label','pool-item'+(state.excluded.has(u.id)?' disabled':''));label.append(portrait(u,{name:false}));const info=el('div','pool-info');info.append(el('strong','',unitLabel(u)),el('small','',u.traits.map(name=>traitLabel(name)).join(' · ')),el('small','',t('{cost}-cost · Range {range}{slots}{unlock}',{cost:u.cost,range:u.range,slots:u.slots>1?t(' · {n} slots',{n:u.slots}):'',unlock:u.unlock?t(' · Unlock'):''})));const check=el('input');check.type='checkbox';check.checked=!state.excluded.has(u.id);check.setAttribute('aria-label',t('Include {name}',{name:unitLabel(u)}));check.addEventListener('change',()=>{if(check.checked)state.excluded.delete(u.id);else state.excluded.add(u.id);label.classList.toggle('disabled',!check.checked);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});markDirty();});label.append(info,check);fragment.append(label);}
+ for(const u of DATA.units.filter(u=>(unitSearchText(u)+' '+traitSearchText(u.traits)).toLowerCase().includes(q))){const label=el('label','pool-item'+(state.excluded.has(u.id)?' disabled':''));label.append(portrait(u,{name:false}));const info=el('div','pool-info');info.append(el('strong','',unitLabel(u)),el('small','',u.traits.map(name=>traitLabel(name)).join(' · ')),el('small','',t('{cost}-cost · Range {range}{slots}{unlock}',{cost:u.cost,range:u.range,slots:u.slots>1?t(' · {n} slots',{n:u.slots}):'',unlock:u.unlock?t(' · Unlock'):''})));const check=el('input');check.type='checkbox';check.checked=!state.excluded.has(u.id);check.disabled=state.defaults.required_unit_ids.includes(u.id);check.setAttribute('aria-label',t('Include {name}',{name:unitLabel(u)}));check.addEventListener('change',()=>{if(check.checked)state.excluded.delete(u.id);else state.excluded.add(u.id);label.classList.toggle('disabled',!check.checked);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});markDirty();});label.append(info,check);fragment.append(label);}
  $('pool-grid').replaceChildren(fragment);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});
 }
 function renderExtras(){
@@ -381,7 +379,7 @@ function bindEvents(){
  $('export').addEventListener('click',exportCsv);$('open-pool').addEventListener('click',()=>{renderPool();$('pool-dialog').showModal();});$('open-help').addEventListener('click',()=>$('help-dialog').showModal());
  for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>$(button.dataset.close).close());
  for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- $('pool-query').addEventListener('input',renderPool);$('select-all').addEventListener('click',()=>{state.excluded.clear();renderPool();markDirty();});$('select-none').addEventListener('click',()=>{state.excluded=new Set(DATA.units.map(u=>u.id));renderPool();markDirty();});
+ $('pool-query').addEventListener('input',renderPool);$('select-all').addEventListener('click',()=>{state.excluded.clear();renderPool();markDirty();});$('select-none').addEventListener('click',()=>{state.excluded=new Set(DATA.units.filter(u=>!state.defaults.required_unit_ids.includes(u.id)).map(u=>u.id));renderPool();markDirty();});
  $('add-extra').addEventListener('click',()=>{const id=$('extra-unit').value,trait=$('extra-trait').value;if(DATA.units.find(u=>u.id===id).traits.includes(trait)){notify(t('This champion already has that trait.'));return;}state.extras[id]=[...new Set([...(state.extras[id]||[]),trait])];renderExtras();markDirty();});
  window.addEventListener('beforeunload',e=>{if(Object.values(solverStates).some(solver=>solver.running)){e.preventDefault();e.returnValue='';}});
 }
