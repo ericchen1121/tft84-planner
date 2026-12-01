@@ -96,8 +96,9 @@
 
 #info-balance-body ul{margin:0;padding-inline-start:22px;display:grid;gap:8px}
 
-.sona-mode :is(.population-field,.target-cost-field,.frontline-fields,.criteria-switches,#desktop-trait-settings>summary){display:none}
+.sona-mode :is(.population-field,.target-cost-field,.backline-field,.criteria-switches,#desktop-trait-settings>summary){display:none}
 .sona-mode .advanced-body>:not(.advanced-time-row),.sona-mode .advanced-frontline-range{display:none}
+.sona-mode .frontline-fields{grid-template-columns:minmax(0,1fr)}
 .sona-mode .advanced-time-row{grid-template-columns:1fr;max-width:320px}
 .sona-mode .criteria-basic{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
 .sona-mode .criteria-basic .population-field{grid-column:auto}
