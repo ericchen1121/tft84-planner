@@ -22,6 +22,7 @@ function brute(data,c){
  function check(team){
   if(team.reduce((s,u)=>s+u.slots,0)!==c.population)return;
   if(new Set(team.map(u=>u.exclusive_group||u.id)).size!==team.length)return;
+  if((c.required_unit_ids||[]).some(id=>!team.some(u=>u.id===id)))return;
   const target=team.filter(u=>u.cost===c.target_cost);
   if(target.length<(c.min_target_cost??c.min_four_cost)||team.filter(u=>u.cost===4).length>c.max_four_cost||team.filter(u=>u.cost===5).length>c.max_five_cost)return;
   if(team.filter(u=>u.range<=c.frontline_max_range).length<c.min_frontline)return;
@@ -31,12 +32,16 @@ function brute(data,c){
    const tier=Math.max(0,...data.traits.find(t=>t.name===name).breakpoints.filter(x=>x<=n));
    if(c.required_trait_mode==='exact_tier'?tier!==min:tier<min)return;
   }
-  let score=0;
-  for(const t of data.traits){if(!c.include_unique_traits&&members.get(t.name)<=1)continue;
+  let score=0,distinct=0;
+  for(const t of data.traits){
+   const ordinary=t.breakpoints.some(n=>n>1)||data.units.filter(u=>u.traits.includes(t.name)).length>1;
+   if(!c.include_unique_traits&&!(c.min_active_traits?ordinary:members.get(t.name)>1))continue;
    const n=team.filter(u=>effectiveTraits(u,c).includes(t.name)).length*(t.name==='K|DA'?2:1)+(c.trait_bonuses?.[t.name]||0);
+   const min=Math.min(...t.breakpoints);
+   if(n>=min&&ordinary)distinct++;
    score+=referenceTraitPoints(t,n,c.score_mode);
   }
-  if(score>=c.min_trait_score)found.set(team.map(u=>u.id).sort().join(','),score);
+  if(distinct>=(c.min_active_traits||0)&&score>=c.min_trait_score)found.set(team.map(u=>u.id).sort().join(','),score);
  }
  // Enumerate bit masks instead of using the optimized solver's recursion or pruning.
  for(let mask=1;mask<2**pool.length;mask++)check(pool.filter((_,i)=>(mask&(2**i))!==0));
@@ -138,7 +143,7 @@ const lowCostRows=Object.fromEntries([3,2,1].map(cost=>[cost,verifyPreset(cost).
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,'Duplicate DOM ids');
 const app=get('src/app.js');for(const m of app.matchAll(/\$\('([^']+)'\)/g))assert(ids.includes(m[1]),'Missing element: '+m[1]);
 function appFunction(name,next,context){const start=app.indexOf('function '+name+'(');assert(start>=0);const end=app.indexOf('\nfunction '+next+'(',start);assert(end>start);return new vm.Script('('+app.slice(start,end)+')').runInNewContext(context);}
-const presetMatch=appFunction('isPreset','populateSelects',{solverDefaults});
+const presetMatch=appFunction('isPreset','compareChampionOptions',{solverDefaults});
 assert(presetMatch({...DEFAULTS}));assert(!presetMatch({...DEFAULTS,trait_bonuses:{Frontman:1}}));assert(presetMatch({...DEFAULTS,trait_bonuses:{Frontman:0}}));
 const bonusConfig={...DEFAULTS,population:2,min_four_cost:0,min_frontline:0,min_backline_four_cost:0,trait_bonuses:{A:1}};
 const analyze=appFunction('analyze','traitChip',{DATA:focused,effectiveTraits,isBacklineCarry,solverTraitWeight,solverTraitPoints,traitByName:new Map(focused.traits.map((t,index)=>[t.name,{index}])),state:{config:bonusConfig}});
@@ -167,7 +172,7 @@ setLanguage('en');assert.equal(traitLabel('Frontman'),'Frontman');assert.equal(t
 // Check that changing the labels never changes canonical option values or selections.
 class SelectStub{constructor(){this.options=[];this.value='';}replaceChildren(){this.options=[];this.value='';}append(option){this.options.push(option);if(this.options.length===1)this.value=option.value;}}
 const selectNodes=new Map(['champion-filter','extra-unit','sona_feature_trait','extra-trait','emblem-trait','score-filter'].map(id=>[id,new SelectStub()]));
-const populate=appFunction('populateSelects','applyCriteria',{DATA:data,ART:{units:{}},state:{records:[]},EMBLEM_TRAITS,t,traitLabel,getLanguage,unitLabel:u=>u.name,Option:class{constructor(text,value){this.text=text;this.value=value;}},document:{querySelectorAll:()=>[]},$:id=>selectNodes.get(id)});
+const populate=appFunction('populateSelects','applyCriteria',{DATA:data,ART:{units:{}},state:{records:[]},EMBLEM_TRAITS,t,traitLabel,getLanguage,compareChampionOptions:(a,b)=>a.cost-b.cost||a.name.localeCompare(b.name,'en'),unitLabel:u=>u.name,Option:class{constructor(text,value){this.text=text;this.value=value;}},document:{querySelectorAll:()=>[]},$:id=>selectNodes.get(id)});
 populate();selectNodes.get('emblem-trait').value='Gu Feng';selectNodes.get('extra-trait').value='Prodigy';
 assert.equal(selectNodes.get('emblem-trait').options.length,28);
 assert.deepEqual(selectNodes.get('emblem-trait').options.map(o=>o.value).sort(),[...EMBLEM_TRAITS].sort());
@@ -245,3 +250,22 @@ assert.deepEqual(data.units.filter(u=>effectiveTraits(u,matchCriteria).includes(
 assert.deepEqual(data.units.filter(u=>effectiveTraits(u,DEFAULTS).includes('Collab')).map(u=>u.id),['u93']);
 for(const min of [3,5])compare(matchFixture,{...matchCriteria,required_traits:{Collab:min},include_unique_traits:false});
 assert(!presetMatch({...DEFAULTS,collab_unit_ids:groups[0]},DEFAULTS));
+
+const smeech=solverDefaults('smeech');
+assert.deepEqual([smeech.population,smeech.min_target_cost,smeech.max_four_cost,smeech.min_backline_target_cost,smeech.max_five_cost,smeech.min_active_traits,smeech.include_unique_traits],[9,0,16,0,1,9,false]);
+const combo={...DEFAULTS,population:4,min_four_cost:0,min_frontline:0,min_backline_four_cost:0,min_trait_score:0};
+for(const required_unit_ids of [[],['u7'],['u7','u49'],['u51']]){
+ for(const min_active_traits of [0,1,2,3])compare(sample,{...combo,required_unit_ids,min_active_traits,exclude_unit_ids:['u51']});
+}
+const pairs={traits:[{name:'K|DA',breakpoints:[3,5]},{name:'Solo',breakpoints:[1]}],
+ units:['x','y','z'].map((id,index)=>({...focused.units[0],id,traits:index===2?['Solo']:['K|DA']}))};
+for(const min_active_traits of [1,2])compare(pairs,{...combo,population:3,min_active_traits,required_unit_ids:['z']});
+assert.equal(solve(pairs,{...combo,population:3,min_active_traits:1},{countOnly:true}).matches,1);
+assert.equal(solve(pairs,{...combo,population:3,min_active_traits:2},{countOnly:true}).matches,0);
+const narrowed=filterRequiredRecords(data,preset,{...DEFAULTS,required_unit_ids:['u49'],exclude_unit_ids:['u58']});
+const ahri=data.units.findIndex(u=>u.id==='u49'),leona=data.units.findIndex(u=>u.id==='u58');
+assert(narrowed.length>0);
+for(let i=0;i<narrowed.length;i+=9){const units=narrowed.subarray(i,i+8);assert(units.includes(ahri)&&!units.includes(leona));}
+assert.deepEqual(data.units.slice().sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name,'en')).map(u=>u.id),
+ populateOrder());
+function populateOrder(){setLanguage('zh-Hant');populate();return selectNodes.get('extra-unit').options.map(o=>o.value);}

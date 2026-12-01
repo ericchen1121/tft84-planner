@@ -12,7 +12,7 @@ function renderCollab(){
  for(const [index,id,options] of [[0,'collab-first',firstOptions],[1,'collab-second',secondOptions]]){
   const select=$(id),other=appUI.collabFilters[1-index];
   const units=[...options].filter(unitId=>unitId!==other).map(collabUnit)
-   .sort((a,b)=>unitLabel(a).localeCompare(unitLabel(b),getLanguage()));
+   .sort(compareChampionOptions);
   const placeholder=t(index===0?'First Collab champion':'Second Collab champion');
   select.replaceChildren(new Option(placeholder,''),...units.map(unit=>new Option(unitLabel(unit),unit.id)));
   select.value=appUI.collabFilters[index];
