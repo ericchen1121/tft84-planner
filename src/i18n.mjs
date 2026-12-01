@@ -45,6 +45,7 @@ export const TRAIT_ZH=Object.freeze({
 });
 export const UI_ZH=Object.freeze({
   'Sona Solver':'琴女求解器',
+  'Trait contribution':'羈絆貢獻優先',
   'No frontline or four-cost backline minimum.':'前排與 4 費後排不限張數。',
   'Any band':'任意',
   'Recommended Sona band: {trait}':'索娜推薦樂團：{trait}',

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
-import {prepare,solve,DEFAULTS,solverDefaults,effectiveTraits,EMBLEM_TRAITS,filterRequiredRecords,SONA_BANDS,solverRecordSize,solverTraitWeight,solverTraitPoints,isBacklineCarry} from '../src/solver.mjs';
+import {prepare,solve,DEFAULTS,solverDefaults,effectiveTraits,EMBLEM_TRAITS,filterRequiredRecords,SONA_BANDS,solveSonaBatch,solverRecordSize,solverTraitWeight,solverTraitPoints,isBacklineCarry} from '../src/solver.mjs';
 import {TRAIT_ZH,t,traitLabel,traitSearchText,setLanguage,getLanguage,localizedStaticText} from '../src/i18n.mjs';
 setLanguage('en');
 const data=JSON.parse(fs.readFileSync(new URL('../dist/units.json',import.meta.url)));
@@ -346,3 +346,31 @@ for(const config of [sonaConfig,autoBandConstraints]){
   assert.equal(score,Math.max(...fixedScorings.map(rows=>rows.get(key)??-1)));
  }
 }
+
+function collectInterleaved(data,config,options){
+ const chunks=[];
+ const result=solveSonaBatch(data,config,{...options,onChunk:chunk=>chunks.push(...chunk)});
+ return {result,bytes:Uint8Array.from(chunks)};
+}
+const standard=collectSona(sonaConfig);
+const interleaved=[];
+let token=null;
+do{
+ const batch=collectInterleaved(sonaFixture,sonaConfig,{maxMatches:5,after:token});
+ interleaved.push(...batch.bytes);
+ token=batch.result.cursor;
+ assert(interleaved.length<=standard.bytes.length);
+}while(token);
+const rowSet=(bytes,c)=>{
+ const size=solverRecordSize(c),rows=[];
+ for(let i=0;i<bytes.length;i+=size)rows.push([...bytes.subarray(i,i+size)].join(','));
+ return rows.sort();
+};
+assert.deepEqual(rowSet(Uint8Array.from(interleaved),sonaConfig),rowSet(standard.bytes,sonaConfig));
+const realSona={...sona,collab_unit_ids:groups[0]},jhin=data.units.findIndex(u=>u.name==='Jhin');
+const firstChunk=collectInterleaved(data,realSona,{maxMatches:240});
+const secondChunk=collectInterleaved(data,realSona,{maxMatches:240,after:firstChunk.result.cursor});
+const jhinCount=rowSet(firstChunk.bytes,realSona).filter(row=>row.split(',').slice(0,realSona.population).includes(String(jhin))).length;
+assert(firstChunk.result.matches===240&&jhinCount<120);
+assert.equal(new Set([...rowSet(firstChunk.bytes,realSona),...rowSet(secondChunk.bytes,realSona)]).size,480);
+assert.equal(collectInterleaved(data,{...realSona,required_unit_ids:[...realSona.required_unit_ids,data.units[jhin].id]},{maxMatches:1}).result.matches,1);

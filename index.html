@@ -355,7 +355,7 @@ html[lang="zh-Hant"] .eyebrow,html[lang="zh-Hant"] .stat-card small{letter-spaci
       <div class="status-strip" id="status-strip" role="status"><span class="status-dot"></span><span id="status-text">Loading the verified preset…</span><span id="settings-changed" class="changed-tag" hidden>Settings changed</span><span id="elapsed"></span></div>
       <div class="search-progress" id="progress" hidden><div class="progress-indeterminate"></div><span id="progress-caption">Searching all eligible combinations…</span></div>
       <div class="results-heading"><div><h2>Explore lineups <span id="visible-count"></span></h2></div><button class="outline-button" id="export" disabled><span aria-hidden="true">↓</span> Export CSV</button></div>
-      <div class="filter-bar"><label class="search-input"><span aria-hidden="true">⌕</span><input id="result-query" type="search" placeholder="Search champions or traits" aria-label="Search results"></label><select id="champion-filter" aria-label="Required champion"><option value="">Any champion</option></select><select id="score-filter" aria-label="Minimum result score"><option value="0">Any score</option></select><select id="sort" aria-label="Sort lineups"><option value="score">Highest synergy</option><option value="core" id="sort-core">Most 4-costs</option><option value="unlocks">Fewest unlocks</option></select></div>
+      <div class="filter-bar"><label class="search-input"><span aria-hidden="true">⌕</span><input id="result-query" type="search" placeholder="Search champions or traits" aria-label="Search results"></label><select id="champion-filter" aria-label="Required champion"><option value="">Any champion</option></select><select id="score-filter" aria-label="Minimum result score"><option value="0">Any score</option></select><select id="sort" aria-label="Sort lineups"><option value="score">Highest synergy</option><option id="sort-contribution" value="contribution" hidden disabled>Trait contribution</option><option value="core" id="sort-core">Most 4-costs</option><option value="unlocks">Fewest unlocks</option></select></div>
       <div class="results-note"><span id="results-context">Level 8 · 4-cost core · Unique traits included</span><span id="results-disclaimer">Combinations, not strength rankings</span></div>
       <div class="lineup-grid" id="lineup-grid" aria-live="polite"></div>
       <div class="empty-state" id="empty-state" hidden><span>◇</span><h3>No lineups match</h3><p id="empty-message">Try a lower synergy score or fewer frontline units.</p></div>
@@ -602,7 +602,37 @@ export function prepare(data, settings={}) {
 }
 
 export function solve(data,settings={},options={}) {
-  const p=prepare(data,settings),{c,pool:U,points,thresholds,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential,bands,bonusBandMass}=p;
+  return solvePrepared(data,prepare(data,settings),options);
+}
+
+export function solveSonaBatch(data,settings,options={}){
+  const p=prepare(data,settings),{c,pool,requiredUnits}=p;
+  const fixed=pool.filter(unit=>requiredUnits.has(unit.id));
+  const first=fixed.length,shards=pool.length-first;
+  if(first!==requiredUnits.size||!first||!shards||fixed.reduce((slots,unit)=>slots+unit.slots,0)>=c.population){
+    return solvePrepared(data,p,options);
+  }
+  const started=Date.now(),deadline=options.deadline??started+c.max_seconds*1000;
+  const limit=options.maxMatches??240;
+  const cursors=options.after?.cursors?.slice()??Array(shards).fill(null);
+  let next=options.after?.next??0,remaining=cursors.filter(cursor=>cursor!==false).length,matches=0,nodes=0;
+  while(matches<limit&&remaining&&Date.now()<deadline){
+    const shard=next;next=(next+1)%shards;
+    if(cursors[shard]===false)continue;
+    // Interleave disjoint first-optional-champion subtrees so one prefix cannot fill a batch.
+    const result=solvePrepared(data,p,{...options,deadline,firstIndices:[0],firstOptional:first+shard,
+      after:cursors[shard],maxMatches:Math.min(4,limit-matches),onProgress:undefined});
+    matches+=result.matches;nodes+=result.nodes;
+    if(result.status==='INCOMPLETE')return {status:'INCOMPLETE',cursor:null,matches,nodes};
+    cursors[shard]=result.cursor??false;
+    if(cursors[shard]===false)remaining--;
+  }
+  const status=remaining?(matches===limit?'BATCH':'INCOMPLETE'):'COMPLETE';
+  return {status,cursor:status==='BATCH'?{next,cursors}:null,matches,nodes};
+}
+
+function solvePrepared(data,p,options) {
+  const {c,pool:U,points,thresholds,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential,bands,bonusBandMass}=p;
   const counts=new Uint8Array(bonuses),chosen=new Uint8Array(c.population),groups=new Uint8Array(data.units.length);
   const auto=sonaAutoBand(c),recordSize=solverRecordSize(c),chunkRows=4096;
   let output=new Uint8Array(recordSize*chunkRows),pos=0,matches=0,nodes=0,finished=0,stopped=false;
@@ -681,10 +711,11 @@ export function solve(data,settings={},options={}) {
     }
     const nc=Math.max(0,c.min_target_cost-target),nt=Math.max(0,c.min_frontline-front),nb=Math.max(0,c.min_backline_target_cost-back);
     if(left<Math.max(nc,nt+nb)||nc>ST[start]||nt>SF[start]||nb>SB[start]||U.length-start<Math.max(nc,nt+nb)||mass+M[start*stride+left]+bonusBandMass<c.min_trait_score)return;
-    const end=depth<requiredUnits.size?start+1:U.length;
+    const shardStart=depth===requiredUnits.size?options.firstOptional:undefined;
+    const end=depth<requiredUnits.size?start+1:shardStart===undefined?U.length:shardStart+1;
     // Skip DFS subtrees that precede the last row of the previous batch.
     const nextCursorIndex=followingCursor?after[depth]:-1;
-    for(let i=Math.max(start,nextCursorIndex);i<end&&i<U.length;i++){
+    for(let i=Math.max(start,nextCursorIndex,shardStart??0);i<end&&i<U.length;i++){
       const u=U[i];
       if(u.slots>left||four+u.four>c.max_four_cost||five+u.five>c.max_five_cost||groups[u.group])continue;
       if(nc>ST[i]||nt>SF[i]||nb>SB[i])break;
@@ -1314,7 +1345,37 @@ function prepare(data, settings={}) {
 }
 
 function solve(data,settings={},options={}) {
-  const p=prepare(data,settings),{c,pool:U,points,thresholds,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential,bands,bonusBandMass}=p;
+  return solvePrepared(data,prepare(data,settings),options);
+}
+
+function solveSonaBatch(data,settings,options={}){
+  const p=prepare(data,settings),{c,pool,requiredUnits}=p;
+  const fixed=pool.filter(unit=>requiredUnits.has(unit.id));
+  const first=fixed.length,shards=pool.length-first;
+  if(first!==requiredUnits.size||!first||!shards||fixed.reduce((slots,unit)=>slots+unit.slots,0)>=c.population){
+    return solvePrepared(data,p,options);
+  }
+  const started=Date.now(),deadline=options.deadline??started+c.max_seconds*1000;
+  const limit=options.maxMatches??240;
+  const cursors=options.after?.cursors?.slice()??Array(shards).fill(null);
+  let next=options.after?.next??0,remaining=cursors.filter(cursor=>cursor!==false).length,matches=0,nodes=0;
+  while(matches<limit&&remaining&&Date.now()<deadline){
+    const shard=next;next=(next+1)%shards;
+    if(cursors[shard]===false)continue;
+    // Interleave disjoint first-optional-champion subtrees so one prefix cannot fill a batch.
+    const result=solvePrepared(data,p,{...options,deadline,firstIndices:[0],firstOptional:first+shard,
+      after:cursors[shard],maxMatches:Math.min(4,limit-matches),onProgress:undefined});
+    matches+=result.matches;nodes+=result.nodes;
+    if(result.status==='INCOMPLETE')return {status:'INCOMPLETE',cursor:null,matches,nodes};
+    cursors[shard]=result.cursor??false;
+    if(cursors[shard]===false)remaining--;
+  }
+  const status=remaining?(matches===limit?'BATCH':'INCOMPLETE'):'COMPLETE';
+  return {status,cursor:status==='BATCH'?{next,cursors}:null,matches,nodes};
+}
+
+function solvePrepared(data,p,options) {
+  const {c,pool:U,points,thresholds,stride,front:SF,target:ST,back:SB,five:SFive,mass:M,bonuses,weights,initialScore,initialMass,requirements,requiredSuffix,requiredUnits,distinctTraits,distinctThresholds,potential,bands,bonusBandMass}=p;
   const counts=new Uint8Array(bonuses),chosen=new Uint8Array(c.population),groups=new Uint8Array(data.units.length);
   const auto=sonaAutoBand(c),recordSize=solverRecordSize(c),chunkRows=4096;
   let output=new Uint8Array(recordSize*chunkRows),pos=0,matches=0,nodes=0,finished=0,stopped=false;
@@ -1393,10 +1454,11 @@ function solve(data,settings={},options={}) {
     }
     const nc=Math.max(0,c.min_target_cost-target),nt=Math.max(0,c.min_frontline-front),nb=Math.max(0,c.min_backline_target_cost-back);
     if(left<Math.max(nc,nt+nb)||nc>ST[start]||nt>SF[start]||nb>SB[start]||U.length-start<Math.max(nc,nt+nb)||mass+M[start*stride+left]+bonusBandMass<c.min_trait_score)return;
-    const end=depth<requiredUnits.size?start+1:U.length;
+    const shardStart=depth===requiredUnits.size?options.firstOptional:undefined;
+    const end=depth<requiredUnits.size?start+1:shardStart===undefined?U.length:shardStart+1;
     // Skip DFS subtrees that precede the last row of the previous batch.
     const nextCursorIndex=followingCursor?after[depth]:-1;
-    for(let i=Math.max(start,nextCursorIndex);i<end&&i<U.length;i++){
+    for(let i=Math.max(start,nextCursorIndex,shardStart??0);i<end&&i<U.length;i++){
       const u=U[i];
       if(u.slots>left||four+u.four>c.max_four_cost||five+u.five>c.max_five_cost||groups[u.group])continue;
       if(nc>ST[i]||nt>SF[i]||nb>SB[i])break;
@@ -1470,6 +1532,7 @@ const TRAIT_ZH=Object.freeze({
 });
 const UI_ZH=Object.freeze({
   'Sona Solver':'琴女求解器',
+  'Trait contribution':'羈絆貢獻優先',
   'No frontline or four-cost backline minimum.':'前排與 4 費後排不限張數。',
   'Any band':'任意',
   'Recommended Sona band: {trait}':'索娜推薦樂團：{trait}',
@@ -2268,6 +2331,7 @@ function renderSolverLabels(){
  $('target-backline-label').textContent=cost===4?t('4-cost backline'):t('{cost} backline carry minimum',{cost:label});
  $('max-four-field').hidden=cost===4;
  $('sort-core').textContent=t('Most {cost} champions',{cost:label});
+ $('sort-contribution').hidden=!sona;$('sort-contribution').disabled=!sona;
 }
 function activateSolver(view){
  const next=solverStates[view],changed=next!==state;
@@ -2285,6 +2349,7 @@ function activateSolver(view){
   $('form-error').hidden=true;
   updateStats();
   for(const [id,value]of Object.entries(state.pickers||initialPickers))$(id).value=value;
+  if(state.defaults.mode==='sona'&&!state.pickers)$('sort').value='contribution';
   populateRequiredTraits();renderRequirements();renderChampionRules();renderExtras();renderBonuses();
   if(typeof renderDesktopLayout==='function')renderDesktopLayout();
  }
@@ -2325,10 +2390,23 @@ function traitChip(trait){
  const url=ART.traits[trait.name]?.url;if(url){const img=new Image();img.alt='';img.src=url;img.loading='lazy';img.addEventListener('error',()=>img.remove());chip.append(img);}else chip.append(el('span','','✦'));
  chip.append(el('span','',traitLabel(trait.name)),el('b','',stars?trait.count+'★':trait.count));if(trait.bonus)chip.append(el('small','bonus-tag','+'+trait.bonus));return chip;
 }
+function sonaInactiveChampions(chunk,offset,c){
+ const counts=new Map(Object.entries(c.trait_bonuses)),choices=[];
+ for(let k=0;k<c.population;k++){
+  const unit=DATA.units[chunk[offset+k]];
+  if(!unit)continue;
+  const traits=effectiveTraits(unit,c);
+  for(const name of traits)counts.set(name,(counts.get(name)||0)+solverTraitWeight(name));
+  if(!c.required_unit_ids.includes(unit.id))choices.push(traits);
+ }
+ return choices.filter(traits=>!traits.some(name=>(counts.get(name)||0)>=Math.min(...traitByName.get(name).breakpoints))).length;
+}
 function ingest(chunk,solver=state){
  const {population,target_cost}=solver.config,size=solverRecordSize(solver.config),auto=sonaAutoBand(solver.config);
  for(let i=0;i<chunk.length;i+=size){let four=0,target=0,unlocks=0;for(let k=0;k<population;k++){const u=DATA.units[chunk[i+k]];if(u){four+=+(u.cost===4);target+=+(u.cost===target_cost);unlocks+=+u.unlock;}}
-  solver.records.push({chunk,offset:i,score:chunk[i+population],four,target,unlocks,sonaBand:auto?SONA_BANDS[chunk[i+population+1]]:null});}
+  const sonaBand=auto?SONA_BANDS[chunk[i+population+1]]:null;
+  const inactive=solver.config.mode==='sona'?sonaInactiveChampions(chunk,i,sonaBand?{...solver.config,sona_feature_trait:sonaBand}:solver.config):0;
+  solver.records.push({chunk,offset:i,score:chunk[i+population],four,target,unlocks,sonaBand,inactive});}
 }
 function lineupConfig(r){return r.sonaBand?{...state.config,sona_feature_trait:r.sonaBand}:state.config;}
 function sonaBandText(r){
@@ -2354,7 +2432,7 @@ function filterResults(reset=true){
   if(q){const c=lineupConfig(r),haystack=(ids.map(i=>unitSearchText(DATA.units[i])+' '+traitSearchText(effectiveTraits(DATA.units[i],c))).join(' ')+' '+traitSearchText(Object.keys(state.config.trait_bonuses||{}))).toLowerCase();if(!q.split(/\s+/).every(word=>haystack.includes(word)))return false;}
   return true;
  });
- state.filtered.sort((a,b)=>sort==='core'?b.target-a.target||b.score-a.score:sort==='unlocks'?a.unlocks-b.unlocks||b.score-a.score:b.score-a.score||b.target-a.target);
+ state.filtered.sort((a,b)=>sort==='contribution'?a.inactive-b.inactive||b.score-a.score:sort==='core'?b.target-a.target||b.score-a.score:sort==='unlocks'?a.unlocks-b.unlocks||b.score-a.score:b.score-a.score||b.target-a.target);
  renderResults();
 }
 function renderResults(){
@@ -2461,7 +2539,7 @@ async function runSearch(event,after=null){
  const pool=prepare(DATA,c).pool;
  if(!pool.length){finish('COMPLETE');return;}
  const paged=c.mode==='sona',n=paged?1:Math.min(c.threads,pool.length);let done=0,complete=true;
- const workerCode=$('solver-source').textContent.replace(/^export /gm,'')+`\nself.onmessage=e=>{try{const {data,c,firstIndices,deadline,after,maxMatches}=e.data;const result=solve(data,c,{firstIndices,deadline,after,maxMatches,onChunk:a=>self.postMessage({chunk:a},[a.buffer]),onProgress:p=>self.postMessage({progress:p})});self.postMessage({done:result});}catch(error){self.postMessage({error:error.message});}};`;
+ const workerCode=$('solver-source').textContent.replace(/^export /gm,'')+`\nself.onmessage=e=>{try{const {data,c,firstIndices,deadline,after,maxMatches}=e.data;const search=c.mode==='sona'?solveSonaBatch:solve;const result=search(data,c,{firstIndices,deadline,after,maxMatches,onChunk:a=>self.postMessage({chunk:a},[a.buffer]),onProgress:p=>self.postMessage({progress:p})});self.postMessage({done:result});}catch(error){self.postMessage({error:error.message});}};`;
  solver.workerUrl=URL.createObjectURL(new Blob([workerCode],{type:'application/javascript'}));solver.progress=new Array(n).fill(null);solver.lastUpdate=0;
  solver.clockTimer=setInterval(()=>{solver.elapsed=((performance.now()-solver.started)/1000).toFixed(0)+'s';if(state===solver)$('elapsed').textContent=solver.elapsed;},1000);
  const deadline=Date.now()+c.max_seconds*1000;
