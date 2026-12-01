@@ -34,13 +34,16 @@ function renderChampionRules(only){
  const roster=[...DATA.units].sort(compareChampionOptions);
  for(const [index,prefix] of championRulePrefixes.entries()){
   if(only&&only!==prefix)continue;
-  const selected=state.championRules[index],other=state.championRules[1-index];
+  const selected=state.championRules[index],other=state.championRules[1-index],fixed=state.defaults.required_unit_ids;
   const query=$(prefix+'-query').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const grid=$(prefix+'-options'),list=$(prefix+'-list'),scroll=grid.scrollTop;
   grid.replaceChildren();list.replaceChildren();
   for(const unit of roster){
    const name=unitLabel(unit),labelText=t('{name} · {cost}g',{name,cost:unit.cost});
-   if(selected.has(unit.id)){
+   const locked=fixed.includes(unit.id);
+   const checked=selected.has(unit.id)||index===0&&locked;
+   if(checked&&locked){const chip=el('span','extra-chip',labelText);chip.title=t('Required by this solver');list.append(chip);}
+   if(checked&&!locked){
     const chip=el('span','extra-chip',labelText),remove=el('button','','×');
     remove.type='button';remove.setAttribute('aria-label',t('Remove {name}',{name}));
     remove.addEventListener('click',()=>{selected.delete(unit.id);renderChampionRules();markDirty();});
@@ -48,7 +51,8 @@ function renderChampionRules(only){
    }
    if(!query.every(word=>unitSearchText(unit).toLowerCase().includes(word)))continue;
    const row=el('label','required-choice'),check=el('input');
-   check.type='checkbox';check.value=unit.id;check.checked=selected.has(unit.id);
+   check.type='checkbox';check.value=unit.id;check.checked=checked;check.disabled=locked;
+   if(locked)row.title=t('Required by this solver');
    row.classList.toggle('selected',check.checked);
    check.addEventListener('change',()=>{
     if(check.checked){selected.add(unit.id);other.delete(unit.id);}else selected.delete(unit.id);
@@ -59,7 +63,7 @@ function renderChampionRules(only){
   }
   grid.scrollTop=scroll;
   if(!grid.children.length)grid.append(el('p','field-hint',t('No matching champions.')));
-  $(prefix+'-count').textContent=t('{n} champions selected',{n:selected.size});
+  $(prefix+'-count').textContent=t('{n} champions selected',{n:selected.size+(index===0?fixed.length:0)});
   $(prefix+'-clear').disabled=!selected.size;
  }
 }

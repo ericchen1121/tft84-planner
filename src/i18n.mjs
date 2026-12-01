@@ -45,6 +45,12 @@ export const TRAIT_ZH=Object.freeze({
 });
 export const UI_ZH=Object.freeze({
   'Sona Solver':'琴女求解器',
+  '5-cost minimum':'五費棋至少',
+  'Score ≥ {score} · 5-costs {min}–{max}':'羈絆分數 ≥ {score} · 五費棋 {min}～{max} 張',
+  'Five-cost minimum cannot exceed the maximum.':'五費棋的最少張數不能超過最多張數。',
+  'A required champion is excluded from the pool.':'必選棋子已從棋池排除。',
+  'Try a lower score or adjust the champion and trait requirements.':'可降低羈絆分數，或調整棋子和羈絆條件。',
+  'Required by this solver':'此求解器固定必選',
   '10 population · Sona and Smeech required · At least 3 Collab':'10 人口 · 必須上場索娜與斯米奇 · 至少 3 合作',
   'Select this match’s Collab group first.':'請先選擇本局合作組合。',
   'Select this match’s Collab group and search.':'選擇本局合作組合後即可搜尋。',
