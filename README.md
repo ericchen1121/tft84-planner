@@ -178,6 +178,10 @@ The Smeech solver starts with nine population, five frontline champions, and at 
 
 Required and forbidden champion checkboxes apply during the search in every solver. Champion dropdowns use ascending cost and English name within each cost.
 
+## Sona Solver
+
+Select the match's Collab group, then pick a featured band or leave it set to Any to find 10-population boards with Sona, Smeech, and at least three active Collab. Sona counts as one member of the selected band. Any recommends the highest-scoring band that meets all requirements for that lineup; ties favor activating a new trait, then follow selector order. The band appears on the lineup card, board, and CSV. Emblem bonuses add counts separately. All champions are initially available for the remaining eight population slots, subject to the usual slot and champion-variant rules. The score starts at 10 and the five-cost minimum at two. Adjust those limits, required trait tiers, and required or forbidden champions before searching. The three-cost-or-lower maximum is adjustable and defaults to four. The search interleaves champion combinations, keeps lineups found without a fixed row quota, and stops at the adjustable time limit in Advanced options. The default sort prioritizes lineups with fewer optional champions that lack an active trait. Filtering, sorting, and export apply to the results found.
+
 ## Equipment library and augment tier icons
 
 The Equipment tab retains all 159 source entries: 36 normal, 36 radiant, 22 emblem, 33 artifact, 10 component, 4 support and 18 special entries. It has bilingual effect/name/component search, category/craftability/component filters, 24-card pages and detail dialogs. All 55 explicit recipes show ingredient icons plus a result icon; repeated ingredients remain duplicated. Radiant from/upgrade links are navigation only, never inferred component recipes. Source text, tags, stats and curves remain auditable in dist/equipment.json; run npm run refresh:equipment to update.

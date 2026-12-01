@@ -95,3 +95,15 @@
 .criteria-traits .champion-rule-section{grid-column:1/-1}.champion-rule-section .required-options{margin-top:8px}.champion-rule-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.champion-rule-section label.required-choice{justify-content:flex-start}
 
 #info-balance-body ul{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+
+.sona-mode :is(.population-field,.target-cost-field,.frontline-fields,.criteria-switches,#desktop-trait-settings>summary){display:none}
+.sona-mode .advanced-body>:not(.advanced-time-row),.sona-mode .advanced-frontline-range{display:none}
+.sona-mode .advanced-time-row{grid-template-columns:1fr;max-width:320px}
+.sona-mode .criteria-basic{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+.sona-mode .criteria-basic .population-field{grid-column:auto}
+.sona-mode .criteria-traits :is(.required-section,.emblem-section){grid-column:1/-1}
+#sona-feature-slot{margin-top:12px}
+#sona-feature-slot select{width:min(100%,360px)}
+@media(max-width:520px){.sona-mode .criteria-basic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sona-lineup-band{color:var(--gold);font-size:12px;margin:7px 0}

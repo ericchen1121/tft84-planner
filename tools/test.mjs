@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
-import {prepare,solve,DEFAULTS,solverDefaults,effectiveTraits,EMBLEM_TRAITS,filterRequiredRecords,solverTraitWeight,solverTraitPoints,isBacklineCarry} from '../src/solver.mjs';
+import {prepare,solve,DEFAULTS,solverDefaults,effectiveTraits,EMBLEM_TRAITS,filterRequiredRecords,SONA_BANDS,solveSonaBatch,solverRecordSize,solverTraitWeight,solverTraitPoints,isBacklineCarry} from '../src/solver.mjs';
 import {TRAIT_ZH,t,traitLabel,traitSearchText,setLanguage,getLanguage,localizedStaticText} from '../src/i18n.mjs';
 setLanguage('en');
 const data=JSON.parse(fs.readFileSync(new URL('../dist/units.json',import.meta.url)));
@@ -16,6 +16,13 @@ function referenceTraitPoints(trait,count,mode){
  return tier;
 }
 function brute(data,c){
+ if(c.mode==='sona'&&!c.sona_feature_trait){
+  const best=new Map();
+  for(const band of SONA_BANDS){
+   for(const [key,score] of brute(data,{...c,sona_feature_trait:band}))best.set(key,Math.max(score,best.get(key)??-1));
+  }
+  return best;
+ }
  const pool=data.units.filter(u=>!c.exclude_unit_ids.includes(u.id)&&(c.include_seven_cost||u.cost!==7));
  const members=new Map(data.traits.map(t=>[t.name,data.units.filter(u=>effectiveTraits(u,c).includes(t.name)).length]));
  const found=new Map();
@@ -23,6 +30,9 @@ function brute(data,c){
   if(team.reduce((s,u)=>s+u.slots,0)!==c.population)return;
   if(new Set(team.map(u=>u.exclusive_group||u.id)).size!==team.length)return;
   if((c.required_unit_ids||[]).some(id=>!team.some(u=>u.id===id)))return;
+  if(team.filter(u=>u.cost===5).length<(c.min_five_cost||0))return;
+  if(team.filter(u=>u.cost<=3).length>(c.max_low_cost??16))return;
+  if(c.mode==='sona'&&team.filter(u=>effectiveTraits(u,c).includes('Collab')).length<3)return;
   const target=team.filter(u=>u.cost===c.target_cost);
   if(target.length<(c.min_target_cost??c.min_four_cost)||team.filter(u=>u.cost===4).length>c.max_four_cost||team.filter(u=>u.cost===5).length>c.max_five_cost)return;
   if(team.filter(u=>u.range<=c.frontline_max_range).length<c.min_frontline)return;
@@ -50,7 +60,7 @@ function brute(data,c){
 let cases=0;
 function compare(d,c){
  const expected=brute(d,c),got=new Map();
- const result=solve(d,c,{onChunk:b=>{for(let p=0;p<b.length;p+=c.population+1){const ids=[...b.subarray(p,p+c.population)].filter(x=>x!==255).map(x=>d.units[x].id).sort().join(',');assert(!got.has(ids));got.set(ids,b[p+c.population]);}}});
+ const result=solve(d,c,{onChunk:b=>{for(let p=0;p<b.length;p+=solverRecordSize(c)){const ids=[...b.subarray(p,p+c.population)].filter(x=>x!==255).map(x=>d.units[x].id).sort().join(',');assert(!got.has(ids));got.set(ids,b[p+c.population]);}}});
  assert.equal(result.status,'COMPLETE');assert.equal(result.matches,expected.size);assert.deepEqual(got,expected);cases++;
 }
 const sample=structuredClone(data);sample.units=data.units.filter(u=>['u0','u7','u8','u15','u23','u38','u49','u51','u55','u58','u67','u74','u90','u92','u93'].includes(u.id));
@@ -172,11 +182,14 @@ setLanguage('en');assert.equal(traitLabel('Frontman'),'Frontman');assert.equal(t
 // Check that changing the labels never changes canonical option values or selections.
 class SelectStub{constructor(){this.options=[];this.value='';}replaceChildren(){this.options=[];this.value='';}append(option){this.options.push(option);if(this.options.length===1)this.value=option.value;}}
 const selectNodes=new Map(['champion-filter','extra-unit','sona_feature_trait','extra-trait','emblem-trait','score-filter'].map(id=>[id,new SelectStub()]));
-const populate=appFunction('populateSelects','applyCriteria',{DATA:data,ART:{units:{}},state:{records:[]},EMBLEM_TRAITS,t,traitLabel,getLanguage,compareChampionOptions:(a,b)=>a.cost-b.cost||a.name.localeCompare(b.name,'en'),unitLabel:u=>u.name,Option:class{constructor(text,value){this.text=text;this.value=value;}},document:{querySelectorAll:()=>[]},$:id=>selectNodes.get(id)});
+const sonaBands=JSON.parse(get('dist/simulator-rules.json')).sonaBands;
+const populate=appFunction('populateSelects','applyCriteria',{DATA:data,ART:{units:{}},state:{records:[]},EMBLEM_TRAITS,SONA_BANDS,t,traitLabel,getLanguage,compareChampionOptions:(a,b)=>a.cost-b.cost||a.name.localeCompare(b.name,'en'),unitLabel:u=>u.name,Option:class{constructor(text,value){this.text=text;this.value=value;}},document:{querySelectorAll:()=>[]},$:id=>selectNodes.get(id)});
 populate();selectNodes.get('emblem-trait').value='Gu Feng';selectNodes.get('extra-trait').value='Prodigy';
 assert.equal(selectNodes.get('emblem-trait').options.length,28);
 assert.deepEqual(selectNodes.get('emblem-trait').options.map(o=>o.value).sort(),[...EMBLEM_TRAITS].sort());
 assert.equal(selectNodes.get('extra-trait').options.length,47);
+assert.deepEqual(selectNodes.get('sona_feature_trait').options.map(o=>o.value),['',...SONA_BANDS]);
+assert.deepEqual([...sonaBands].sort(),[...SONA_BANDS].sort());
 assert(!selectNodes.get('emblem-trait').options.some(o=>['Synthwave','Country','Producer'].includes(o.value)));
 setLanguage('zh-Hant');populate();assert.equal(selectNodes.get('emblem-trait').value,'Gu Feng');assert.equal(selectNodes.get('extra-trait').value,'Prodigy');assert.equal(selectNodes.get('emblem-trait').options.find(o=>o.value==='Gu Feng').text,'古風');assert.equal(selectNodes.get('extra-trait').options.find(o=>o.value==='Prodigy').text,'不世之才');
 setLanguage('en');populate();assert.equal(selectNodes.get('emblem-trait').value,'Gu Feng');assert.equal(selectNodes.get('emblem-trait').options.find(o=>o.value==='Gu Feng').text,'Gu Feng');
@@ -273,3 +286,96 @@ for(let i=0;i<narrowed.length;i+=9){const units=narrowed.subarray(i,i+8);assert(
 assert.deepEqual(data.units.slice().sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name,'en')).map(u=>u.id),
  populateOrder());
 function populateOrder(){setLanguage('zh-Hant');populate();return selectNodes.get('extra-unit').options.map(o=>o.value);}
+
+const sona=solverDefaults('sona');
+assert.deepEqual([sona.population,sona.min_five_cost,sona.max_five_cost,sona.min_target_cost,sona.min_backline_target_cost,sona.min_frontline,sona.min_trait_score],[10,2,8,0,0,0,10]);
+assert.deepEqual(sona.required_unit_ids.map(id=>data.units.find(u=>u.id===id).name),['Sona','Smeech']);
+assert.deepEqual(sona.required_traits,{});
+assert.equal(sona.max_low_cost,4);
+assert.equal(sona.max_seconds,solverDefaults(4).max_seconds);
+assert.equal(prepare(data,{...sona,max_seconds:600}).c.max_seconds,600);
+assert.equal(prepare(data,sona).pool.length,data.units.length);
+assert.throws(()=>prepare(data,{...sona,min_five_cost:3,max_five_cost:2}),/cannot exceed/);
+const sonaFixture={...data,units:data.units.filter(u=>[...sona.required_unit_ids,'u10','u17','u18','u47','u74','u78','u71','u72','u82','u90'].includes(u.id))};
+const sonaConfig={...sona,collab_unit_ids:groups[0].filter(id=>sonaFixture.units.some(u=>u.id===id))};
+compare(sonaFixture,sonaConfig);
+for(const sona_feature_trait of sonaBands){
+ const cfg={...sonaConfig,sona_feature_trait,trait_bonuses:{[sona_feature_trait]:1}};
+ const unit=data.units.find(u=>u.name==='Sona');
+ assert.deepEqual(effectiveTraits(unit,cfg),[...unit.traits,sona_feature_trait]);
+ compare(sonaFixture,cfg);
+}
+const featuredKda={...sonaConfig,sona_feature_trait:'K|DA',trait_bonuses:{'K|DA':1},required_traits:{'K|DA':3}};
+assert(solve(sonaFixture,featuredKda,{countOnly:true}).matches>0);
+compare(sonaFixture,featuredKda);
+for(const min_five_cost of [0,2,3,4])compare(sonaFixture,{...sonaConfig,min_five_cost});
+for(const max_low_cost of [0,1,4,8])compare(sonaFixture,{...sonaConfig,max_low_cost});
+compare(sonaFixture,{...sonaConfig,max_five_cost:2,required_unit_ids:[...sona.required_unit_ids,'u78'],exclude_unit_ids:['u82']});
+compare(sonaFixture,{...sonaConfig,required_traits:{Collab:3},required_trait_mode:'exact_tier'});
+function collectSona(config,options={}){
+ const chunks=[];
+ const result=solve(sonaFixture,config,{...options,onChunk:chunk=>chunks.push(Buffer.from(chunk))});
+ return {result,bytes:Buffer.concat(chunks)};
+}
+const whole=collectSona(sonaConfig),batches=[];
+const stalePositionLimits={min_frontline:16,min_backline_four_cost:16,min_backline_target_cost:16};
+assert.deepEqual(collectSona({...sonaConfig,...stalePositionLimits}).bytes,whole.bytes);
+assert.equal(prepare(data,{...solverDefaults(4),...stalePositionLimits}).c.min_frontline,16);
+let cursor=null,seen=0;
+do{
+ const batch=collectSona(sonaConfig,{after:cursor,maxMatches:3});
+ assert(batch.result.matches<=3);
+ if(batch.result.status==='BATCH')assert.equal(batch.result.matches,3);
+ else assert.equal(batch.result.status,'COMPLETE');
+ batches.push(batch.bytes);
+ seen+=batch.result.matches;
+ assert(seen<=whole.result.matches);
+ cursor=batch.result.cursor;
+}while(cursor);
+assert(whole.result.matches>3&&batches.length>1);
+assert.deepEqual(Buffer.concat(batches),whole.bytes);
+assert.equal(collectSona(sonaConfig,{maxMatches:whole.result.matches}).result.status,'COMPLETE');
+assert.equal(collectSona({...sonaConfig,collab_unit_ids:[]}).result.matches,0);
+const autoBandConstraints={...sonaConfig,required_traits:{'K|DA':3},trait_bonuses:{'K|DA':1}};
+compare(sonaFixture,autoBandConstraints);
+compare(sonaFixture,{...autoBandConstraints,required_trait_mode:'exact_tier'});
+for(const config of [sonaConfig,autoBandConstraints]){
+ const fixedScorings=SONA_BANDS.map(band=>brute(sonaFixture,{...config,sona_feature_trait:band}));
+ const {result,bytes}=collectSona(config),stride=solverRecordSize(config);
+ assert(result.matches>0);
+ for(let offset=0;offset<bytes.length;offset+=stride){
+  const key=[...bytes.subarray(offset,offset+config.population)].filter(i=>i!==255).map(i=>sonaFixture.units[i].id).sort().join(',');
+  const score=bytes[offset+config.population],band=bytes[offset+config.population+1];
+  assert(band<SONA_BANDS.length);
+  assert.equal(score,fixedScorings[band].get(key));
+  assert.equal(score,Math.max(...fixedScorings.map(rows=>rows.get(key)??-1)));
+ }
+}
+
+function collectInterleaved(data,config,options){
+ const chunks=[];
+ const result=solveSonaBatch(data,config,{...options,onChunk:chunk=>chunks.push(...chunk)});
+ return {result,bytes:Uint8Array.from(chunks)};
+}
+const standard=collectSona(sonaConfig);
+const interleaved=[];
+let token=null;
+do{
+ const batch=collectInterleaved(sonaFixture,sonaConfig,{maxMatches:5,after:token});
+ interleaved.push(...batch.bytes);
+ token=batch.result.cursor;
+ assert(interleaved.length<=standard.bytes.length);
+}while(token);
+const rowSet=(bytes,c)=>{
+ const size=solverRecordSize(c),rows=[];
+ for(let i=0;i<bytes.length;i+=size)rows.push([...bytes.subarray(i,i+size)].join(','));
+ return rows.sort();
+};
+assert.deepEqual(rowSet(Uint8Array.from(interleaved),sonaConfig),rowSet(standard.bytes,sonaConfig));
+const realSona={...sona,collab_unit_ids:groups[0]},jhin=data.units.findIndex(u=>u.name==='Jhin');
+const firstChunk=collectInterleaved(data,realSona,{maxMatches:240});
+const secondChunk=collectInterleaved(data,realSona,{maxMatches:240,after:firstChunk.result.cursor});
+const jhinCount=rowSet(firstChunk.bytes,realSona).filter(row=>row.split(',').slice(0,realSona.population).includes(String(jhin))).length;
+assert(firstChunk.result.matches===240&&jhinCount<120);
+assert.equal(new Set([...rowSet(firstChunk.bytes,realSona),...rowSet(secondChunk.bytes,realSona)]).size,480);
+assert.equal(collectInterleaved(data,{...realSona,required_unit_ids:[...realSona.required_unit_ids,data.units[jhin].id]},{maxMatches:1}).result.matches,1);
