@@ -57,11 +57,12 @@ function compareChampionOptions(a,b){return a.cost-b.cost||a.name.localeCompare(
 function populateSelects(){
  const saved=Object.fromEntries(['champion-filter','extra-unit','sona_feature_trait','extra-trait','emblem-trait','score-filter'].map(id=>[id,$(id).value]));
  for(const id of ['champion-filter','extra-unit','sona_feature_trait','extra-trait','emblem-trait','score-filter'])$(id).replaceChildren();
- $('champion-filter').append(new Option(t('Any champion'),''));$('sona_feature_trait').append(new Option(t('None specified'),''));$('score-filter').append(new Option(t('Any score'),'0'));
+ $('champion-filter').append(new Option(t('Any champion'),''));$('sona_feature_trait').append(new Option(t(state.defaults?.mode==='sona'?'Any band':'None specified'),''));$('score-filter').append(new Option(t('Any score'),'0'));
  const sorted=[...DATA.units].sort(compareChampionOptions);
  for(const id of ['champion-filter','extra-unit'])for(const u of sorted)$(id).append(new Option(t('{name} · {cost}g',{name:unitLabel(u),cost:u.cost}),u.id));
  const traits=[...DATA.traits].sort((a,b)=>traitLabel(a.name).localeCompare(traitLabel(b.name),getLanguage()));
- for(const id of ['sona_feature_trait','extra-trait','emblem-trait'])for(const trait of traits){
+ for(const name of SONA_BANDS)$('sona_feature_trait').append(new Option(traitLabel(name),name));
+ for(const id of ['extra-trait','emblem-trait'])for(const trait of traits){
   if(id==='emblem-trait'&&!EMBLEM_TRAITS.includes(trait.name))continue;
   $(id).append(new Option(traitLabel(trait.name),trait.name));
  }
@@ -85,6 +86,10 @@ function renderSolverLabels(){
  $('criteria-form').classList.toggle('sona-mode',sona);
  $('sona-rules').hidden=!sona;
  $('min-five-field').hidden=!sona;
+ const featureSlot=$(sona?'sona-feature-slot':'sona-feature-advanced'),feature=$('sona-feature-control');
+ if(feature.parentElement!==featureSlot)featureSlot.append(feature);
+ $('sona-feature-slot').hidden=!sona;
+ $('sona_feature_trait').options[0].textContent=t(sona?'Any band':'None specified');
  $('four-cost-hero').hidden=sona||smeech||cost!==4;
  $('low-cost-hero').hidden=!sona&&!smeech&&cost===4;
  $('smeech-rule').hidden=!smeech;
@@ -157,9 +162,14 @@ function traitChip(trait){
  chip.append(el('span','',traitLabel(trait.name)),el('b','',stars?trait.count+'★':trait.count));if(trait.bonus)chip.append(el('small','bonus-tag','+'+trait.bonus));return chip;
 }
 function ingest(chunk,solver=state){
- const {population,target_cost}=solver.config,size=population+1;
+ const {population,target_cost}=solver.config,size=solverRecordSize(solver.config),auto=sonaAutoBand(solver.config);
  for(let i=0;i<chunk.length;i+=size){let four=0,target=0,unlocks=0;for(let k=0;k<population;k++){const u=DATA.units[chunk[i+k]];if(u){four+=+(u.cost===4);target+=+(u.cost===target_cost);unlocks+=+u.unlock;}}
-  solver.records.push({chunk,offset:i,score:chunk[i+population],four,target,unlocks});}
+  solver.records.push({chunk,offset:i,score:chunk[i+population],four,target,unlocks,sonaBand:auto?SONA_BANDS[chunk[i+population+1]]:null});}
+}
+function lineupConfig(r){return r.sonaBand?{...state.config,sona_feature_trait:r.sonaBand}:state.config;}
+function sonaBandText(r){
+ const band=r.sonaBand||state.config.sona_feature_trait;
+ return state.config.mode==='sona'&&band?t(r.sonaBand?'Recommended Sona band: {trait}':'Sona features {trait}',{trait:traitLabel(band)}):'';
 }
 function recordIds(r){const ids=[];for(let k=0;k<state.config.population;k++){const index=r.chunk[r.offset+k];if(index!==255)ids.push(index);}return ids;}
 function clearResults(c){state.config=c;state.records=[];state.filtered=[];state.page=0;state.dirty=false;$('settings-changed').hidden=true;$('form-error').hidden=true;$('lineup-grid').replaceChildren();updateStats();}
@@ -177,7 +187,7 @@ function filterResults(reset=true){
   if(r.score<minScore)return false;
   if(unitIndex<0&&!q)return true;
   const ids=recordIds(r);if(unitIndex>=0&&!ids.includes(unitIndex))return false;
-  if(q){const haystack=(ids.map(i=>unitSearchText(DATA.units[i])+' '+traitSearchText(effectiveTraits(DATA.units[i],state.config))).join(' ')+' '+traitSearchText(Object.keys(state.config.trait_bonuses||{}))).toLowerCase();if(!q.split(/\s+/).every(word=>haystack.includes(word)))return false;}
+  if(q){const c=lineupConfig(r),haystack=(ids.map(i=>unitSearchText(DATA.units[i])+' '+traitSearchText(effectiveTraits(DATA.units[i],c))).join(' ')+' '+traitSearchText(Object.keys(state.config.trait_bonuses||{}))).toLowerCase();if(!q.split(/\s+/).every(word=>haystack.includes(word)))return false;}
   return true;
  });
  state.filtered.sort((a,b)=>sort==='core'?b.target-a.target||b.score-a.score:sort==='unlocks'?a.unlocks-b.unlocks||b.score-a.score:b.score-a.score||b.target-a.target);
@@ -188,14 +198,14 @@ function renderResults(){
  const maxPage=Math.max(1,Math.ceil(state.filtered.length/state.pageSize));state.page=Math.min(state.page,maxPage-1);
  const start=state.page*state.pageSize,rows=state.filtered.slice(start,start+state.pageSize),fragment=document.createDocumentFragment();
  for(let i=0;i<rows.length;i++){
-  const r=rows[i],a=analyze(recordIds(r)),card=el('article','lineup-card');
+  const r=rows[i],a=analyze(recordIds(r),lineupConfig(r)),card=el('article','lineup-card');
   const top=el('div','card-top');top.append(el('span','card-rank',t('LINEUP {n}',{n:String(start+i+1).padStart(3,'0')})));
   const badge=el('div','score-badge');badge.append(el('span','','✦'),el('strong','',r.score),el('span','',t('SYNERGY')));top.append(badge);card.append(top);
   const units=el('div','unit-row');units.style.gridTemplateColumns=`repeat(${Math.min(8,a.slots)},minmax(0,1fr))`;
   const ordered=[...a.team].sort((x,y)=>y.cost-x.cost||x.name.localeCompare(y.name));
   for(const u of ordered)units.append(portrait(u,{interactive:true}));
   for(let k=a.team.length;k<a.slots;k++){const blank=el('div','unit-placeholder','◈');blank.title=t('Baron Nashor uses an additional population slot');units.append(blank);}
-  card.append(units);const traits=el('div','trait-chips');for(const t of a.traits)traits.append(traitChip(t));card.append(traits);
+  card.append(units);const sonaBand=sonaBandText(r);if(sonaBand)card.append(el('p','sona-lineup-band',sonaBand));const traits=el('div','trait-chips');for(const t of a.traits)traits.append(traitChip(t));card.append(traits);
   const bottom=el('div','card-bottom'),metrics=el('div');
   const counts=[[a.front,'front'],[a.target,c.target_cost+'-cost'],[a.five,'5-cost']];
   if(c.target_cost!==4)counts.splice(2,0,[a.four,'4-cost']);
@@ -212,13 +222,18 @@ function renderResults(){
  $('results-context').textContent=t(coreContext,{population:c.population,min:c.min_target_cost,max:c.max_four_cost,cost,unique:t(c.include_unique_traits?'Unique traits included':'Unique traits excluded'),bonus:bonusTotal?t(' · +{n} trait bonuses',{n:bonusTotal}):''});
  if(c.collab_unit_ids.length)$('results-context').textContent+=' · '+t('Collab group applied');
  if(c.min_active_traits)$('results-context').textContent+=' · '+t('{n}+ active non-unique traits',{n:c.min_active_traits});
- if(c.mode==='sona')$('results-context').textContent=t('10 population · Sona and Smeech required · At least 3 Collab')+' · '+t('Score ≥ {score} · 5-costs {min}–{max}',{score:c.min_trait_score,min:c.min_five_cost,max:c.max_five_cost});
+ if(c.mode==='sona'){
+  $('results-context').textContent=t('10 population · Sona and Smeech required · At least 3 Collab')+' · '+t('Score ≥ {score} · 5-costs {min}–{max}',{score:c.min_trait_score,min:c.min_five_cost,max:c.max_five_cost});
+  $('results-context').textContent+=' · '+(c.sona_feature_trait?t('Sona features {trait}',{trait:traitLabel(c.sona_feature_trait)}):t('Sona band: Any'));
+  if(bonusTotal)$('results-context').textContent+=t(' · +{n} trait bonuses',{n:bonusTotal});
+ }
  $('results-disclaimer').textContent=t(c.mode==='sona'?'Filters and CSV apply to the current batch.':'Combinations, not strength rankings');
  const required=requiredSummary(c);if(required)$('results-context').textContent+=' · '+required;
 }
 function showBoard(r){
  state.boardRecord=r;
- const a=analyze(recordIds(r)),front=a.team.filter(u=>u.range<=state.config.frontline_max_range).sort((x,y)=>y.cost-x.cost),back=a.team.filter(u=>u.range>state.config.frontline_max_range);
+ const a=analyze(recordIds(r),lineupConfig(r)),front=a.team.filter(u=>u.range<=state.config.frontline_max_range).sort((x,y)=>y.cost-x.cost),back=a.team.filter(u=>u.range>state.config.frontline_max_range);
+ const bandText=sonaBandText(r);$('board-sona-band').textContent=bandText;$('board-sona-band').hidden=!bandText;
  $('board-title').textContent=t('{score} synergy · {population} population',{score:a.score,population:a.slots});
  const cost=state.config.target_cost,metrics=[[a.front,t('frontline')],[a.four,t('four-cost')],[a.five,t('five-cost')],[a.back,cost===4?t('four-cost backline'):t('{cost} backline carry',{cost:t(cost+'-cost')})]];
  if(cost!==4)metrics.splice(1,0,[a.target,t(cost+'-cost')]);
@@ -342,6 +357,7 @@ async function exportCsv(){
  const c=state.config,lowCost=c.target_cost<4;
  const columns=['number','trait_score','population','four_cost','five_cost','frontline_count','backline_four_cost'];
  if(lowCost)columns.push('target_cost','target_cost_count','backline_target_cost');
+ if(c.mode==='sona')columns.push('sona_band');
  columns.push('champions','active_traits','trait_bonuses','unlock_units','status');
  const englishHeaders={frontline_count:'frontline',champions:'units'};
  const parts=['\uFEFF'+columns.map(key=>getLanguage()==='en'?(englishHeaders[key]||key):t(key)).join(',')+'\r\n'];
@@ -350,12 +366,13 @@ async function exportCsv(){
   const membership=new Map(DATA.traits.map(t=>[t.name,DATA.units.filter(u=>effectiveTraits(u,c).includes(t.name)).length]));
   for(let start=0;start<exportRows.length;start+=1000){
    let text='';for(let i=start;i<Math.min(start+1000,exportRows.length);i++){
-    const r=exportRows[i],team=recordIds(r).map(index=>DATA.units[index]),counts=new Map(Object.entries(c.trait_bonuses||{}));
-    for(const u of team)for(const t of effectiveTraits(u,c))counts.set(t,(counts.get(t)||0)+solverTraitWeight(t));
+    const r=exportRows[i],config=r.sonaBand?{...c,sona_feature_trait:r.sonaBand}:c,team=recordIds(r).map(index=>DATA.units[index]),counts=new Map(Object.entries(c.trait_bonuses||{}));
+    for(const u of team)for(const t of effectiveTraits(u,config))counts.set(t,(counts.get(t)||0)+solverTraitWeight(t));
     const active=DATA.traits.filter(trait=>(c.include_unique_traits||(c.min_active_traits?isNonUniqueTrait(trait,baseMembership[traitByName.get(trait.name).index]):membership.get(trait.name)>1))&&(counts.get(trait.name)||0)>=Math.min(...trait.breakpoints)).map(trait=>traitLabel(trait.name)+':'+counts.get(trait.name)).join('; ');
     const carries=team.filter(u=>isBacklineCarry(u,c));
     const numbers=[i+1,r.score,team.reduce((s,u)=>s+u.slots,0),r.four,team.filter(u=>u.cost===5).length,team.filter(u=>u.range<=c.frontline_max_range).length,carries.filter(u=>u.cost===4).length];
     if(lowCost)numbers.push(c.target_cost,r.target,carries.filter(u=>u.cost===c.target_cost).length);
+    if(c.mode==='sona')numbers.push(quote(traitLabel(config.sona_feature_trait)));
     text+=[...numbers,quote(team.map(u=>unitLabel(u)).join(' | ')),quote(active),quote(Object.entries(c.trait_bonuses||{}).map(([name,n])=>traitLabel(name)+':+'+n).join('; ')),quote(team.filter(u=>u.unlock).map(u=>unitLabel(u)).join(' | ')),t(state.status)].join(',')+'\r\n';
    }parts.push(text);await new Promise(resolve=>setTimeout(resolve,0));
   }
