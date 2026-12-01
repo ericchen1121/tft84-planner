@@ -353,7 +353,7 @@ const LOW_COST_RULES={
 };
 
 export function solverDefaults(cost=4){
-  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:10,max_low_cost:4,
+  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:16,max_low_cost:4,
     min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
     required_unit_ids:['u93','u92']};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
@@ -1096,7 +1096,7 @@ const LOW_COST_RULES={
 };
 
 function solverDefaults(cost=4){
-  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:10,max_low_cost:4,
+  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:16,max_low_cost:4,
     min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
     required_unit_ids:['u93','u92']};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
@@ -1999,7 +1999,7 @@ function renderCollab(){
   const units=[...options].filter(unitId=>unitId!==other).map(collabUnit)
    .sort(compareChampionOptions);
   const placeholder=t(index===0?'First Collab champion':'Second Collab champion');
-  select.replaceChildren(new Option(placeholder,''),...units.map(unit=>new Option(unitLabel(unit),unit.id)));
+  select.replaceChildren(new Option(placeholder,''),...units.map(unit=>new Option(t('{name} · {cost}g',{name:unitLabel(unit),cost:unit.cost}),unit.id)));
   select.value=appUI.collabFilters[index];
  }
  const selected=appUI.collabGroup;
