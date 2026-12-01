@@ -80,7 +80,7 @@ Solver settings use `trait_bonuses`, for example `{"Frontman":1,"Arcanist":2}`. 
 
 Frontline is a range-based rule, not a judgment of tank strength. Aurora has source range 2 and Sona source range 0, so they count as frontline under the default rule. Board placement is illustrative and not optimized. Lineup order is not a combat-strength ranking.
 
-Match-specific Collab assignments and Sona's featured trait must be set explicitly. Otherwise only traits printed in the source roster count. The roster is a **2026-11-18 snapshot** of Set 19, containing 94 entries and 47 traits, not a live update feed.
+The match Collab picker includes 24 five-champion groups and 16 six-champion groups. Locked champions still belong to their group and contribute when present on the board. Collab activates at 3 or 5 champions. Match-specific Collab assignments and Sona's featured trait must be set explicitly. Otherwise only traits printed in the source roster count. The roster is a **2026-11-18 snapshot** of Set 19, containing 94 entries and 47 traits, not a live update feed.
 
 ## Development
 
