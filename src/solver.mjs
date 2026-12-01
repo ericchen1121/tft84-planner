@@ -14,7 +14,7 @@ const LOW_COST_RULES={
 };
 
 export function solverDefaults(cost=4){
-  if(cost==='smeech')return {...solverDefaults(4),population:9,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
+  if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
   const rules=LOW_COST_RULES[cost];
   return {...DEFAULTS,...rules,target_cost:cost,min_four_cost:0,max_four_cost:2,

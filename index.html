@@ -294,14 +294,14 @@ html[lang="zh-Hant"] .eyebrow,html[lang="zh-Hant"] .stat-card small{letter-spaci
     <div class="hero-copy"><div class="eyebrow"><span></span> THE LEVEL 8 LINEUP LAB</div><h1>Your rules.<br><em>Every possible board.</em></h1><p>Find the four-cost core that brings your whole team together.</p><div class="hero-tags"><span>✦ Exact lineup search</span><span>◈ Visual synergies</span><span>↗ Export every result</span></div></div>
     <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-card hero-leona"><img data-hero="u58" alt=""><span>LEONA<small>4-COST · FRONTLINE</small></span></div><div class="hero-card hero-ahri"><img data-hero="u49" alt=""><span>AHRI<small>4-COST · CASTER</small></span></div><div class="hero-card hero-jinx"><img data-hero="u56" alt=""><span>JINX<small>4-COST · MARKSMAN</small></span></div><div class="art-caption"><span>8</span> SLOTS. ENDLESS POSSIBILITIES.</div></div>
   </section>
-  <section id="low-cost-hero" class="low-cost-hero" hidden><h1 id="low-cost-title"></h1><p id="smeech-rule" class="field-hint" hidden>Activate at least 9 non-unique traits. Two K/DA champions activate one trait.</p></section>
+  <section id="low-cost-hero" class="low-cost-hero" hidden><h1 id="low-cost-title"></h1></section>
   <div class="workspace">
     <section id="desktop-criteria" class="criteria panel" aria-labelledby="criteria-title">
       <div class="panel-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2 id="criteria-title">Search criteria</h2></div><div class="desktop-panel-actions"><button id="reset" class="text-button muted">Reset</button><button id="desktop-toggle-criteria" type="button" class="outline-button desktop-toggle" aria-controls="criteria-form" aria-expanded="true">Hide criteria</button></div></div>
       <form id="criteria-form"><div class="criteria-basic"><div><label class="field-title" for="population">Team population <span>Total slots</span></label><div class="stepper large-stepper"><button type="button" data-step="population:-1" aria-label="Decrease population">−</button><input id="population" name="population" type="number" min="1" max="16" value="8"><span>slots</span><button type="button" data-step="population:1" aria-label="Increase population">+</button></div>
         </div><div class="field-pair cost-fields"><div><label class="field-title" for="min_target_cost"><i class="cost-dot cost-4" id="target-cost-dot"></i><span id="target-cost-min-label">4-cost minimum</span></label><input id="min_target_cost" name="min_target_cost" type="number" min="0" max="16" value="4"></div><div><label class="field-title" for="max_five_cost"><i class="cost-dot cost-5"></i>5-cost maximum</label><input id="max_five_cost" name="max_five_cost" type="number" min="0" max="16" value="1"></div></div>
         
-        <div id="max-four-field" hidden><label class="field-title" for="max_four_cost"><i class="cost-dot cost-4"></i>4-cost maximum</label><input id="max_four_cost" name="max_four_cost" type="number" min="0" max="16" value="16"></div><div><label class="field-title" for="min_trait_score">Minimum synergy score <output id="score-output">16</output></label><input id="min_trait_score" name="min_trait_score" type="range" min="0" max="30" value="16"><div class="range-labels"><span>0</span><span>30</span></div><p class="field-hint">The default score uses the highest reached trait tier.</p>
+        <div id="max-four-field" hidden><label class="field-title" for="max_four_cost"><i class="cost-dot cost-4"></i>4-cost maximum</label><input id="max_four_cost" name="max_four_cost" type="number" min="0" max="16" value="16"></div><div><div id="synergy-score-field"><label class="field-title" for="min_trait_score">Minimum synergy score <output id="score-output">16</output></label><input id="min_trait_score" name="min_trait_score" type="range" min="0" max="30" value="16"><div class="range-labels"><span>0</span><span>30</span></div><p class="field-hint">The default score uses the highest reached trait tier.</p></div><div id="smeech-rule" hidden><strong class="field-title" id="smeech-minimum"></strong><p class="field-hint">Two K/DA champions activate one trait.</p></div>
         </div><div class="field-pair"><div><label class="field-title" for="min_frontline">Frontline minimum</label><input id="min_frontline" name="min_frontline" type="number" min="0" max="16" value="5"><p class="field-hint">Attack range ≤ <span id="range-label">2</span></p></div><div><label class="field-title" for="min_backline_target_cost" id="target-backline-label">4-cost backline</label><input id="min_backline_target_cost" name="min_backline_target_cost" type="number" min="0" max="16" value="2"><p class="field-hint">Ranged carries & casters</p></div></div>
         </div><details id="desktop-trait-settings" class="desktop-trait-settings"><summary>Trait settings<span id="desktop-trait-count"></span></summary><div class="criteria-traits"><section class="emblem-section" aria-label="Trait bonuses from emblems"><label class="field-title" for="emblem-trait">Emblems / Trait +1 <span id="emblem-total">+0 total</span></label><div class="emblem-picker"><select id="emblem-trait" aria-label="Trait to increase"></select><button id="add-emblem" type="button" class="outline-button">+1</button></div><div id="emblem-list" aria-live="polite"></div><p class="field-hint">Each +1 adds one trait count without using population. Use bonuses available in your game; no carrier is assigned.</p></section>
         <section class="required-section" aria-labelledby="required-heading">
@@ -425,7 +425,7 @@ const LOW_COST_RULES={
 };
 
 export function solverDefaults(cost=4){
-  if(cost==='smeech')return {...solverDefaults(4),population:9,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
+  if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
   const rules=LOW_COST_RULES[cost];
   return {...DEFAULTS,...rules,target_cost:cost,min_four_cost:0,max_four_cost:2,
@@ -1085,7 +1085,7 @@ const LOW_COST_RULES={
 };
 
 function solverDefaults(cost=4){
-  if(cost==='smeech')return {...solverDefaults(4),population:9,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
+  if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
   const rules=LOW_COST_RULES[cost];
   return {...DEFAULTS,...rules,target_cost:cost,min_four_cost:0,max_four_cost:2,
@@ -1360,7 +1360,8 @@ const UI_ZH=Object.freeze({
   'Forbidden champions':'禁止出現奕子',
   'Search required champions':'搜尋必要出現奕子',
   'Search forbidden champions':'搜尋禁止出現奕子',
-  'Activate at least 9 non-unique traits. Two K/DA champions activate one trait.':'至少啟動 9 個非獨立羈絆。兩位 K/DA 奕子會啟動一個羈絆。',
+  'Two K/DA champions activate one trait.':'兩位 K/DA 奕子會啟動一個羈絆。',
+  'Try fewer frontline units or adjust the champion conditions.':'可嘗試減少前排張數，或調整棋子的必選與禁選條件。',
   '{n}+ active non-unique traits':'至少 {n} 個有效非獨立羈絆',
   '{n} champions selected':'已選 {n} 位奕子',
   'No matching champions.':'找不到符合的奕子。',
@@ -2051,7 +2052,10 @@ function markDirty(){renderDesktopLayout();state.dirty=true;$('settings-changed'
 function syncLabels(){$('score-output').value=$('min_trait_score').value;$('range-label').textContent=$('frontline_max_range').value;}
 function readConfig(){
  const form=$('criteria-form'),c={...state.defaults};
- for(const k of criteriaNumbers)c[k]=Number(form.elements.namedItem(k).value);
+ for(const k of criteriaNumbers){
+  const input=form.elements.namedItem(k);
+  if(!input.disabled)c[k]=Number(input.value);
+ }
  c.include_unique_traits=form.elements.namedItem('include_unique_traits').checked;
  c.include_seven_cost=form.elements.namedItem('include_seven_cost').checked;
  c.score_mode=$('score_mode').value;c.sona_feature_trait=$('sona_feature_trait').value||null;
@@ -2098,6 +2102,9 @@ function renderSolverLabels(){
  $('four-cost-hero').hidden=smeech||cost!==4;
  $('low-cost-hero').hidden=!smeech&&cost===4;
  $('smeech-rule').hidden=!smeech;
+ $('synergy-score-field').hidden=smeech;
+ $('min_trait_score').disabled=smeech;
+ $('smeech-minimum').textContent=smeech?t('{n}+ active non-unique traits',{n:state.defaults.min_active_traits}):'';
  const unique=$('criteria-form').elements.namedItem('include_unique_traits');
  unique.disabled=smeech;if(smeech)unique.checked=false;
  $('low-cost-title').textContent=t(smeech?'Smeech Solver':cost+'-cost Solver');
@@ -2210,7 +2217,7 @@ function renderResults(){
   const btn=el('button','board-link');btn.append(document.createTextNode(t('View board')),el('span','','↗'));btn.addEventListener('click',()=>showBoard(r));const actions=el('div','lineup-actions');actions.append(teamCodeButton(ordered),btn);bottom.append(metrics,actions);card.append(bottom);fragment.append(card);
  }
  $('lineup-grid').replaceChildren(fragment);$('empty-state').hidden=rows.length>0||state.running||state.status==='LOADING';
- $('empty-message').textContent=t(state.records.length?'Clear the result filters to see more lineups.':'Try a lower synergy score or fewer frontline units.');
+ $('empty-message').textContent=t(state.records.length?'Clear the result filters to see more lineups.':c.min_active_traits?'Try fewer frontline units or adjust the champion conditions.':'Try a lower synergy score or fewer frontline units.');
  $('visible-count').textContent=t('{n} results',{n:fmt(state.filtered.length)});
  $('page-label').textContent=t('{start}–{end} of {n}',{start:state.filtered.length?fmt(start+1):0,end:fmt(Math.min(start+state.pageSize,state.filtered.length)),n:fmt(state.filtered.length)});
  $('prev').disabled=state.page===0;$('next').disabled=state.page>=maxPage-1;
