@@ -29,10 +29,15 @@ function renderSearchStatus(){
  $('progress-caption').textContent=state.branches?t('{n} matches collected · {nodes} branches checked',{n:fmt(state.records.length),nodes:fmt(state.branches)}):t('Searching all eligible combinations…');
 }
 function setStatus(text,kind='',solver=state){solver.statusBuilder=typeof text==='function'?text:()=>text;solver.statusKind=kind;if(solver===state)renderSearchStatus();}
-function markDirty(){state.dirty=true;$('settings-changed').hidden=false;syncLabels();}
+function markDirty(){state.dirty=true;$('settings-changed').hidden=false;$('next-batch').hidden=true;syncLabels();}
 function syncLabels(){$('score-output').value=$('min_trait_score').value;$('range-label').textContent=$('frontline_max_range').value;}
 function readConfig(){
  const form=$('criteria-form'),c={...state.defaults};
+ if(c.mode==='sona'){
+  if(appUI.collabGroup===null)throw Error('Select this match’s Collab group first.');
+  c.collab_unit_ids=COLLAB_GROUPS[appUI.collabGroup];
+  return c;
+ }
  for(const k of criteriaNumbers){
   const input=form.elements.namedItem(k);
   if(!input.disabled)c[k]=Number(input.value);
@@ -79,16 +84,18 @@ function applyCriteria(values){
  syncLabels();
 }
 function renderSolverLabels(){
- const cost=state.defaults.target_cost,label=t(cost+'-cost'),smeech=state.defaults.min_active_traits>0;
- $('four-cost-hero').hidden=smeech||cost!==4;
- $('low-cost-hero').hidden=!smeech&&cost===4;
+ const cost=state.defaults.target_cost,label=t(cost+'-cost'),smeech=state.defaults.min_active_traits>0,sona=state.defaults.mode==='sona';
+ $('criteria-form').classList.toggle('sona-mode',sona);
+ $('sona-rules').hidden=!sona;
+ $('four-cost-hero').hidden=sona||smeech||cost!==4;
+ $('low-cost-hero').hidden=!sona&&!smeech&&cost===4;
  $('smeech-rule').hidden=!smeech;
  $('synergy-score-field').hidden=smeech;
  $('min_trait_score').disabled=smeech;
  $('smeech-minimum').textContent=smeech?t('{n}+ active non-unique traits',{n:state.defaults.min_active_traits}):'';
  const unique=$('criteria-form').elements.namedItem('include_unique_traits');
  unique.disabled=smeech;if(smeech)unique.checked=false;
- $('low-cost-title').textContent=t(smeech?'Smeech Solver':cost+'-cost Solver');
+ $('low-cost-title').textContent=t(sona?'Sona Solver':smeech?'Smeech Solver':cost+'-cost Solver');
  $('target-cost-dot').style.background=rarity[cost];
  $('target-cost-min-label').textContent=t('{cost} minimum',{cost:label});
  $('target-backline-label').textContent=cost===4?t('4-cost backline'):t('{cost} backline carry minimum',{cost:label});
@@ -198,7 +205,7 @@ function renderResults(){
   const btn=el('button','board-link');btn.append(document.createTextNode(t('View board')),el('span','','↗'));btn.addEventListener('click',()=>showBoard(r));const actions=el('div','lineup-actions');actions.append(teamCodeButton(ordered),btn);bottom.append(metrics,actions);card.append(bottom);fragment.append(card);
  }
  $('lineup-grid').replaceChildren(fragment);$('empty-state').hidden=rows.length>0||state.running||state.status==='LOADING';
- $('empty-message').textContent=t(state.records.length?'Clear the result filters to see more lineups.':c.min_active_traits?'Try fewer frontline units or adjust the champion conditions.':'Try a lower synergy score or fewer frontline units.');
+ $('empty-message').textContent=t(c.mode==='sona'&&!state.records.length?'Select this match’s Collab group and search.':state.records.length?'Clear the result filters to see more lineups.':c.min_active_traits?'Try fewer frontline units or adjust the champion conditions.':'Try a lower synergy score or fewer frontline units.');
  $('visible-count').textContent=t('{n} results',{n:fmt(state.filtered.length)});
  $('page-label').textContent=t('{start}–{end} of {n}',{start:state.filtered.length?fmt(start+1):0,end:fmt(Math.min(start+state.pageSize,state.filtered.length)),n:fmt(state.filtered.length)});
  $('prev').disabled=state.page===0;$('next').disabled=state.page>=maxPage-1;
@@ -207,7 +214,9 @@ function renderResults(){
  $('results-context').textContent=t(coreContext,{population:c.population,min:c.min_target_cost,max:c.max_four_cost,cost,unique:t(c.include_unique_traits?'Unique traits included':'Unique traits excluded'),bonus:bonusTotal?t(' · +{n} trait bonuses',{n:bonusTotal}):''});
  if(c.collab_unit_ids.length)$('results-context').textContent+=' · '+t('Collab group applied');
  if(c.min_active_traits)$('results-context').textContent+=' · '+t('{n}+ active non-unique traits',{n:c.min_active_traits});
- const required=requiredSummary(c);if(required)$('results-context').textContent+=' · '+required;
+ if(c.mode==='sona')$('results-context').textContent=t('10 population · Sona and Smeech required · At least 3 Collab');
+ $('results-disclaimer').textContent=t(c.mode==='sona'?'Filters and CSV apply to the current batch.':'Combinations, not strength rankings');
+ const required=c.mode==='sona'?'':requiredSummary(c);if(required)$('results-context').textContent+=' · '+required;
 }
 function showBoard(r){
  state.boardRecord=r;
@@ -236,6 +245,8 @@ function showBoard(r){
  if(!$('board-dialog').open)$('board-dialog').showModal();
 }
 function renderSearchControls(){
+ $('next-batch').hidden=!state.batchCursor||state.running||state.dirty;
+ $('next-batch').disabled=state.exporting;
  $('search').disabled=state.running||state.exporting||state.status==='LOADING';
  $('stop').hidden=!state.running;$('progress').hidden=!state.running;
  $('settings-changed').hidden=!state.dirty;
@@ -246,8 +257,9 @@ function finish(status,reason='',solver=state){
  if(solver.workerUrl){URL.revokeObjectURL(solver.workerUrl);solver.workerUrl=null;}
  clearInterval(solver.clockTimer);solver.status=status;solver.running=false;
  solver.elapsed=((performance.now()-solver.started)/1000).toFixed(1)+'s';
- const partial=status!=='COMPLETE',count=solver.records.length;
- setStatus(()=>partial?t('{reason} · {n} partial matches',{reason:typeof reason==='function'?reason():t(reason||'Search stopped'),n:fmt(count)}):t('Search complete · {n} qualifying lineups',{n:fmt(count)}),partial?'partial':'',solver);
+ const partial=status==='INCOMPLETE',batch=status==='BATCH',count=solver.records.length;
+ if(!batch)solver.batchCursor=null;
+ setStatus(()=>batch?t('{n} lineups in this batch',{n:fmt(count)}):partial?t('{reason} · {n} partial matches',{reason:typeof reason==='function'?reason():t(reason||'Search stopped'),n:fmt(count)}):t(solver.config.mode==='sona'?'Last batch · {n} lineups':'Search complete · {n} qualifying lineups',{n:fmt(count)}),partial?'partial':'',solver);
  if(solver===state){
   renderSearchControls();updateStats();filterResults();
   if(partial)notify(t('Partial results: the search did not enumerate every lineup.'));
@@ -258,10 +270,11 @@ function showPreset(solver,bytes){
  setStatus(()=>t('Complete preset · {n} verified lineups',{n:fmt(solver.records.length)}),'',solver);
  if(solver===state){renderSearchControls();updateStats();filterResults(false);}
 }
-async function runSearch(event){
+async function runSearch(event,after=null){
  event?.preventDefault();if(state.running||state.status==='LOADING')return;if(state.exporting){notify(t('Wait for the CSV export to finish.'));return;}
- let c;try{if(!$('criteria-form').reportValidity())return;c=readConfig();}catch(e){$('form-error').textContent=t(e.message);$('form-error').hidden=false;return;}
+ let c;try{if(!$('criteria-form').reportValidity())return;c=after?state.config:readConfig();}catch(e){$('form-error').textContent=t(e.message);$('form-error').hidden=false;return;}
  const solver=state,id=++solver.searchId;
+ solver.batchCursor=null;
  clearResults(c);solver.started=performance.now();solver.branches=0;solver.elapsed='';
  if(isPreset(c,solver.defaults)&&solver.preset){
   showPreset(solver,filterRequiredRecords(DATA,solver.preset,c));return;
@@ -270,8 +283,8 @@ async function runSearch(event){
  solver.status='RUNNING';solver.running=true;renderSearchControls();updateStats();setStatus(()=>t('Searching all eligible combinations…'),'running',solver);$('empty-state').hidden=true;
  const pool=prepare(DATA,c).pool;
  if(!pool.length){finish('COMPLETE');return;}
- const n=Math.min(c.threads,pool.length);let done=0,complete=true;
- const workerCode=$('solver-source').textContent.replace(/^export /gm,'')+`\nself.onmessage=e=>{try{const {data,c,firstIndices,deadline}=e.data;const result=solve(data,c,{firstIndices,deadline,onChunk:a=>self.postMessage({chunk:a},[a.buffer]),onProgress:p=>self.postMessage({progress:p})});self.postMessage({done:result});}catch(error){self.postMessage({error:error.message});}};`;
+ const paged=c.mode==='sona',n=paged?1:Math.min(c.threads,pool.length);let done=0,complete=true;
+ const workerCode=$('solver-source').textContent.replace(/^export /gm,'')+`\nself.onmessage=e=>{try{const {data,c,firstIndices,deadline,after,maxMatches}=e.data;const result=solve(data,c,{firstIndices,deadline,after,maxMatches,onChunk:a=>self.postMessage({chunk:a},[a.buffer]),onProgress:p=>self.postMessage({progress:p})});self.postMessage({done:result});}catch(error){self.postMessage({error:error.message});}};`;
  solver.workerUrl=URL.createObjectURL(new Blob([workerCode],{type:'application/javascript'}));solver.progress=new Array(n).fill(null);solver.lastUpdate=0;
  solver.clockTimer=setInterval(()=>{solver.elapsed=((performance.now()-solver.started)/1000).toFixed(0)+'s';if(state===solver)$('elapsed').textContent=solver.elapsed;},1000);
  const deadline=Date.now()+c.max_seconds*1000;
@@ -285,10 +298,11 @@ async function runSearch(event){
      if(state===solver&&performance.now()-solver.lastUpdate>1200){solver.lastUpdate=performance.now();renderSearchStatus();updateStats();}
     }
     if(m.error){finish('INCOMPLETE',()=>t('Search error: {error}',{error:m.error}),solver);return;}
+    if(m.done?.status==='BATCH'){solver.batchCursor=m.done.cursor;finish('BATCH','',solver);return;}
     if(m.done){done++;complete=complete&&m.done.status==='COMPLETE';if(done===n)finish(complete?'COMPLETE':'INCOMPLETE',complete?'':'Time limit reached',solver);}
    };
    w.onerror=e=>{if(solver.running&&id===solver.searchId)finish('INCOMPLETE',()=>t('Worker error: {error}',{error:e.message}),solver);};
-   w.postMessage({data:DATA,c,firstIndices:pool.map((_,k)=>k).filter(k=>k%n===i),deadline});
+   w.postMessage({data:DATA,c,firstIndices:pool.map((_,k)=>k).filter(k=>k%n===i),deadline,after,maxMatches:paged?240:undefined});
   }
  }catch(e){finish('INCOMPLETE',()=>t('Worker error: {error}',{error:e.message}),solver);}
 }
@@ -324,7 +338,7 @@ function setBonus(trait,n){
 function download(blob,name){const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function exportCsv(){
  if(state.running||!state.filtered.length)return;
- const exportRows=state.filtered.slice();state.exporting=true;$('search').disabled=true;$('language').disabled=true;
+ const exportRows=state.filtered.slice();state.exporting=true;$('next-batch').disabled=true;$('search').disabled=true;$('language').disabled=true;
  $('export').disabled=true;notify(t('Preparing {n} lineups…',{n:fmt(exportRows.length)}));
  const quote=s=>'"'+String(s).replaceAll('"','""')+'"';
  const c=state.config,lowCost=c.target_cost<4;
@@ -347,8 +361,8 @@ async function exportCsv(){
     text+=[...numbers,quote(team.map(u=>unitLabel(u)).join(' | ')),quote(active),quote(Object.entries(c.trait_bonuses||{}).map(([name,n])=>traitLabel(name)+':+'+n).join('; ')),quote(team.filter(u=>u.unlock).map(u=>unitLabel(u)).join(' | ')),t(state.status)].join(',')+'\r\n';
    }parts.push(text);await new Promise(resolve=>setTimeout(resolve,0));
   }
-  download(new Blob(parts,{type:'text/csv;charset=utf-8'}),`eightfold-${c.min_active_traits?'smeech-':lowCost?c.target_cost+'cost-':''}${getLanguage()}-${state.status==='COMPLETE'?'complete':'PARTIAL'}-${exportRows.length}.csv`);notify(t('Exported {n} lineups.',{n:fmt(exportRows.length)}));
- }catch(e){notify(t('Export failed: {error}',{error:e.message}));}finally{state.exporting=false;$('search').disabled=false;$('export').disabled=false;$('language').disabled=false;}
+  download(new Blob(parts,{type:'text/csv;charset=utf-8'}),`eightfold-${c.mode==='sona'?'sona-batch-':c.min_active_traits?'smeech-':lowCost?c.target_cost+'cost-':''}${getLanguage()}-${state.status==='BATCH'?'batch':state.status==='COMPLETE'?'complete':'PARTIAL'}-${exportRows.length}.csv`);notify(t('Exported {n} lineups.',{n:fmt(exportRows.length)}));
+ }catch(e){notify(t('Export failed: {error}',{error:e.message}));}finally{state.exporting=false;$('search').disabled=false;$('export').disabled=false;$('language').disabled=false;$('next-batch').disabled=false;}
 }
 function bindEvents(){
  $('criteria-form').addEventListener('submit',runSearch);$('criteria-form').addEventListener('input',e=>{if(!e.target.closest('.collab-section'))markDirty();});
@@ -359,6 +373,7 @@ function bindEvents(){
  $('language').addEventListener('change',()=>applyLanguage($('language').value));
  $('add-emblem').addEventListener('click',()=>{const trait=$('emblem-trait').value;setBonus(trait,(state.bonuses[trait]||0)+1);});
  $('stop').addEventListener('click',()=>finish('INCOMPLETE','Stopped by you'));
+ $('next-batch').addEventListener('click',()=>{if(!state.dirty&&state.batchCursor)runSearch(null,state.batchCursor);});
  $('result-query').addEventListener('input',()=>{clearTimeout(state.filterTimer);state.filterTimer=setTimeout(()=>filterResults(),180);});
  for(const id of ['champion-filter','score-filter','sort'])$(id).addEventListener('change',()=>filterResults());
  $('prev').addEventListener('click',()=>{if(state.page>0){state.page--;renderResults();$('lineup-grid').scrollIntoView({behavior:'smooth',block:'start'});}});
@@ -388,7 +403,7 @@ function applyLanguage(language,initial=false){
 async function loadPreset(solver){
  try{
   const {target_cost,population,min_active_traits}=solver.defaults;
-  if(min_active_traits){solver.status='READY';setStatus(()=>t('Choose champions or start a lineup search.'),'',solver);if(solver===state)renderSearchControls();return;}
+  if(min_active_traits||solver.defaults.mode==='sona'){solver.status='READY';setStatus(()=>t(solver.defaults.mode==='sona'?'Select this match’s Collab group and search.':'Choose champions or start a lineup search.'),'',solver);if(solver===state)renderSearchControls();return;}
   const presetData=$('preset-data'+(target_cost===4?'':'-'+target_cost)),encoded=presetData.textContent.trim(),compressed=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
   if(typeof DecompressionStream==='undefined')throw Error(t('Preset decompression is not supported in this browser.'));
   const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));

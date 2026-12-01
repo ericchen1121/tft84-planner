@@ -14,6 +14,9 @@ const LOW_COST_RULES={
 };
 
 export function solverDefaults(cost=4){
+  if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:0,
+    min_four_cost:0,min_target_cost:0,max_five_cost:16,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
+    required_unit_ids:['u93','u92'],required_traits:{Collab:3}};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
   const rules=LOW_COST_RULES[cost];
@@ -168,17 +171,22 @@ export function solve(data,settings={},options={}) {
   const deficits=new Uint8Array(256);
   let activeDistinct=distinctTraits.filter(t=>counts[t]>=distinctThresholds[t]).length;
   const partitions=options.firstIndices||U.map((_,i)=>i);
+  const {after,maxMatches=Infinity}=options;
+  const poolIndex=maxMatches<Infinity?new Map(U.map((unit,i)=>[unit.index,i])):null;
+  let cursor=null,hasMore=false;
   function flush(){if(pos){options.onChunk?.(output.slice(0,pos));output=new Uint8Array(recordSize*chunkRows);pos=0;}}
   function add(u){let delta=0;for(let j=0;j<u.ts.length;j++){const t=u.ts[j],n=counts[t],next=n+weights[t];counts[t]=next;if(c.min_active_traits&&distinctThresholds[t]>n&&distinctThresholds[t]<=next)activeDistinct++;delta+=points[t*stride+next]-points[t*stride+n];}return delta;}
   function remove(u){for(let j=0;j<u.ts.length;j++){const t=u.ts[j];counts[t]-=weights[t];if(c.min_active_traits&&distinctThresholds[t]>counts[t]&&distinctThresholds[t]<=counts[t]+weights[t])activeDistinct--;}}
   function save(depth,score){
+    if(matches===maxMatches){hasMore=true;stopped=true;return;}
     matches++;histogram[score]++;
+    if(matches===maxMatches)cursor=Array.from(chosen.subarray(0,depth),index=>poolIndex.get(index));
     if(options.countOnly)return;
     if(pos+recordSize>output.length)flush();
     for(let k=0;k<c.population;k++)output[pos++]=k<depth?chosen[k]:255;
     output[pos++]=score;
   }
-  function visit(start,left,depth,four,five,target,front,back,score,mass){
+  function visit(start,left,depth,four,five,target,front,back,score,mass,followingCursor){
     nodes++;
     if((nodes&262143)===0){
       const now=Date.now();
@@ -206,32 +214,35 @@ export function solve(data,settings={},options={}) {
       }
       if(needed>0)return;
     }
-    if(left===0){if(depth<requiredUnits.size)return;if(target>=c.min_target_cost&&front>=c.min_frontline&&back>=c.min_backline_target_cost&&score>=c.min_trait_score)save(depth,score);return;}
+    if(left===0){if(followingCursor||depth<requiredUnits.size)return;if(target>=c.min_target_cost&&front>=c.min_frontline&&back>=c.min_backline_target_cost&&score>=c.min_trait_score)save(depth,score);return;}
     const nc=Math.max(0,c.min_target_cost-target),nt=Math.max(0,c.min_frontline-front),nb=Math.max(0,c.min_backline_target_cost-back);
     if(left<Math.max(nc,nt+nb)||nc>ST[start]||nt>SF[start]||nb>SB[start]||U.length-start<Math.max(nc,nt+nb)||mass+M[start*stride+left]<c.min_trait_score)return;
     const end=depth<requiredUnits.size?start+1:U.length;
-    for(let i=start;i<end&&i<U.length;i++){
+    // Skip DFS subtrees that precede the last row of the previous batch.
+    const nextCursorIndex=followingCursor?after[depth]:-1;
+    for(let i=Math.max(start,nextCursorIndex);i<end&&i<U.length;i++){
       const u=U[i];
       if(u.slots>left||four+u.four>c.max_four_cost||five+u.five>c.max_five_cost||groups[u.group])continue;
       if(nc>ST[i]||nt>SF[i]||nb>SB[i])break;
       chosen[depth]=u.index;groups[u.group]=1;
       const delta=add(u);
-      visit(i+1,left-u.slots,depth+1,four+u.four,five+u.five,target+u.target,front+u.front,back+u.carry,score+delta,mass+u.traitMass);
+      visit(i+1,left-u.slots,depth+1,four+u.four,five+u.five,target+u.target,front+u.front,back+u.carry,score+delta,mass+u.traitMass,followingCursor&&i===nextCursorIndex);
       remove(u);groups[u.group]=0;
       if(stopped)return;
     }
   }
   for(const first of partitions){
+    if(after&&first<after[0])continue;
     if(Date.now()>=deadline){stopped=true;break;}
     const u=U[first];
     if(!missingRequired&&(!requiredUnits.size||first===0)&&u&&u.slots<=c.population&&u.four<=c.max_four_cost&&u.five<=c.max_five_cost){
       chosen[0]=u.index;groups[u.group]=1;const score=initialScore+add(u);
-      visit(first+1,c.population-u.slots,1,u.four,u.five,u.target,u.front,u.carry,score,initialMass+u.traitMass);
+      visit(first+1,c.population-u.slots,1,u.four,u.five,u.target,u.front,u.carry,score,initialMass+u.traitMass,Boolean(after&&first===after[0]));
       remove(u);groups[u.group]=0;
     }
     if(stopped)break;finished++;
     options.onProgress?.({nodes,matches,finished,total:partitions.length,elapsed:(Date.now()-started)/1000});
   }
   flush();
-  return {status:stopped?'INCOMPLETE':'COMPLETE',matches,nodes,finished,total:partitions.length,histogram,elapsed:(Date.now()-started)/1000};
+  return {status:hasMore?'BATCH':stopped?'INCOMPLETE':'COMPLETE',cursor:hasMore?cursor:null,matches,nodes,finished,total:partitions.length,histogram,elapsed:(Date.now()-started)/1000};
 }

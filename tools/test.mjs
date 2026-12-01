@@ -273,3 +273,32 @@ for(let i=0;i<narrowed.length;i+=9){const units=narrowed.subarray(i,i+8);assert(
 assert.deepEqual(data.units.slice().sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name,'en')).map(u=>u.id),
  populateOrder());
 function populateOrder(){setLanguage('zh-Hant');populate();return selectNodes.get('extra-unit').options.map(o=>o.value);}
+
+const sona=solverDefaults('sona');
+assert.deepEqual([sona.population,sona.max_five_cost,sona.min_target_cost,sona.min_backline_target_cost,sona.min_frontline,sona.min_trait_score],[10,16,0,0,0,0]);
+assert.deepEqual(sona.required_unit_ids.map(id=>data.units.find(u=>u.id===id).name),['Sona','Smeech']);
+assert.deepEqual(sona.required_traits,{Collab:3});
+const sonaFixture={...data,units:data.units.filter(u=>[...sona.required_unit_ids,'u10','u17','u18','u47','u74','u78','u71','u72','u82','u90'].includes(u.id))};
+const sonaConfig={...sona,collab_unit_ids:groups[0].filter(id=>sonaFixture.units.some(u=>u.id===id))};
+compare(sonaFixture,sonaConfig);
+function collectSona(config,options={}){
+ const chunks=[];
+ const result=solve(sonaFixture,config,{...options,onChunk:chunk=>chunks.push(Buffer.from(chunk))});
+ return {result,bytes:Buffer.concat(chunks)};
+}
+const whole=collectSona(sonaConfig),batches=[];
+let cursor=null,seen=0;
+do{
+ const batch=collectSona(sonaConfig,{after:cursor,maxMatches:3});
+ assert(batch.result.matches<=3);
+ if(batch.result.status==='BATCH')assert.equal(batch.result.matches,3);
+ else assert.equal(batch.result.status,'COMPLETE');
+ batches.push(batch.bytes);
+ seen+=batch.result.matches;
+ assert(seen<=whole.result.matches);
+ cursor=batch.result.cursor;
+}while(cursor);
+assert(whole.result.matches>3&&batches.length>1);
+assert.deepEqual(Buffer.concat(batches),whole.bytes);
+assert.equal(collectSona(sonaConfig,{maxMatches:whole.result.matches}).result.status,'COMPLETE');
+assert.equal(collectSona({...sonaConfig,collab_unit_ids:[]}).result.matches,0);

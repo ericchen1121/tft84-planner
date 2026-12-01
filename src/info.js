@@ -81,7 +81,7 @@ function showInfo(id){
  const source=el('p','field-hint',t('References:')+' ');for(const [label,url]of [['MetaTFT','https://www.metatft.com/new-set'],['tactics.tools','https://tactics.tools/info/set-update']]){const link=el('a','',label+' ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';source.append(link,document.createTextNode(' '));}content.append(source);
  $('info-detail').replaceChildren(content);if(!$('info-dialog').open)$('info-dialog').showModal();
 }
-const SOLVER_VIEWS={solver:4,'solver-smeech':'smeech','solver-3':3,'solver-2':2,'solver-1':1};
+const SOLVER_VIEWS={solver:4,'solver-smeech':'smeech','solver-sona':'sona','solver-3':3,'solver-2':2,'solver-1':1};
 const COLLECTION_VIEWS=['info','augments','equipment','simulator'];
 const APP_VIEWS=[...Object.keys(SOLVER_VIEWS),...COLLECTION_VIEWS];
 function switchView(view,focus=false){

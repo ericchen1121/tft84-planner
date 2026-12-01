@@ -44,6 +44,15 @@ export const TRAIT_ZH=Object.freeze({
   "One Monster Band": "一怪樂團"
 });
 export const UI_ZH=Object.freeze({
+  'Sona Solver':'琴女求解器',
+  '10 population · Sona and Smeech required · At least 3 Collab':'10 人口 · 必須上場索娜與斯米奇 · 至少 3 合作',
+  'Select this match’s Collab group first.':'請先選擇本局合作組合。',
+  'Select this match’s Collab group and search.':'選擇本局合作組合後即可搜尋。',
+  'Load next batch':'載入下一批',
+  '{n} lineups in this batch':'本批有 {n} 組陣容',
+  'Last batch · {n} lineups':'最後一批 · {n} 組陣容',
+  'Filters and CSV apply to the current batch.':'篩選、排序與 CSV 匯出適用於本批陣容。',
+  'BATCH':'分批結果',
   'December 1 PBE notes':'12/01 PBE 更新',
   'Choose champions or start a lineup search.':'選擇棋子條件，或直接搜尋陣容。',
   'Smeech Solver':'斯米奇求解器',
