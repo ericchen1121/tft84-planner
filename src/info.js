@@ -50,6 +50,16 @@ function populateInfoTraits(){
 function infoTraits(u){const row=el('div','info-traits');for(const name of u.traits){const chip=el('span','trait-chip');const url=ART.traits[name]?.url;if(url){const img=new Image();img.alt='';img.loading='lazy';img.src=url;img.addEventListener('error',()=>img.remove());chip.append(img);}chip.append(document.createTextNode(traitLabel(name)));row.append(chip);}return row;}
 function renderInfo(){
  $('info-snapshot').textContent=t('{patch} · Ability data · Snapshot {date}',{patch:INFO.patch,date:INFO.snapshot_date.replaceAll('-','/')});
+ const balance=$('info-balance'),update=INFO.balance_update;
+ balance.hidden=!update;
+ if(update){
+  const zh=getLanguage()==='zh-Hant',rows=el('ul');
+  for(const [enTitle,enText,zhTitle,zhText] of update.entries){
+   const item=el('li');item.append(el('strong','',zh?zhTitle:enTitle),document.createTextNode(' · '+(zh?zhText:enText)));rows.append(item);
+  }
+  const link=el('a','',t('December 1 PBE notes'));link.href=update.source;link.target='_blank';link.rel='noopener noreferrer';
+  $('info-balance-body').replaceChildren(rows,link);
+ }
  const units=infoUnits(),fragment=document.createDocumentFragment();
  for(const u of units){
   const card=el('button','info-card');card.type='button';card.style.setProperty('--rarity',rarity[u.cost]||rarity[1]);card.setAttribute('aria-label',t('View {name} details',{name:unitLabel(u)}));
@@ -71,7 +81,7 @@ function showInfo(id){
  const source=el('p','field-hint',t('References:')+' ');for(const [label,url]of [['MetaTFT','https://www.metatft.com/new-set'],['tactics.tools','https://tactics.tools/info/set-update']]){const link=el('a','',label+' ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';source.append(link,document.createTextNode(' '));}content.append(source);
  $('info-detail').replaceChildren(content);if(!$('info-dialog').open)$('info-dialog').showModal();
 }
-const SOLVER_VIEWS={solver:4,'solver-3':3,'solver-2':2,'solver-1':1};
+const SOLVER_VIEWS={solver:4,'solver-smeech':'smeech','solver-3':3,'solver-2':2,'solver-1':1};
 const COLLECTION_VIEWS=['info','augments','equipment','simulator'];
 const APP_VIEWS=[...Object.keys(SOLVER_VIEWS),...COLLECTION_VIEWS];
 function switchView(view,focus=false){

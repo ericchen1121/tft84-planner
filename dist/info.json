@@ -1,11 +1,12 @@
 {
-  "snapshot_date": "2026-11-26",
+  "snapshot_date": "2026-12-01",
   "sources": [
     "https://www.metatft.com/new-set",
     "https://tactics.tools/info/set-update",
     "https://www.metatft.com/units",
     "https://data.metatft.com/lookups/TFTSet19_pbe_en_us.json",
-    "https://data.metatft.com/lookups/TFTSet19_pbe_zh_tw.json"
+    "https://data.metatft.com/lookups/TFTSet19_pbe_zh_tw.json",
+    "https://hackmd.io/ePn0DXrGT6SU9VQkOKS8kQ?view#PBE%E6%9B%B4%E6%96%B0-20261201"
   ],
   "notes": "MetaTFT Set 19 PBE ability descriptions, mana, and available Traditional Chinese text from the same release. Slash-separated values are for one, two, and three stars. Unresolved source values are shown as unavailable. Unlock text and recommended builds use their recorded sources. Recommended builds use the PBE / 19.1 snapshot dated 2026-11-21.",
   "units": {
@@ -103,7 +104,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Kayn19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "衝刺並揮擊，對2格直線上的敵軍造成120/185/285物理傷害。\n\n雄心之鋼升級：當生命降至70%時，化身為詭影刺客，短暫進入無法指定狀態，並造成35%額外魔法傷害，持續到戰鬥結束。"
+      "full_description_zh": "衝刺並揮擊，對2格直線上的敵軍造成120/185/285物理傷害。\n\n心鋼之聲升級：當生命降至70%時，化身為詭影刺客，短暫進入無法指定狀態，並造成35%額外魔法傷害，持續到戰鬥結束。"
     },
     "u4": {
       "name_zh": "凱能",
@@ -308,7 +309,7 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "For the rest of combat, attacks fire an additional orb that deals 16/25/37 physical damage.",
+      "full_description": "For the rest of combat, attacks fire an additional orb that deals 17/26/40 physical damage.",
       "full_mana": "50/80",
       "source_missing_values": false,
       "recommended_items": [
@@ -321,7 +322,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yunara19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "普攻會額外發射1顆會造成16/25/37物理傷害的法球，持續到戰鬥結束。"
+      "full_description_zh": "普攻會額外發射1顆會造成17/26/40物理傷害的法球，持續到戰鬥結束。"
     },
     "u13": {
       "name_zh": "希格斯",
@@ -332,7 +333,7 @@
       "description_zh": "普攻附帶額外魔法傷害。主動向目標投擲炸彈，傷害目標及相鄰敵軍；來源尚有未公開數值。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: Attacks deal 40/60/90 bonus magic damage.\n\nActive: Throw a bomb at the target that deals 155/235/355 magic damage to them and 70/105/160 magic damage to adjacent enemies.",
+      "full_description": "Passive: Attacks deal 37/56/84 bonus magic damage.\n\nActive: Throw a bomb at the target that deals 155/235/355 magic damage to them and 70/105/160 magic damage to adjacent enemies.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
@@ -345,7 +346,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Ziggs19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：普攻造成40/60/90額外魔法傷害。\n\n主動：向目標投擲炸彈，對其造成155/235/355魔法傷害，並對相鄰敵軍造成70/105/160魔法傷害。"
+      "full_description_zh": "被動：普攻造成37/56/84額外魔法傷害。\n\n主動：向目標投擲炸彈，對其造成155/235/355魔法傷害，並對相鄰敵軍造成70/105/160魔法傷害。"
     },
     "u14": {
       "name_zh": "柔依",
@@ -454,7 +455,7 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Fire a missile that marks the target, then fire a second blast that detonates it. The explosion deals 220/330/510 physical damage to the target and 72.6/108.9/168.3 physical damage to enemies within 1 hex.\n\nHeartsteel Upgrade: Detonation deals 25% more damage. Every 3rd cast hits enemies in a 2 hex radius instead.",
+      "full_description": "Fire a missile that marks the target, then fire a second blast that detonates it. The explosion deals 230/345/530 physical damage to the target and 75.9/113.85/174.9 physical damage to enemies within 1 hex.\n\nHeartsteel Upgrade: Detonation deals 25% more damage. Every 3rd cast hits enemies in a 2 hex radius instead.",
       "full_mana": "0/35",
       "source_missing_values": false,
       "recommended_items": [
@@ -467,7 +468,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Ezreal19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "發射能量彈標記目標，再發射一道能量波將其引爆。爆炸對目標造成220/330/510物理傷害，並對1格內的敵軍造成72.6/108.9/168.3物理傷害。\n\n心鋼之聲升級：引爆造成25%額外傷害。每第3次施放改為命中2格範圍內的敵軍。"
+      "full_description_zh": "發射能量彈標記目標，再發射一道能量波將其引爆。爆炸對目標造成230/345/530物理傷害，並對1格內的敵軍造成75.9/113.85/174.9物理傷害。\n\n心鋼之聲升級：引爆造成25%額外傷害。每第3次施放改為命中2格範圍內的敵軍。"
     },
     "u19": {
       "name_zh": "古拉格斯",
@@ -795,7 +796,7 @@
       "description_zh": null,
       "unlock": "Get the required number of kills with Hyperpop active.",
       "unlock_zh": null,
-      "full_description": "Throw bombs at 3 nearby enemies and detonate them, each dealing 140/210/315 physical damage. The final blast deals 280/420/630 damage instead.",
+      "full_description": "Throw bombs at 3 nearby enemies and detonate them, each dealing 150/225/340 physical damage. The final blast deals 300/450/680 damage instead.",
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
@@ -810,7 +811,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Tristana19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "向3名鄰近敵軍投擲炸彈並引爆，每顆炸彈造成140/210/315物理傷害。最後一擊會造成280/420/630傷害。"
+      "full_description_zh": "向3名鄰近敵軍投擲炸彈並引爆，每顆炸彈造成150/225/340物理傷害。最後一擊會造成300/450/680傷害。"
     },
     "u33": {
       "name_zh": "阿姆姆",
@@ -845,7 +846,7 @@
       "description_zh": "獲得旅者之角，裝備後可在施放時取得經驗值，普攻額外回復魔力。主動發出小精靈波，造成會隨穿透次數降低的魔法傷害。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: Gain the Horn of the Traveler. While equipped, casts generate XP and attacks grant bonus Mana.\n\nActive: Summon a wave of meeps that deal 265/400/650 magic damage to enemies hit, reduced by 30% for each one it passes through (minimum 30%).",
+      "full_description": "Passive: Gain the Horn of the Traveler. While equipped, casts generate XP and attacks grant bonus Mana.\n\nActive: Summon a wave of meeps that deal 265/400/690 magic damage to enemies hit, reduced by 30% for each one it passes through (minimum 25%).",
       "full_mana": "20/80",
       "source_missing_values": false,
       "recommended_items": [
@@ -858,7 +859,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Bard19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：獲得漂泊旅人號角。裝備時，施放技能會產生經驗值，普攻則會賦予額外魔力。\n\n主動：召喚米普浪潮，對命中的敵軍造成265/400/650魔法傷害；每穿透一名敵軍，傷害降低30% (最低30%)。"
+      "full_description_zh": "被動：獲得漂泊旅人號角。裝備時，施放技能會產生經驗值，普攻則會賦予額外魔力。\n\n主動：召喚米普浪潮，對命中的敵軍造成265/400/690魔法傷害；每穿透一名敵軍，傷害降低30% (最低25%)。"
     },
     "u35": {
       "name_zh": "布郎姆",
@@ -991,7 +992,7 @@
       "description_zh": null,
       "unlock": "Have the required number of Bodyguard, Juggernaut, or Frontman traits active.\nLevel 7",
       "unlock_zh": null,
-      "full_description": "Gain 435/510/660 Shield for 4 seconds. Stun for 1 second and deal 120/180/300 magic damage to the enemy that's dealt the most damage this combat.",
+      "full_description": "Gain 410/460/660 Shield for 4 seconds. Stun for 1 second and deal 120/180/300 magic damage to the enemy that's dealt the most damage this combat.",
       "full_mana": "50/120",
       "source_missing_values": false,
       "recommended_items": [
@@ -1004,7 +1005,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Galio19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "獲得435/510/660護盾，持續4秒。使本場戰鬥造成最多傷害的敵軍暈眩1秒，並對其造成120/180/300魔法傷害。"
+      "full_description_zh": "獲得410/460/660護盾，持續4秒。使本場戰鬥造成最多傷害的敵軍暈眩1秒，並對其造成120/180/300魔法傷害。"
     },
     "u41": {
       "name_zh": "卡桑帝",
@@ -1063,7 +1064,7 @@
       "description_zh": "以持續光束傷害目標，期間多次爆炸，傷害附近敵軍並降低魔防。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Fire a beam at the target for 2 seconds, dealing 260/390/625 magic damage. The energy rhythmically explodes 4 times, 30% Shredding enemies in a 1 hex area for 4 seconds, and dealing 36/54/86 magic damage each time.\n\nShred: reduce Magic Resist",
+      "full_description": "Fire a beam at the target for 2 seconds, dealing 275/415/660 magic damage. The energy rhythmically explodes 4 times, 30% Shredding enemies in a 1 hex area for 4 seconds, and dealing 36/54/86 magic damage each time.\n\nShred: reduce Magic Resist",
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
@@ -1076,7 +1077,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Malzahar19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "對目標發射一道光束，持續2秒，造成260/390/625魔法傷害。能量會有規律地爆炸4次，對1格範圍內的敵軍造成30%削抗，持續4秒，且每次爆炸造成36/54/86魔法傷害。\n\n削抗：降低魔防"
+      "full_description_zh": "對目標發射一道光束，持續2秒，造成275/415/660魔法傷害。能量會有規律地爆炸4次，對1格範圍內的敵軍造成30%削抗，持續4秒，且每次爆炸造成36/54/86魔法傷害。\n\n削抗：降低魔防"
     },
     "u44": {
       "name_zh": "姍娜",
@@ -1260,7 +1261,7 @@
       "description_zh": null,
       "unlock": "Field the required number of unique Heartsteel or Prodigy champions.\nLevel 7",
       "unlock_zh": "等級7，派出4名不重複的心鋼之聲或不世之才英雄。",
-      "full_description": "Call down a spotlight on the target, dealing 315/475/2250 magic damage. All enemies within 2 hexes of them split 340/510/2750 magic damage. If the target dies, split excess damage between the 2 nearest enemies.\n\nHeartsteel Upgrade: Fire 5 blasts at target that deal 30/45/7230/45/72 magic damage.",
+      "full_description": "Call down a spotlight on the target, dealing 315/475/2250 magic damage. All enemies within 2 hexes of them split 340/510/2750 magic damage. If the target dies, split excess damage between the 2 nearest enemies.\n\nHeartsteel Upgrade: Fire 5 blasts at target that deal 35/52/72 magic damage.",
       "full_mana": "20/65",
       "source_missing_values": false,
       "recommended_items": [
@@ -1276,7 +1277,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Alune19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "召喚聚光燈照射目標，造成315/475/2250魔法傷害。2格內所有敵軍分攤340/510/2750魔法傷害。若目標死亡，溢出傷害會由最靠近的2名敵軍分攤。\n\n心鋼之聲升級：向目標發射5次爆破，分別造成30/45/7230/45/72魔法傷害。"
+      "full_description_zh": "召喚聚光燈照射目標，造成315/475/2250魔法傷害。2格內所有敵軍分攤340/510/2750魔法傷害。若目標死亡，溢出傷害會由最靠近的2名敵軍分攤。\n\n心鋼之聲升級：向目標發射5次爆破，分別造成35/52/72魔法傷害。"
     },
     "u52": {
       "name_zh": "歐羅拉",
@@ -1311,7 +1312,7 @@
       "description_zh": "治療自己，隨後向目標發射能量波，造成物理傷害並降低敵軍造成的傷害。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Heal 506/556/2556, then fire a wave towards the current target, dealing 70/105/2800 physical damage to enemies hit and 10% Weakening them for 4 seconds. \n\nWeaken: Reduce Damage Dealt",
+      "full_description": "Heal 531/591/2556, then fire a wave towards the current target, dealing 70/105/2800 physical damage to enemies hit and 10% Weakening them for 4 seconds. \n\nWeaken: Reduce Damage Dealt",
       "full_mana": "30/100",
       "source_missing_values": false,
       "recommended_items": [
@@ -1324,7 +1325,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Garen19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "治療506/556/2556，隨後向當前目標發射一道能量波，對命中的敵軍造成70/105/2800物理傷害和10%虛弱效果，持續4秒。\n\n虛弱：降低造成的傷害"
+      "full_description_zh": "治療531/591/2556，隨後向當前目標發射一道能量波，對命中的敵軍造成70/105/2800物理傷害和10%虛弱效果，持續4秒。\n\n虛弱：降低造成的傷害"
     },
     "u54": {
       "name_zh": "葛雷夫",
@@ -1410,7 +1411,7 @@
       "description_zh": "普攻附帶魔法傷害。主動短暫獲得攻速與無限射程，普攻累積劍刃，最後降下劍雨，對目標及周圍敵軍造成傷害。",
       "unlock": "Field the required number of unique Pentakill or Swiftstriker champions.\nLevel 7",
       "unlock_zh": null,
-      "full_description": "Passive: Attacks deal 40/60/500 bonus magic damage.\n\nActive: For 4 seconds, gain 80% Attack Speed, infinite range, and summon a sword with each attack. Afterwards, rain swords on the target, dealing 180/270/2000 to all enemies within 2 hexes, plus 42/63/480 magic damage to the target for each sword.",
+      "full_description": "Passive: Attacks deal 45/67/500 bonus magic damage.\n\nActive: For 4 seconds, gain 80% Attack Speed, infinite range, and summon a sword with each attack. Afterwards, rain swords on the target, dealing 180/270/2000 to all enemies within 2 hexes, plus 42/63/480 magic damage to the target for each sword.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
@@ -1426,7 +1427,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Kayle19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：普攻會造成40/60/500額外魔法傷害。\n\n主動：在4秒內，獲得80%攻速、無限射程，且每次普攻都會召喚一把劍。接著，對目標降下劍雨，對2格內的所有敵軍造成180/270/2000傷害，且每把劍會對目標額外造成42/63/480魔法傷害。"
+      "full_description_zh": "被動：普攻會造成45/67/500額外魔法傷害。\n\n主動：在4秒內，獲得80%攻速、無限射程，且每次普攻都會召喚一把劍。接著，對目標降下劍雨，對2格內的所有敵軍造成180/270/2000傷害，且每把劍會對目標額外造成42/63/480魔法傷害。"
     },
     "u58": {
       "name_zh": "雷歐娜",
@@ -1437,7 +1438,7 @@
       "description_zh": "獲得護盾並召喚多道光束，攻擊附近敵軍，同時降低目標魔防。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Gain 600/750/2000 Shield for 4 seconds. Call down 7/7/25 beams of light on nearby enemies, each dealing 50/75/1500 magic damage and reducing their target's Magic Resist by 4.",
+      "full_description": "Gain 625/775/2000 Shield for 4 seconds. Call down 7/7/25 beams of light on nearby enemies, each dealing 50/75/1500 magic damage and reducing their target's Magic Resist by 4.",
       "full_mana": "60/115",
       "source_missing_values": false,
       "recommended_items": [
@@ -1450,7 +1451,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Leona19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "獲得600/750/2000護盾，持續4秒。召喚7/7/25道光束轟擊鄰近敵軍，每道造成50/75/1500魔法傷害，並使目標的魔防降低4。"
+      "full_description_zh": "獲得625/775/2000護盾，持續4秒。召喚7/7/25道光束轟擊鄰近敵軍，每道造成50/75/1500魔法傷害，並使目標的魔防降低4。"
     },
     "u59": {
       "name_zh": "洛克",
@@ -1533,7 +1534,7 @@
       "description_zh": "生命低於瑟雷西的敵軍對其造成傷害時，會被迷倒。主動治療自己，並從附近敵軍汲取最大生命。",
       "unlock": "Have enemies spend 275 seconds Captivated by Classical.",
       "unlock_zh": "敵人受到古典樂迷倒的時間累計達 275 秒。",
-      "full_description": "Passive: Every 6 seconds, Captivate the farthest enemy who is not already Captivated for 12 seconds.\n\nActive: Heal 300/400/2000. Then drain 80/100/1000 max Health from up to 3 nearby enemies over 3 seconds. While draining, gain 15% Durability.\n\nCaptivated enemies grant bonuses to Classical champions.",
+      "full_description": "Passive: Every 6 seconds, Captivate the farthest enemy who is not already Captivated for 12 seconds.\n\nActive: Heal 320/440/2000. Then drain 50/75/1000 max Health from up to 3 nearby enemies over 3 seconds. While draining, gain 15% Durability.\n\nCaptivated enemies grant bonuses to Classical champions.",
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
@@ -1548,7 +1549,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Thresh19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：每隔6秒，迷倒距離最遠且尚未被魅惑的敵軍，持續12秒。\n\n主動：回復300/400/2000生命。接著，在3秒內從最多3位鄰近敵軍汲取80/100/1000最大生命。汲取時，獲得15%續戰力。\n\n被迷倒的敵軍會賦予古典樂英雄加成效果。"
+      "full_description_zh": "被動：每隔6秒，迷倒距離最遠且尚未被魅惑的敵軍，持續12秒。\n\n主動：回復320/440/2000生命。接著，在3秒內從最多3位鄰近敵軍汲取50/75/1000最大生命。汲取時，獲得15%續戰力。\n\n被迷倒的敵軍會賦予古典樂英雄加成效果。"
     },
     "u63": {
       "name_zh": "汎",
@@ -1612,7 +1613,7 @@
       "description_zh": "召喚大量羽毛攻擊目標，每根造成物理傷害並降低物防。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Summon 30/30/60 feathers that strike the target, each dealing 25/38/166 physical damage and reducing Armor by 1.",
+      "full_description": "Summon 30/30/60 feathers that strike the target, each dealing 26/40/166 physical damage and reducing Armor by 1.",
       "full_mana": "0/60",
       "source_missing_values": false,
       "recommended_items": [
@@ -1625,7 +1626,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Xayah19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "召喚30/30/60根羽毛攻擊目標，每根羽毛造成25/38/166物理傷害並使物防降低1。"
+      "full_description_zh": "召喚30/30/60根羽毛攻擊目標，每根羽毛造成26/40/166物理傷害並使物防降低1。"
     },
     "u66": {
       "name_zh": "犽宿",
@@ -1687,7 +1688,7 @@
       "description_zh": "演奏獨奏並治療自己，在周圍形成持續造成魔法傷害的區域。最後的音符追加傷害並降低敵軍攻速。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Play an epic solo, restoring 544/629/2104 Health and creating a 2 Hex zone that deals 25/40/1250 magic damage each second to enemies. The final note deals 100/150/2400 damage to enemies within and 20% Slows them for 4 seconds.\n\nSlow: Reduce Attack Speed",
+      "full_description": "Play an epic solo, restoring 579/669/2104 Health and creating a 2 Hex zone that deals 25/40/1250 magic damage each second to enemies. The final note deals 100/150/2400 damage to enemies within and 20% Slows them for 4 seconds.\n\nSlow: Reduce Attack Speed",
       "full_mana": "50/100",
       "source_missing_values": false,
       "recommended_items": [
@@ -1700,7 +1701,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yorick19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "演奏一段史詩獨奏，回復544/629/2104生命，並創造一個2格區域，每秒對敵軍造成25/40/1250魔法傷害。最後一個音符對範圍內的敵軍造成100/150/2400傷害，並使其緩速20%，持續4秒。\n\n緩速：降低攻速"
+      "full_description_zh": "演奏一段史詩獨奏，回復579/669/2104生命，並創造一個2格區域，每秒對敵軍造成25/40/1250魔法傷害。最後一個音符對範圍內的敵軍造成100/150/2400傷害，並使其緩速20%，持續4秒。\n\n緩速：降低攻速"
     },
     "u69": {
       "name_zh": "悠咪",
@@ -1814,7 +1815,7 @@
       "description_zh": "普攻累積環型飛刃並提高普攻傷害，集滿後獲得物攻與無限射程。主動魔彈能分裂、穿透敵軍，並短暫提高攻速。心鋼之聲升級可提供起始飛刃。",
       "unlock": "Reach the required star level on Alune or Yone.",
       "unlock_zh": "擁有2星亞盧妮或犽凝。",
-      "full_description": "Passive: Gain a Chakram every 4 attacks, up to 15. Attacks deal 7/10/200 bonus physical damage for every Chakram equipped. After collecting 15, gain 30%/30%/500% Attack Damage and infinite range.\n\nActive: Fire bolts at the 3 nearest enemies that deal 375/565/3300 physical damage, then split into 16 bolts that deal 56.25/84.75/3300 physical damage to enemies they pass through. Gain 75% Attack Speed for 4 seconds.\n\nHeartsteel Upgrade: Start combat with 5 Chakrams equipped.",
+      "full_description": "Passive: Gain a Chakram every 4 attacks, up to 15. Attacks deal 8/12/200 bonus physical damage for every Chakram equipped. After collecting 15, gain 30%/30%/500% Attack Damage and infinite range.\n\nActive: Fire bolts at the 3 nearest enemies that deal 375/565/3300 physical damage, then split into 16 bolts that deal 56.25/84.75/3300 physical damage to enemies they pass through. Gain 75% Attack Speed for 4 seconds.\n\nHeartsteel Upgrade: Start combat with 5 Chakrams equipped.",
       "full_mana": "40/180",
       "source_missing_values": false,
       "recommended_items": [
@@ -1829,7 +1830,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Aphelios19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：每4次普攻獲得1枚環型飛刃，最多獲得15個。每裝備1枚環型飛刃，普攻便會造成額外7/10/200物理傷害。收集15枚後會增加30%/30%/500%物攻和無限射程。\n\n主動：向3個最靠近的敵軍射出魔彈，造成375/565/3300物理傷害，然後分裂成16發魔彈，對沿途穿透的敵軍造成56.25/84.75/3300物理傷害。提升75%攻速，持續4秒。\n\n心鋼之聲升級：戰鬥開始時裝備5枚環型飛刃。"
+      "full_description_zh": "被動：每4次普攻獲得1枚環型飛刃，最多獲得15個。每裝備1枚環型飛刃，普攻便會造成額外8/12/200物理傷害。收集15枚後會增加30%/30%/500%物攻和無限射程。\n\n主動：向3個最靠近的敵軍射出魔彈，造成375/565/3300物理傷害，然後分裂成16發魔彈，對沿途穿透的敵軍造成56.25/84.75/3300物理傷害。提升75%攻速，持續4秒。\n\n心鋼之聲升級：戰鬥開始時裝備5枚環型飛刃。"
     },
     "u74": {
       "name_zh": "蒙多醫生",
@@ -1992,7 +1993,7 @@
       "description_zh": "美洲獅形態會連續猛撲，逐次提高傷害；人類形態會治療自己、投擲標槍，並以落花傷害附近敵軍。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Pounce Party: Pounce 4/4/99 times on enemies, dealing 140/210/2000 magic damage, increased by 40%/40%/75% each pounce.\n\nDance of Life: Heal 325/500/2000. Hurl a javelin at the target, dealing 360/540/3000 magic damage and scattering 3 flowers around them. Flowers deal 80/120/500 magic damage to enemies in a 1 Hex radius after a brief delay.\n\nCasts Pounce Party in Cougar Form and Dance of Life in Human form.",
+      "full_description": "Pounce Party: Pounce 4/4/99 times on enemies, dealing 150/225/2000 magic damage, increased by 40%/40%/75% each pounce.\n\nDance of Life: Heal 350/525/2000. Hurl a javelin at the target, dealing 360/540/3000 magic damage and scattering 3 flowers around them. Flowers deal 80/120/500 magic damage to enemies in a 1 Hex radius after a brief delay.\n\nCasts Pounce Party in Cougar Form and Dance of Life in Human form.",
       "full_mana": "20/45",
       "source_missing_values": false,
       "recommended_items": [
@@ -2005,7 +2006,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Nidalee19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "撲擊派對：朝敵軍猛撲4/4/99次，造成140/210/2000魔法傷害，傷害逐次+ 40%/40%/75%。\n\n生命之舞：回復325/500/2000生命。朝目標投擲標槍，造成360/540/3000魔法傷害，並在目標周圍撒落3朵花。片刻後，花朵對1格範圍內的敵軍造成80/120/500魔法傷害。\n\n處於美洲獅形態時施放「撲擊派對」，處於人類形態時施放「生命之舞」。"
+      "full_description_zh": "撲擊派對：朝敵軍猛撲4/4/99次，造成150/225/2000魔法傷害，傷害逐次+ 40%/40%/75%。\n\n生命之舞：回復350/525/2000生命。朝目標投擲標槍，造成360/540/3000魔法傷害，並在目標周圍撒落3朵花。片刻後，花朵對1格範圍內的敵軍造成80/120/500魔法傷害。\n\n處於美洲獅形態時施放「撲擊派對」，處於人類形態時施放「生命之舞」。"
     },
     "u81": {
       "name_zh": "努努和威朗普",
@@ -2040,7 +2041,7 @@
       "description_zh": "生命低於處決門檻的敵軍會觸發派克施放技能。主動攻擊目標與X形範圍內敵軍，並處決低生命目標。",
       "unlock": "Have at least the required amount of gold at the end of combat.\nLevel 7",
       "unlock_zh": null,
-      "full_description": "Passive: Whenever an enemy drops below 10%/10%/93% max Health, instantly cast on them, then dash back to the current target.\n\nActive: Deal 320/515/4000 physical damage to the target and 100/150/800 to all other enemies in an X shape. Execute any enemies below 10%/10%/93% Health.",
+      "full_description": "Passive: Whenever an enemy drops below 10%/10%/93% max Health, instantly cast on them, then dash back to the current target.\n\nActive: Deal 300/470/4000 physical damage to the target and 90/135/800 to all other enemies in an X shape. Execute any enemies below 10%/10%/93% Health.",
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
@@ -2056,12 +2057,12 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Pyke19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：每當敵軍生命低於最大生命的10%/10%/93%，立即對其施放技能，然後衝刺回目前目標。\n\n主動：對目標造成320/515/4000物理傷害，並對X形範圍內所有其他敵軍造成100/150/800物理傷害。處決任何生命低於10%/10%/93%的敵軍。"
+      "full_description_zh": "被動：每當敵軍生命低於最大生命的10%/10%/93%，立即對其施放技能，然後衝刺回目前目標。\n\n主動：對目標造成300/470/4000物理傷害，並對X形範圍內所有其他敵軍造成90/135/800物理傷害。處決任何生命低於10%/10%/93%的敵軍。"
     },
     "u83": {
       "name_zh": "銳兒",
       "ability": "Rhythm Blaster / Metal Pony Club",
-      "ability_zh": "節奏轟炸槍手/金屬小馬俱樂部",
+      "ability_zh": "節奏爆破者/金屬小馬俱樂部",
       "mana": "40/100",
       "description": "While unmounted, Rhythm Blaster grants a shield and summons 3 speakers for a duration. Each second, they blast a wave that deals magic damage to enemies hit. While mounted, Metal Pony Club slams into a crowd, dealing magic damage to the center enemy and damage split among enemies within 2 hexes.",
       "description_zh": null,
@@ -2167,7 +2168,7 @@
       "description_zh": "召喚全像拳頭，為自己及鄰近友軍提供護盾，再連續猛擊目標並波及周圍敵軍。電子舞曲升級增加打擊次數與治療。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Summon 2 giant hologram fists. Gain 300/400/500 Shield for 2 seconds and grant 125/165/215 Shield to 2/2/10 nearby allies. Slam the target 5/5/40 times, each dealing 130/200/1000 physical damage to them and 35/55/400 damage to all other enemies within 2 hexes.\n\nEDM Upgrade: Slam one more time and heal 15% of damage dealt by this ability.",
+      "full_description": "Summon 2 giant hologram fists. Gain 300/400/2500 Shield for 2 seconds and grant 125/165/215 Shield to 2/2/10 nearby allies. Slam the target 5/5/40 times, each dealing 130/200/1500 physical damage to them and 35/55/500 damage to all other enemies within 2 hexes.\n\nEDM Upgrade: Slam one more time and heal 15% of damage dealt by this ability.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
@@ -2180,7 +2181,7 @@
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Vi19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "召喚2個巨型全像投影拳頭。獲得300/400/500護盾，持續2秒，並賦予125/165/215護盾給2/2/10名鄰近友軍。猛擊目標5/5/40次，每次造成130/200/1000物理傷害，並對2格內其他所有敵軍造成35/55/400傷害。\n\n電子舞曲升級：額外猛擊一次，並回復相當於此技能所造成傷害的15%生命。"
+      "full_description_zh": "召喚2個巨型全像投影拳頭。獲得300/400/2500護盾，持續2秒，並賦予125/165/215護盾給2/2/10名鄰近友軍。猛擊目標5/5/40次，每次造成130/200/1500物理傷害，並對2格內其他所有敵軍造成35/55/500傷害。\n\n電子舞曲升級：額外猛擊一次，並回復相當於此技能所造成傷害的15%生命。"
     },
     "u88": {
       "name_zh": "弗拉迪米爾",
@@ -2191,7 +2192,7 @@
       "description_zh": "敵軍進入削抗狀態時會被迷倒。主動傷害並削抗附近敵軍，同時治療自身；每第五次施放會掉落吊燈，傷害全場敵軍，中心附近傷害較高。",
       "unlock": "Field only the specified number of champions in the two front rows of the battlefield.\nLevel 8",
       "unlock_zh": null,
-      "full_description": "Passive: Gain 30%/30%/100% Omnivamp. Debuffed enemies are Captivated.\n\nActive: Deal 120/180/999 magic damage to the 3 nearest enemies and Captivate them for 3 seconds. \n\nEvery 5/5/1th cast, drop a chandelier on the board. It deals 400/640/9999 magic damage to all enemies, reduced by 10% per hex they are away from the epicenter.\n\nDebuffs: Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, Vunerable",
+      "full_description": "Passive: Gain 30%/30%/100% Omnivamp. Debuffed enemies are Captivated.\n\nActive: Deal 110/165/999 magic damage to the 3 nearest enemies and Captivate them for 3 seconds. \n\nEvery 5/5/1th cast, drop a chandelier on the board. It deals 400/640/9999 magic damage to all enemies, reduced by 10% per hex they are away from the epicenter.\n\nDebuffs: Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, Vunerable",
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
@@ -2207,7 +2208,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Vladimir19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：獲得30%/30%/100%全能吸血。受到減益效果影響的敵軍會被迷倒。\n\n主動：對最靠近的3名敵軍造成120/180/999魔法傷害，並對他們施加迷倒，持續3秒。\n\n每第5/5/1次施放時，會在盤面上掉下一盞吊燈。吊燈會對所有敵軍造成400/640/9999魔法傷害，每遠離中心1格，傷害降低10%。\n\n減益效果：燃燒、重創、削抗、破甲、魔力掠奪、虛弱、緩速、易傷"
+      "full_description_zh": "被動：獲得30%/30%/100%全能吸血。受到減益效果影響的敵軍會被迷倒。\n\n主動：對最靠近的3名敵軍造成110/165/999魔法傷害，並對他們施加迷倒，持續3秒。\n\n每第5/5/1次施放時，會在盤面上掉下一盞吊燈。吊燈會對所有敵軍造成400/640/9999魔法傷害，每遠離中心1格，傷害降低10%。\n\n減益效果：燃燒、重創、削抗、破甲、魔力掠奪、虛弱、緩速、易傷"
     },
     "u89": {
       "name_zh": "婕莉",
@@ -2270,7 +2271,7 @@
       "unlock": "At Level 8+, win or lose the required number of consecutive combats.",
       "unlock_zh": null,
       "image": "https://cdn.metatft.com/cdn-cgi/image/width=256,height=152,format=auto/https://cdn.metatft.com/file/metatft/championsplashes/da_rakan19.png",
-      "full_description": "Dash to a nearby group of enemies, then fling 8/8/32 feathers split amongst enemies within 1 hex, each dealing 115/190/2400 magic damage.\n\nThe main Rakan hits enemies within 2 hexes and briefly knocks up them up.",
+      "full_description": "Dash to a nearby group of enemies, then fling 8/8/32 feathers split amongst enemies within 1 hex, each dealing 125/210/2400 magic damage.\n\nThe main Rakan hits enemies within 2 hexes and knocks them up for 0.75 seconds.",
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
@@ -2286,7 +2287,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Rakan19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "衝向鄰近的敵軍群體，然後猛擲8/8/32根羽毛，分散在1格內的敵軍身上；每根羽毛造成115/190/2400魔法傷害。\n\n銳空主要會擊中2格內的敵軍，並將其短暫擊飛。"
+      "full_description_zh": "衝向鄰近的敵軍群體，然後猛擲8/8/32根羽毛，分散在1格內的敵軍身上；每根羽毛造成125/210/2400魔法傷害。\n\n銳空主要會擊中2格內的敵軍，並將其擊飛 0.75 秒。"
     },
     "u92": {
       "name_zh": "斯米奇",
@@ -2298,7 +2299,7 @@
       "unlock": "Have at least the required number of non-unique traits active.\nLevel 9",
       "unlock_zh": "等級9，且啟動至少8項非唯一羈絆。",
       "image": "https://cdn.metatft.com/cdn-cgi/image/width=256,height=152,format=auto/https://cdn.metatft.com/file/metatft/championsplashes/da_smeech19.png",
-      "full_description": "Passive: Gain between 1/1/4 and 4/4/10 Beats per attack. Every 4 seconds, cast.\n\nActive: Gain 250/375/40000 Shield for 3/3/10 seconds and deal 100/150/4000 physical damage to all enemies within 2 hexes. Then strike the current target 4 times, each dealing 215/325/2600 physical damage + 12/18/350 per Beat.\n\nAfter unleashing 15 Beats, gain an emblem of a trait you don't have active and increase the number of Beats required.\n\n(Unleashed Beats: [unavailable]/15)",
+      "full_description": "Passive: Gain between 1/1/4 and 4/4/10 Beats per attack. Every 4 seconds, cast.\n\nActive: Gain 200/300/40000 Shield for 3/3/10 seconds and deal 100/150/4000 physical damage to all enemies within 2 hexes. Then strike the current target 4 times, each dealing 215/325/2600 physical damage + 10/15/350 per Beat.\n\nAfter unleashing 15 Beats, gain an emblem of a trait you don't have active and increase the number of Beats required.\n\n(Unleashed Beats: [unavailable]/15)",
       "full_mana": "0/4",
       "source_missing_values": true,
       "recommended_items": [
@@ -2314,7 +2315,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Smeech19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：每次普攻獲得1/1/4至4/4/10節奏。每4秒施放。\n\n主動：獲得250/375/40000護盾，持續3/3/10秒，並對2格內所有敵軍造成100/150/4000物理傷害。然後攻擊當前目標4次，每次造成215/325/2600物理傷害 + 每層節奏額外造成12/18/350傷害。\n\n每當釋放15層節奏後，獲得一個你尚未啟動的特性徽章，並提高所需節奏層數。\n\n(已釋放節奏：[unavailable]/15)"
+      "full_description_zh": "被動：每次普攻獲得1/1/4至4/4/10節奏。每4秒施放。\n\n主動：獲得200/300/40000護盾，持續3/3/10秒，並對2格內所有敵軍造成100/150/4000物理傷害。然後攻擊當前目標4次，每次造成215/325/2600物理傷害 + 每層節奏額外造成10/15/350傷害。\n\n每當釋放15層節奏後，獲得一個你尚未啟動的特性徽章，並提高所需節奏層數。\n\n(已釋放節奏：[unavailable]/15)"
     },
     "u93": {
       "name_zh": "索娜",
@@ -2326,7 +2327,7 @@
       "unlock": "Inspire Collab champions the required number of times.\nLevel 10",
       "unlock_zh": null,
       "image": "https://cdn.metatft.com/cdn-cgi/image/width=256,height=152,format=auto/https://cdn.metatft.com/file/metatft/championsplashes/da_sona19.png",
-      "full_description": "Passive: Cannot attack, instead every 3 seconds, gain [unavailable] Mana, deal 120/180/1000 magic damage to the 3/3/10 nearest enemies, and 2/2/5 allies gain 40/65/9999 Shield for 3/3/10 seconds. Sona is Unstoppable.\n\nActive: Unleash a sonic wave across the battlefield, dealing 1650/2600/9999999 magic damage split between all enemies and Stunning them for 2/2/30 seconds. Allies gain 250/500/99999 Shield split amongst allies for 5/5/10 seconds.",
+      "full_description": "Passive: Cannot attack, instead every 3 seconds, gain [unavailable] Mana, deal 120/180/1000 magic damage to the 3/3/10 nearest enemies, and 2/2/5 allies gain 40/65/9999 Shield for 3/3/10 seconds. Sona is Unstoppable.\n\nActive: Unleash a sonic wave across the battlefield, dealing 1750/2750/9999999 magic damage split between all enemies and Stunning them for 2/2/30 seconds. Allies gain 300/650/99999 Shield split amongst allies for 5/5/10 seconds.",
       "full_mana": "0/220",
       "source_missing_values": true,
       "recommended_items": [
@@ -2342,7 +2343,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Sona19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：無法普攻，改為每3秒獲得[unavailable]魔力，對3/3/10名最靠近的敵軍造成120/180/1000魔法傷害，並賦予2/2/5名友軍40/65/9999護盾，持續3/3/10秒。索娜進入無人能擋狀態。\n\n主動：在戰場上釋放一道音波，造成1650/2600/9999999魔法傷害(由所有敵軍均分)，並使其暈眩2/2/30秒。友軍獲得250/500/99999護盾(由所有友軍均分)，持續5/5/10秒。"
+      "full_description_zh": "被動：無法普攻，改為每3秒獲得[unavailable]魔力，對3/3/10名最靠近的敵軍造成120/180/1000魔法傷害，並賦予2/2/5名友軍40/65/9999護盾，持續3/3/10秒。索娜進入無人能擋狀態。\n\n主動：在戰場上釋放一道音波，造成1750/2750/9999999魔法傷害(由所有敵軍均分)，並使其暈眩2/2/30秒。友軍獲得300/650/99999護盾(由所有友軍均分)，持續5/5/10秒。"
     }
   },
   "patch": "PBE / 19.1",
@@ -2364,7 +2365,102 @@
   },
   "localization": {
     "source": "https://data.metatft.com/lookups/TFTSet19_pbe_zh_tw.json",
-    "snapshot_date": "2026-11-26"
+    "snapshot_date": "2026-12-01"
   },
-  "ability_release": "rls-19.1.0.6037882.Set19.Shipping.pbe"
+  "ability_release": "rls-19.1.0.6056524.Set19.Shipping.pbe",
+  "balance_update": {
+    "source": "https://hackmd.io/ePn0DXrGT6SU9VQkOKS8kQ?view#PBE%E6%9B%B4%E6%96%B0-20261201",
+    "entries": [
+      [
+        "Choreographer",
+        "Damage amp: 6/9/13/18%.",
+        "編舞者",
+        "傷害增幅改為 6/9/13/18%。"
+      ],
+      [
+        "Hyperpop",
+        "Corrected incorrect loot rewards.",
+        "超流行",
+        "修正戰利品獎勵發放錯誤。"
+      ],
+      [
+        "Illbeats",
+        "Gold chance: 0–18%. Remix points allocate at the end of planning.",
+        "Illbeats",
+        "金幣機率為 0～18%。點數在準備階段結束時自動分配，戰鬥中無法調整。"
+      ],
+      [
+        "Jazz",
+        "Health per active trait: 1/1.5/2%. Tier 4 damage amp: 1.75%.",
+        "爵士",
+        "每個有效羈絆增加 1/1.5/2% 生命值；4 爵士每個有效羈絆提供 1.75% 傷害增幅。"
+      ],
+      [
+        "K/DA",
+        "15-star Firestarter damage: 8% of max Health.",
+        "K/DA",
+        "15 星 Firestarter 造成最大生命值 8% 的魔法傷害。"
+      ],
+      [
+        "Trickshot",
+        "Ricochet damage: 22/30/30%.",
+        "炫技射手",
+        "彈射傷害為 22/30/30%。"
+      ],
+      [
+        "True Damage",
+        "500 Bling payout A: 55 gold and a Radiant Lucky Item Chest.",
+        "True Damage",
+        "500 提現選項 A 為 55 金幣與聖光幸運道具寶箱。"
+      ],
+      [
+        "Yunara, Ezreal, Tristana and Xayah",
+        "Attack Damage coefficients: Yunara orb 14/21/33/56; Ezreal detonation 200/300/460; Tristana bombs 135/205/310; Xayah per feather 23/35.",
+        "尤娜拉、伊澤瑞爾、崔絲塔娜、剎雅",
+        "物攻係數依序為 14/21/33/56、200/300/460、135/205/310、每根羽毛 23/35。"
+      ],
+      [
+        "Galio, Garen and Yorick",
+        "Ability Power coefficients: Galio shield 300/350/550; Garen heal 375/435; Yorick heal 475/565.",
+        "加里歐、蓋倫、約瑞科",
+        "魔攻係數：加里歐護盾 300/350/550，蓋倫治療 375/435，約瑞科治療 475/565。"
+      ],
+      [
+        "Locke and Miss Fortune",
+        "Base attack speed: 0.85 each. Miss Fortune base Attack Damage: 85.",
+        "洛克、好運姐",
+        "兩位棋子的基礎攻速均為 0.85，好運姐基礎物攻為 85。"
+      ],
+      [
+        "Smeech",
+        "Tailor-made counts from one active trait.",
+        "斯米奇",
+        "量身打造的門檻改為 1 個有效羈絆。"
+      ],
+      [
+        "Trait and hero augments",
+        "Renegade loot cap reduced. Lillia hero augment AP ratio: 215/325/500. Lifeguard on Duty AD ratio: 50/75/130.",
+        "羈絆及英雄增幅",
+        "豪賭一把的戰利品上限降低；莉莉亞英雄增幅魔攻係數為 215/325/500，救生員值勤中物攻係數為 50/75/130。"
+      ],
+      [
+        "Prismatic quests",
+        "Heartsteel requires 175,000 physical damage and 150,000 damage mitigated. Ionic Spark requires 575 trait damage.",
+        "稜鏡任務",
+        "心鋼之聲需要 175,000 物理傷害、減輕 150,000 傷害。Ionic Spark 需造成 575 稜鏡羈絆傷害。"
+      ],
+      [
+        "Double Up",
+        "Shipping Health 125/250/550 and Attack Speed 18/22/35%. Shopping starting gold 6. Rapid Firecannon II starting gold 7. Partner II resistances per trait 1.5.",
+        "雙人模式",
+        "大量運輸提供 125/250/550 生命與 18/22/35% 攻速。購物達人起始 6 金幣，疾速大砲 II 起始 7 金幣，搭檔相挺 II 每個羈絆提供 1.5 雙防。"
+      ],
+      [
+        "Bug fixes",
+        "Teemo virus damage is tagged as damage over time. Fixes cover Graves’ dash, Double Up cannon orbs, Kennen’s true-damage tooltip, Taliyah’s unlock, Beach Pop mirror boards, and select three-star five-cost abilities.",
+        "錯誤修復",
+        "提摩病毒標記為持續傷害。另修正葛雷夫衝刺、雙人模式砲彈晶球、凱能真實傷害提示、塔莉雅解鎖、海灘流行樂鏡像棋盤，以及部分三星五費技能。"
+      ]
+    ]
+  }
 }

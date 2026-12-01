@@ -44,6 +44,18 @@ export const TRAIT_ZH=Object.freeze({
   "One Monster Band": "一怪樂團"
 });
 export const UI_ZH=Object.freeze({
+  'December 1 PBE notes':'12/01 PBE 更新',
+  'Choose champions or start a lineup search.':'選擇棋子條件，或直接搜尋陣容。',
+  'Smeech Solver':'斯米奇求解器',
+  'Required champions':'必要出現奕子',
+  'Forbidden champions':'禁止出現奕子',
+  'Search required champions':'搜尋必要出現奕子',
+  'Search forbidden champions':'搜尋禁止出現奕子',
+  'Activate at least 9 non-unique traits. Two K/DA champions activate one trait.':'至少啟動 9 個非獨立羈絆。兩位 K/DA 奕子會啟動一個羈絆。',
+  '{n}+ active non-unique traits':'至少 {n} 個有效非獨立羈絆',
+  '{n} champions selected':'已選 {n} 位奕子',
+  'No matching champions.':'找不到符合的奕子。',
+  'Remove {name}':'移除 {name}',
   'Match Collab group':'本局合作奕子',
   'First Collab champion':'第一位合作棋子',
   'Second Collab champion':'第二位合作棋子',

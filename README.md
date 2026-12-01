@@ -195,6 +195,12 @@ The Augments tab lists all 372 entries in the 2026-11-26 MetaTFT Set 19 PBE snap
 
 Run npm run refresh:augments to fetch and rebuild this dataset. dist/augments.json retains raw text and curve data for audit; the standalone HTML only embeds display fields. This is a reference library and does not apply augment effects to the solver.
 
+## Smeech Solver
+
+The Smeech solver starts with nine population, five frontline champions, and at most one five-cost champion. It has no four-cost minimum or cap. It requires at least nine distinct active non-unique traits. Two K/DA champions activate one trait under the solver's two-stars-per-champion convention. Smeech searches run on demand. Use `npm run benchmark -- --smeech` to enumerate and verify every default lineup.
+
+Required and forbidden champion checkboxes apply during the search in every solver. Champion dropdowns use ascending cost and English name within each cost.
+
 ## Equipment library and augment tier icons
 
 The Equipment tab retains all 159 source entries: 36 normal, 36 radiant, 22 emblem, 33 artifact, 10 component, 4 support and 18 special entries. It has bilingual effect/name/component search, category/craftability/component filters, 24-card pages and detail dialogs. All 55 explicit recipes show ingredient icons plus a result icon; repeated ingredients remain duplicated. Radiant from/upgrade links are navigation only, never inferred component recipes. Source text, tags, stats and curves remain auditable in dist/equipment.json; run npm run refresh:equipment to update.
