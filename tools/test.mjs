@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
-import {prepare,solve,DEFAULTS,solverDefaults,effectiveTraits,EMBLEM_TRAITS,filterRequiredRecords,SONA_BANDS,solveSonaBatch,solverRecordSize,solverTraitWeight,solverTraitPoints,isBacklineCarry} from '../src/solver.mjs';
+import {prepare,solve,DEFAULTS,solverDefaults,effectiveTraits,EMBLEM_TRAITS,filterRequiredRecords,SONA_BANDS,SONA_RAKAN_ID,solveSonaBatch,solverRecordSize,solverTraitWeight,solverTraitPoints,isBacklineCarry} from '../src/solver.mjs';
 import {TRAIT_ZH,t,traitLabel,traitSearchText,setLanguage,getLanguage,localizedStaticText} from '../src/i18n.mjs';
 setLanguage('en');
 const data=JSON.parse(fs.readFileSync(new URL('../dist/units.json',import.meta.url)));
@@ -23,7 +23,7 @@ function brute(data,c){
   }
   return best;
  }
- const pool=data.units.filter(u=>!c.exclude_unit_ids.includes(u.id)&&(c.include_seven_cost||u.cost!==7));
+ const pool=data.units.filter(u=>!c.exclude_unit_ids.includes(u.id)&&(c.include_seven_cost||u.cost!==7||(c.mode==='sona'&&c.required_unit_ids.includes(u.id))));
  const members=new Map(data.traits.map(t=>[t.name,data.units.filter(u=>effectiveTraits(u,c).includes(t.name)).length]));
  const found=new Map();
  function check(team){
@@ -294,10 +294,14 @@ assert.deepEqual(sona.required_traits,{});
 assert.equal(sona.max_low_cost,4);
 assert.equal(sona.max_seconds,solverDefaults(4).max_seconds);
 assert.equal(prepare(data,{...sona,max_seconds:600}).c.max_seconds,600);
-assert.equal(prepare(data,sona).pool.length,data.units.length);
+assert.deepEqual(sona.exclude_unit_ids.map(id=>data.units.find(u=>u.id===id).name),['Akali (K|DA)','Akali (True Damage)','Gwen','Mordekaiser','Teemo']);
+assert.equal(prepare(data,sona).pool.length,data.units.length-5);
+assert.equal(sona.require_rakan,false);
+assert.equal(data.units.find(u=>u.id===SONA_RAKAN_ID).name,'Rakan');
+assert.equal(prepare(data,{...sona,include_seven_cost:false,required_unit_ids:[...sona.required_unit_ids,SONA_RAKAN_ID]}).pool.filter(u=>u.cost===7).length,3);
 assert.throws(()=>prepare(data,{...sona,min_five_cost:3,max_five_cost:2}),/cannot exceed/);
 const sonaFixture={...data,units:data.units.filter(u=>[...sona.required_unit_ids,'u10','u17','u18','u47','u74','u78','u71','u72','u82','u90'].includes(u.id))};
-const sonaConfig={...sona,collab_unit_ids:groups[0].filter(id=>sonaFixture.units.some(u=>u.id===id))};
+const sonaConfig={...sona,exclude_unit_ids:[],collab_unit_ids:groups[0].filter(id=>sonaFixture.units.some(u=>u.id===id))};
 compare(sonaFixture,sonaConfig);
 // Use a lower adjustable threshold to exercise the band and batching cases on this small roster.
 sonaConfig.min_trait_score=10;
@@ -307,6 +311,10 @@ for(const sona_feature_trait of sonaBands){
  assert.deepEqual(effectiveTraits(unit,cfg),[...unit.traits,sona_feature_trait]);
  compare(sonaFixture,cfg);
 }
+const rakanFixture={...sonaFixture,units:[...sonaFixture.units,data.units.find(u=>u.id===SONA_RAKAN_ID)]};
+const rakanConfig={...sonaConfig,include_seven_cost:false,required_unit_ids:[...sona.required_unit_ids,SONA_RAKAN_ID]};
+assert(solve(rakanFixture,rakanConfig,{countOnly:true}).matches>0);
+compare(rakanFixture,rakanConfig);
 const featuredKda={...sonaConfig,sona_feature_trait:'K|DA',trait_bonuses:{'K|DA':1},required_traits:{'K|DA':3}};
 assert(solve(sonaFixture,featuredKda,{countOnly:true}).matches>0);
 compare(sonaFixture,featuredKda);
