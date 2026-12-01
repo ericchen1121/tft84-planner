@@ -288,7 +288,7 @@ assert.deepEqual(data.units.slice().sort((a,b)=>a.cost-b.cost||a.name.localeComp
 function populateOrder(){setLanguage('zh-Hant');populate();return selectNodes.get('extra-unit').options.map(o=>o.value);}
 
 const sona=solverDefaults('sona');
-assert.deepEqual([sona.population,sona.min_five_cost,sona.max_five_cost,sona.min_target_cost,sona.min_backline_target_cost,sona.min_frontline,sona.min_trait_score],[10,2,8,0,0,0,16]);
+assert.deepEqual([sona.population,sona.min_five_cost,sona.max_five_cost,sona.min_target_cost,sona.min_backline_target_cost,sona.min_frontline,sona.min_trait_score],[10,2,8,0,0,5,16]);
 assert.deepEqual(sona.required_unit_ids.map(id=>data.units.find(u=>u.id===id).name),['Sona','Smeech']);
 assert.deepEqual(sona.required_traits,{});
 assert.equal(sona.max_low_cost,4);
@@ -303,8 +303,10 @@ assert.throws(()=>prepare(data,{...sona,min_five_cost:3,max_five_cost:2}),/canno
 const sonaFixture={...data,units:data.units.filter(u=>[...sona.required_unit_ids,'u10','u17','u18','u47','u74','u78','u71','u72','u82','u90'].includes(u.id))};
 const sonaConfig={...sona,exclude_unit_ids:[],collab_unit_ids:groups[0].filter(id=>sonaFixture.units.some(u=>u.id===id))};
 compare(sonaFixture,sonaConfig);
-// Use a lower adjustable threshold to exercise the band and batching cases on this small roster.
+// Relax the adjustable criteria to exercise the band and batching cases on this small roster.
 sonaConfig.min_trait_score=10;
+sonaConfig.min_frontline=0;
+for(const min_frontline of [3,5,6])compare(sonaFixture,{...sonaConfig,min_frontline});
 for(const sona_feature_trait of sonaBands){
  const cfg={...sonaConfig,sona_feature_trait,trait_bonuses:{[sona_feature_trait]:1}};
  const unit=data.units.find(u=>u.name==='Sona');
@@ -328,9 +330,11 @@ function collectSona(config,options={}){
  return {result,bytes:Buffer.concat(chunks)};
 }
 const whole=collectSona(sonaConfig),batches=[];
-const stalePositionLimits={min_frontline:16,min_backline_four_cost:16,min_backline_target_cost:16};
-assert.deepEqual(collectSona({...sonaConfig,...stalePositionLimits}).bytes,whole.bytes);
-assert.equal(prepare(data,{...solverDefaults(4),...stalePositionLimits}).c.min_frontline,16);
+const stalePositionLimits={frontline_max_range:6,min_backline_four_cost:16,min_backline_target_cost:16};
+assert.deepEqual(collectSona({...sonaConfig,...stalePositionLimits,min_frontline:5}).bytes,collectSona({...sonaConfig,min_frontline:5}).bytes);
+assert.equal(prepare(data,{...sona,...stalePositionLimits,min_frontline:6}).c.min_frontline,6);
+assert.equal(prepare(data,{...sona,...stalePositionLimits}).c.frontline_max_range,2);
+assert.equal(prepare(data,{...solverDefaults(4),...stalePositionLimits}).c.frontline_max_range,6);
 let cursor=null,seen=0;
 do{
  const batch=collectSona(sonaConfig,{after:cursor,maxMatches:3});
