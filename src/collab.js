@@ -14,7 +14,7 @@ function renderCollab(){
   const units=[...options].filter(unitId=>unitId!==other).map(collabUnit)
    .sort(compareChampionOptions);
   const placeholder=t(index===0?'First Collab champion':'Second Collab champion');
-  select.replaceChildren(new Option(placeholder,''),...units.map(unit=>new Option(unitLabel(unit),unit.id)));
+  select.replaceChildren(new Option(placeholder,''),...units.map(unit=>new Option(t('{name} · {cost}g',{name:unitLabel(unit),cost:unit.cost}),unit.id)));
   select.value=appUI.collabFilters[index];
  }
  const selected=appUI.collabGroup;
