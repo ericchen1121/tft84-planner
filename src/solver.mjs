@@ -13,10 +13,12 @@ const LOW_COST_RULES={
   1:{population:6,min_frontline:2,max_five_cost:0}
 };
 
+export const SONA_RAKAN_ID='u91';
+
 export function solverDefaults(cost=4){
   if(cost==='sona')return {...solverDefaults(4),mode:'sona',population:10,min_trait_score:16,max_low_cost:4,
     min_four_cost:0,min_target_cost:0,min_five_cost:2,max_five_cost:8,min_frontline:0,min_backline_four_cost:0,min_backline_target_cost:0,
-    required_unit_ids:['u93','u92']};
+    required_unit_ids:['u93','u92'],exclude_unit_ids:['u71','u72','u75','u79','u85'],require_rakan:false};
   if(cost==='smeech')return {...solverDefaults(4),population:9,min_trait_score:0,min_four_cost:0,min_target_cost:0,min_backline_four_cost:0,min_backline_target_cost:0,include_unique_traits:false,min_active_traits:9};
   if(cost===4)return {...DEFAULTS,min_target_cost:DEFAULTS.min_four_cost,min_backline_target_cost:DEFAULTS.min_backline_four_cost};
   const rules=LOW_COST_RULES[cost];
@@ -157,7 +159,7 @@ export function prepare(data, settings={}) {
     return {...u,index,group:groupIds.get(group),front,four,target,five:+(u.cost===5),low:+(u.cost<=3),
       carry:+(target&&isBacklineCarry(u,c)),
       ts,traitMass:ts.reduce((sum,t)=>sum+(thresholds[t]?weights[t]:0),0)};
-  }).filter(u=>!excluded.has(u.id)&&(c.include_seven_cost||u.cost!==7))
+  }).filter(u=>!excluded.has(u.id)&&(c.include_seven_cost||u.cost!==7||(c.mode==='sona'&&requiredUnits.has(u.id))))
     .sort((a,b)=>Number(requiredUnits.has(b.id))-Number(requiredUnits.has(a.id))||b.carry-a.carry||(b.target*b.front)-(a.target*a.front)||b.front-a.front||b.ts.length-a.ts.length||a.index-b.index);
   const initialScore=data.traits.reduce((s,_,i)=>s+points[i*stride+bonuses[i]],0);
   const initialMass=data.traits.reduce((s,_,i)=>s+(thresholds[i]?bonuses[i]:0),0);

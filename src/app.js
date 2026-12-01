@@ -10,13 +10,13 @@ const rarity={1:'#8594aa',2:'#6fd6a6',3:'#78a7ff',4:'#b49aff',5:'#e4c17f',7:'#ef
 const solverStates=Object.fromEntries(Object.entries(SOLVER_VIEWS).map(([view,cost])=>{
  const defaults=solverDefaults(cost);
  return [view,{defaults,config:{...defaults},records:[],filtered:[],page:0,pageSize:12,
-  excluded:new Set(),championRules:[new Set(),new Set()],extras:{},bonuses:{},required:{},requiredMode:'at_least',workers:[],
+  excluded:new Set(),championRules:[new Set(),new Set(defaults.exclude_unit_ids)],extras:{},bonuses:{},required:{},requiredMode:'at_least',workers:[],
   running:false,status:'LOADING',searchId:0,preset:null,dirty:false,elapsed:''}];
 }));
 let state=solverStates.solver,initialPickers;
 const appUI={view:'solver',infoUnit:null,collabGroup:null,collabFilters:['','']};
 const criteriaNumbers=['population','min_target_cost','max_four_cost','max_low_cost','min_five_cost','max_five_cost','min_trait_score','min_frontline','frontline_max_range','min_backline_target_cost','max_seconds'];
-const criteriaChoices=['include_unique_traits','include_seven_cost','score_mode','sona_feature_trait'];
+const criteriaChoices=['include_unique_traits','include_seven_cost','score_mode','sona_feature_trait','require_rakan'];
 const solverPickers=['result-query','champion-filter','score-filter','sort','required-query','must-unit-query','ban-unit-query','pool-query','extra-unit','extra-trait','emblem-trait'];
 const baseMembership=DATA.traits.map(t=>DATA.units.filter(u=>u.traits.includes(t.name)).length);
 const traitByName=new Map(DATA.traits.map((t,i)=>[t.name,{...t,index:i,unique:baseMembership[i]===1}]));
@@ -31,6 +31,10 @@ function renderSearchStatus(){
 function setStatus(text,kind='',solver=state){solver.statusBuilder=typeof text==='function'?text:()=>text;solver.statusKind=kind;if(solver===state)renderSearchStatus();}
 function markDirty(){state.dirty=true;$('settings-changed').hidden=false;syncLabels();}
 function syncLabels(){$('score-output').value=$('min_trait_score').value;$('range-label').textContent=$('frontline_max_range').value;}
+function lockedChampionIds(){
+ const {mode,required_unit_ids}=state.defaults;
+ return mode==='sona'&&$('require_rakan').checked?[...required_unit_ids,SONA_RAKAN_ID]:required_unit_ids;
+}
 function readConfig(){
  const form=$('criteria-form'),c={...state.defaults};
  if(c.mode==='sona'&&appUI.collabGroup===null)throw Error('Select this match’s Collab group first.');
@@ -41,7 +45,7 @@ function readConfig(){
  c.include_unique_traits=form.elements.namedItem('include_unique_traits').checked;
  c.include_seven_cost=form.elements.namedItem('include_seven_cost').checked;
  c.score_mode=$('score_mode').value;c.sona_feature_trait=$('sona_feature_trait').value||null;
- c.exclude_unit_ids=[...new Set([...state.excluded,...state.championRules[1]])];c.required_unit_ids=[...new Set([...c.required_unit_ids,...state.championRules[0]])];c.extra_traits=JSON.parse(JSON.stringify(state.extras));c.trait_bonuses={...state.bonuses};
+ c.exclude_unit_ids=[...new Set([...state.excluded,...state.championRules[1]])];c.required_unit_ids=[...new Set([...lockedChampionIds(),...state.championRules[0]])];c.extra_traits=JSON.parse(JSON.stringify(state.extras));c.trait_bonuses={...state.bonuses};
  c.collab_unit_ids=appUI.collabGroup===null?[]:COLLAB_GROUPS[appUI.collabGroup];
  c.required_traits={...state.required};c.required_trait_mode=state.requiredMode;
  if(c.required_unit_ids.some(id=>c.exclude_unit_ids.includes(id)))throw Error('A required champion is excluded from the pool.');
@@ -86,6 +90,7 @@ function renderSolverLabels(){
  $('criteria-form').classList.toggle('sona-mode',sona);
  $('sona-rules').hidden=!sona;
  $('sona-position-note').hidden=!sona;
+ $('require_rakan').disabled=!sona;
  $('min-five-field').hidden=!sona;
  $('max-low-field').hidden=!sona;
  for(const id of ['min_five_cost','max_low_cost'])$(id).disabled=!sona;
@@ -356,8 +361,8 @@ self.onmessage=e=>{try{
  }catch(e){finish('INCOMPLETE',()=>t('Worker error: {error}',{error:e.message}),solver);}
 }
 function renderPool(){
- const q=$('pool-query').value.toLowerCase().trim(),fragment=document.createDocumentFragment();
- for(const u of DATA.units.filter(u=>(unitSearchText(u)+' '+traitSearchText(u.traits)).toLowerCase().includes(q))){const label=el('label','pool-item'+(state.excluded.has(u.id)?' disabled':''));label.append(portrait(u,{name:false}));const info=el('div','pool-info');info.append(el('strong','',unitLabel(u)),el('small','',u.traits.map(name=>traitLabel(name)).join(' · ')),el('small','',t('{cost}-cost · Range {range}{slots}{unlock}',{cost:u.cost,range:u.range,slots:u.slots>1?t(' · {n} slots',{n:u.slots}):'',unlock:u.unlock?t(' · Unlock'):''})));const check=el('input');check.type='checkbox';check.checked=!state.excluded.has(u.id);check.disabled=state.defaults.required_unit_ids.includes(u.id);check.setAttribute('aria-label',t('Include {name}',{name:unitLabel(u)}));check.addEventListener('change',()=>{if(check.checked)state.excluded.delete(u.id);else state.excluded.add(u.id);label.classList.toggle('disabled',!check.checked);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});markDirty();});label.append(info,check);fragment.append(label);}
+ const q=$('pool-query').value.toLowerCase().trim(),fragment=document.createDocumentFragment(),fixed=lockedChampionIds();
+ for(const u of DATA.units.filter(u=>(unitSearchText(u)+' '+traitSearchText(u.traits)).toLowerCase().includes(q))){const label=el('label','pool-item'+(state.excluded.has(u.id)?' disabled':''));label.append(portrait(u,{name:false}));const info=el('div','pool-info');info.append(el('strong','',unitLabel(u)),el('small','',u.traits.map(name=>traitLabel(name)).join(' · ')),el('small','',t('{cost}-cost · Range {range}{slots}{unlock}',{cost:u.cost,range:u.range,slots:u.slots>1?t(' · {n} slots',{n:u.slots}):'',unlock:u.unlock?t(' · Unlock'):''})));const check=el('input');check.type='checkbox';check.checked=!state.excluded.has(u.id);check.disabled=fixed.includes(u.id);check.setAttribute('aria-label',t('Include {name}',{name:unitLabel(u)}));check.addEventListener('change',()=>{if(check.checked)state.excluded.delete(u.id);else state.excluded.add(u.id);label.classList.toggle('disabled',!check.checked);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});markDirty();});label.append(info,check);fragment.append(label);}
  $('pool-grid').replaceChildren(fragment);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});
 }
 function renderExtras(){
@@ -418,9 +423,13 @@ async function exportCsv(){
 function bindEvents(){
  $('criteria-form').addEventListener('submit',runSearch);$('criteria-form').addEventListener('input',e=>{if(!e.target.closest('.collab-section'))markDirty();});
  bindCollabFilters();
+ $('require_rakan').addEventListener('change',()=>{
+  if($('require_rakan').checked){state.excluded.delete(SONA_RAKAN_ID);state.championRules[1].delete(SONA_RAKAN_ID);}
+  renderChampionRules();
+ });
  $('clear-collab').addEventListener('click',()=>selectCollab(null));
  for(const button of document.querySelectorAll('[data-step]'))button.addEventListener('click',()=>{const [id,delta]=button.dataset.step.split(':'),input=$(id);input.value=Math.max(Number(input.min),Math.min(Number(input.max),Number(input.value)+Number(delta)));markDirty();});
- $('reset').addEventListener('click',()=>{$('criteria-form').reset();selectCollab(null);state.excluded.clear();state.championRules.forEach(set=>set.clear());renderChampionRules();state.extras={};state.bonuses={};state.required={};state.requiredMode='at_least';applyCriteria(state.defaults);renderRequirements();populateRequiredTraits();renderExtras();renderBonuses();markDirty();notify(t('Default criteria restored.'));});
+ $('reset').addEventListener('click',()=>{$('criteria-form').reset();selectCollab(null);state.excluded.clear();state.championRules=[new Set(),new Set(state.defaults.exclude_unit_ids)];state.extras={};state.bonuses={};state.required={};state.requiredMode='at_least';applyCriteria(state.defaults);renderChampionRules();renderRequirements();populateRequiredTraits();renderExtras();renderBonuses();markDirty();notify(t('Default criteria restored.'));});
  $('language').addEventListener('change',()=>applyLanguage($('language').value));
  $('add-emblem').addEventListener('click',()=>{const trait=$('emblem-trait').value;setBonus(trait,(state.bonuses[trait]||0)+1);});
  $('stop').addEventListener('click',()=>finish('INCOMPLETE','Stopped by you'));
@@ -431,7 +440,7 @@ function bindEvents(){
  $('export').addEventListener('click',exportCsv);$('open-pool').addEventListener('click',()=>{renderPool();$('pool-dialog').showModal();});$('open-help').addEventListener('click',()=>$('help-dialog').showModal());
  for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>$(button.dataset.close).close());
  for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- $('pool-query').addEventListener('input',renderPool);$('select-all').addEventListener('click',()=>{state.excluded.clear();renderPool();markDirty();});$('select-none').addEventListener('click',()=>{state.excluded=new Set(DATA.units.filter(u=>!state.defaults.required_unit_ids.includes(u.id)).map(u=>u.id));renderPool();markDirty();});
+ $('pool-query').addEventListener('input',renderPool);$('select-all').addEventListener('click',()=>{state.excluded.clear();renderPool();markDirty();});$('select-none').addEventListener('click',()=>{const fixed=lockedChampionIds();state.excluded=new Set(DATA.units.filter(u=>!fixed.includes(u.id)).map(u=>u.id));renderPool();markDirty();});
  $('add-extra').addEventListener('click',()=>{const id=$('extra-unit').value,trait=$('extra-trait').value;if(DATA.units.find(u=>u.id===id).traits.includes(trait)){notify(t('This champion already has that trait.'));return;}state.extras[id]=[...new Set([...(state.extras[id]||[]),trait])];renderExtras();markDirty();});
  window.addEventListener('beforeunload',e=>{if(Object.values(solverStates).some(solver=>solver.running)){e.preventDefault();e.returnValue='';}});
 }
