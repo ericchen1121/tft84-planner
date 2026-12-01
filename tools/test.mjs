@@ -31,6 +31,7 @@ function brute(data,c){
   if(new Set(team.map(u=>u.exclusive_group||u.id)).size!==team.length)return;
   if((c.required_unit_ids||[]).some(id=>!team.some(u=>u.id===id)))return;
   if(team.filter(u=>u.cost===5).length<(c.min_five_cost||0))return;
+  if(team.filter(u=>u.cost<=3).length>(c.max_low_cost??16))return;
   if(c.mode==='sona'&&team.filter(u=>effectiveTraits(u,c).includes('Collab')).length<3)return;
   const target=team.filter(u=>u.cost===c.target_cost);
   if(target.length<(c.min_target_cost??c.min_four_cost)||team.filter(u=>u.cost===4).length>c.max_four_cost||team.filter(u=>u.cost===5).length>c.max_five_cost)return;
@@ -290,6 +291,9 @@ const sona=solverDefaults('sona');
 assert.deepEqual([sona.population,sona.min_five_cost,sona.max_five_cost,sona.min_target_cost,sona.min_backline_target_cost,sona.min_frontline,sona.min_trait_score],[10,2,8,0,0,0,10]);
 assert.deepEqual(sona.required_unit_ids.map(id=>data.units.find(u=>u.id===id).name),['Sona','Smeech']);
 assert.deepEqual(sona.required_traits,{});
+assert.equal(sona.max_low_cost,4);
+assert.equal(sona.max_seconds,120);
+assert.equal(prepare(data,{...sona,max_seconds:600}).c.max_seconds,120);
 assert.equal(prepare(data,sona).pool.length,data.units.length);
 assert.throws(()=>prepare(data,{...sona,min_five_cost:3,max_five_cost:2}),/cannot exceed/);
 const sonaFixture={...data,units:data.units.filter(u=>[...sona.required_unit_ids,'u10','u17','u18','u47','u74','u78','u71','u72','u82','u90'].includes(u.id))};
@@ -305,6 +309,7 @@ const featuredKda={...sonaConfig,sona_feature_trait:'K|DA',trait_bonuses:{'K|DA'
 assert(solve(sonaFixture,featuredKda,{countOnly:true}).matches>0);
 compare(sonaFixture,featuredKda);
 for(const min_five_cost of [0,2,3,4])compare(sonaFixture,{...sonaConfig,min_five_cost});
+for(const max_low_cost of [0,1,4,8])compare(sonaFixture,{...sonaConfig,max_low_cost});
 compare(sonaFixture,{...sonaConfig,max_five_cost:2,required_unit_ids:[...sona.required_unit_ids,'u78'],exclude_unit_ids:['u82']});
 compare(sonaFixture,{...sonaConfig,required_traits:{Collab:3},required_trait_mode:'exact_tier'});
 function collectSona(config,options={}){
