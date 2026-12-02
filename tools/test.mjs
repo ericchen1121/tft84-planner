@@ -23,6 +23,11 @@ function brute(data,c){
   }
   return best;
  }
+ if(c.mode==='sona'){
+  const required=c.required_unit_ids.filter(id=>id!==SONA_RAKAN_ID),excluded=c.exclude_unit_ids.filter(id=>id!==SONA_RAKAN_ID);
+  (c.require_rakan?required:excluded).push(SONA_RAKAN_ID);
+  c={...c,required_unit_ids:required,exclude_unit_ids:excluded};
+ }
  const pool=data.units.filter(u=>!c.exclude_unit_ids.includes(u.id)&&(c.include_seven_cost||u.cost!==7||(c.mode==='sona'&&c.required_unit_ids.includes(u.id))));
  const members=new Map(data.traits.map(t=>[t.name,data.units.filter(u=>effectiveTraits(u,c).includes(t.name)).length]));
  const found=new Map();
@@ -295,10 +300,16 @@ assert.equal(sona.max_low_cost,4);
 assert.equal(sona.max_seconds,solverDefaults(4).max_seconds);
 assert.equal(prepare(data,{...sona,max_seconds:600}).c.max_seconds,600);
 assert.deepEqual(sona.exclude_unit_ids.map(id=>data.units.find(u=>u.id===id).name),['Akali (K|DA)','Akali (True Damage)','Gwen','Mordekaiser','Teemo']);
-assert.equal(prepare(data,sona).pool.length,data.units.length-5);
+assert.equal(prepare(data,sona).pool.length,data.units.length-6);
+assert(prepare(data,solverDefaults(4)).pool.some(u=>u.id===SONA_RAKAN_ID));
 assert.equal(sona.require_rakan,false);
 assert.equal(data.units.find(u=>u.id===SONA_RAKAN_ID).name,'Rakan');
-assert.equal(prepare(data,{...sona,include_seven_cost:false,required_unit_ids:[...sona.required_unit_ids,SONA_RAKAN_ID]}).pool.filter(u=>u.cost===7).length,3);
+const rakanOff=prepare(data,{...sona,required_unit_ids:[...sona.required_unit_ids,SONA_RAKAN_ID]});
+assert(!rakanOff.pool.some(u=>u.id===SONA_RAKAN_ID));
+assert(!rakanOff.requiredUnits.has(SONA_RAKAN_ID));
+const rakanOn=prepare(data,{...sona,include_seven_cost:false,require_rakan:true,exclude_unit_ids:[...sona.exclude_unit_ids,SONA_RAKAN_ID]});
+assert.equal(rakanOn.pool.filter(u=>u.cost===7).length,3);
+assert(rakanOn.requiredUnits.has(SONA_RAKAN_ID));
 assert.throws(()=>prepare(data,{...sona,min_five_cost:3,max_five_cost:2}),/cannot exceed/);
 const sonaFixture={...data,units:data.units.filter(u=>[...sona.required_unit_ids,'u10','u17','u18','u47','u74','u78','u71','u72','u82','u90'].includes(u.id))};
 const sonaConfig={...sona,exclude_unit_ids:[],collab_unit_ids:groups[0].filter(id=>sonaFixture.units.some(u=>u.id===id))};
@@ -314,7 +325,8 @@ for(const sona_feature_trait of sonaBands){
  compare(sonaFixture,cfg);
 }
 const rakanFixture={...sonaFixture,units:[...sonaFixture.units,data.units.find(u=>u.id===SONA_RAKAN_ID)]};
-const rakanConfig={...sonaConfig,include_seven_cost:false,required_unit_ids:[...sona.required_unit_ids,SONA_RAKAN_ID]};
+const rakanConfig={...sonaConfig,require_rakan:true,include_seven_cost:false};
+compare(rakanFixture,sonaConfig);
 assert(solve(rakanFixture,rakanConfig,{countOnly:true}).matches>0);
 compare(rakanFixture,rakanConfig);
 const featuredKda={...sonaConfig,sona_feature_trait:'K|DA',trait_bonuses:{'K|DA':1},required_traits:{'K|DA':3}};
