@@ -98,6 +98,14 @@ export function filterRequiredRecords(data,bytes,settings={}){
   return out.subarray(0,length);
 }
 
+export function resolveChampionRules({mode,require_rakan,required_unit_ids,exclude_unit_ids}) {
+  if(mode!=='sona')return {required_unit_ids,exclude_unit_ids};
+  return {
+    required_unit_ids:[...required_unit_ids.filter(id=>id!==SONA_RAKAN_ID),...(require_rakan?[SONA_RAKAN_ID]:[])],
+    exclude_unit_ids:[...[...new Set(exclude_unit_ids)].filter(id=>id!==SONA_RAKAN_ID),...(require_rakan?[]:[SONA_RAKAN_ID])]
+  };
+}
+
 export function prepare(data, settings={}) {
   const c={...DEFAULTS,...settings};
   if(c.mode==='sona'){
@@ -120,11 +128,12 @@ export function prepare(data, settings={}) {
   if(!c.trait_bonuses||typeof c.trait_bonuses!=='object'||Array.isArray(c.trait_bonuses))throw Error('Trait bonuses must be a trait-to-count object.');
   for(const [trait,n]of Object.entries(c.trait_bonuses))
     if(!tids.has(trait)||!Number.isInteger(n)||n<0||n>16)throw Error('Choose a known trait and a bonus from 0 to 16.');
-  const excluded=new Set(c.exclude_unit_ids);
   const ids=new Set(data.units.map(u=>u.id));
-  if([...excluded].some(id=>!ids.has(id))||Object.keys(c.extra_traits).some(id=>!ids.has(id)))throw Error('Unknown champion in settings.');
+  if([...new Set(c.exclude_unit_ids)].some(id=>!ids.has(id))||Object.keys(c.extra_traits).some(id=>!ids.has(id)))throw Error('Unknown champion in settings.');
   if(!Array.isArray(c.collab_unit_ids)||c.collab_unit_ids.some(id=>!ids.has(id)))throw Error('Unknown champion in settings.');
   if(!Array.isArray(c.required_unit_ids)||c.required_unit_ids.some(id=>!ids.has(id)))throw Error('Unknown champion in settings.');
+  Object.assign(c,resolveChampionRules(c));
+  const excluded=new Set(c.exclude_unit_ids);
   const requiredUnits=new Set(c.required_unit_ids);
   // Mandatory units sort to the front, so DFS can force that prefix without testing each finished lineup.
   const allTraits=data.units.map(u=>effectiveTraits(u,c));

@@ -31,9 +31,8 @@ function renderSearchStatus(){
 function setStatus(text,kind='',solver=state){solver.statusBuilder=typeof text==='function'?text:()=>text;solver.statusKind=kind;if(solver===state)renderSearchStatus();}
 function markDirty(){state.dirty=true;$('settings-changed').hidden=false;syncLabels();}
 function syncLabels(){$('score-output').value=$('min_trait_score').value;$('range-label').textContent=$('frontline_max_range').value;}
-function lockedChampionIds(){
- const {mode,required_unit_ids}=state.defaults;
- return mode==='sona'&&$('require_rakan').checked?[...required_unit_ids,SONA_RAKAN_ID]:required_unit_ids;
+function lockedChampionRules(){
+ return resolveChampionRules({...state.defaults,require_rakan:$('require_rakan').checked,exclude_unit_ids:[]});
 }
 function readConfig(){
  const form=$('criteria-form'),c={...state.defaults};
@@ -45,7 +44,11 @@ function readConfig(){
  c.include_unique_traits=form.elements.namedItem('include_unique_traits').checked;
  c.include_seven_cost=form.elements.namedItem('include_seven_cost').checked;
  c.score_mode=$('score_mode').value;c.sona_feature_trait=$('sona_feature_trait').value||null;
- c.exclude_unit_ids=[...new Set([...state.excluded,...state.championRules[1]])];c.required_unit_ids=[...new Set([...lockedChampionIds(),...state.championRules[0]])];c.extra_traits=JSON.parse(JSON.stringify(state.extras));c.trait_bonuses={...state.bonuses};
+ c.require_rakan=c.mode==='sona'&&$('require_rakan').checked;
+ c.exclude_unit_ids=[...new Set([...state.excluded,...state.championRules[1]])];
+ c.required_unit_ids=[...new Set([...c.required_unit_ids,...state.championRules[0]])];
+ Object.assign(c,resolveChampionRules(c));
+ c.extra_traits=JSON.parse(JSON.stringify(state.extras));c.trait_bonuses={...state.bonuses};
  c.collab_unit_ids=appUI.collabGroup===null?[]:COLLAB_GROUPS[appUI.collabGroup];
  c.required_traits={...state.required};c.required_trait_mode=state.requiredMode;
  if(c.required_unit_ids.some(id=>c.exclude_unit_ids.includes(id)))throw Error('A required champion is excluded from the pool.');
@@ -361,9 +364,12 @@ self.onmessage=e=>{try{
  }catch(e){finish('INCOMPLETE',()=>t('Worker error: {error}',{error:e.message}),solver);}
 }
 function renderPool(){
- const q=$('pool-query').value.toLowerCase().trim(),fragment=document.createDocumentFragment(),fixed=lockedChampionIds();
- for(const u of DATA.units.filter(u=>(unitSearchText(u)+' '+traitSearchText(u.traits)).toLowerCase().includes(q))){const label=el('label','pool-item'+(state.excluded.has(u.id)?' disabled':''));label.append(portrait(u,{name:false}));const info=el('div','pool-info');info.append(el('strong','',unitLabel(u)),el('small','',u.traits.map(name=>traitLabel(name)).join(' · ')),el('small','',t('{cost}-cost · Range {range}{slots}{unlock}',{cost:u.cost,range:u.range,slots:u.slots>1?t(' · {n} slots',{n:u.slots}):'',unlock:u.unlock?t(' · Unlock'):''})));const check=el('input');check.type='checkbox';check.checked=!state.excluded.has(u.id);check.disabled=fixed.includes(u.id);check.setAttribute('aria-label',t('Include {name}',{name:unitLabel(u)}));check.addEventListener('change',()=>{if(check.checked)state.excluded.delete(u.id);else state.excluded.add(u.id);label.classList.toggle('disabled',!check.checked);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});markDirty();});label.append(info,check);fragment.append(label);}
- $('pool-grid').replaceChildren(fragment);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-state.excluded.size});
+ const q=$('pool-query').value.toLowerCase().trim(),fragment=document.createDocumentFragment();
+ const {required_unit_ids:fixed,exclude_unit_ids:forbidden}=lockedChampionRules();
+ const excluded=new Set([...state.excluded,...forbidden]);
+ for(const id of fixed)excluded.delete(id);
+ for(const u of DATA.units.filter(u=>(unitSearchText(u)+' '+traitSearchText(u.traits)).toLowerCase().includes(q))){const label=el('label','pool-item'+(excluded.has(u.id)?' disabled':''));label.append(portrait(u,{name:false}));const info=el('div','pool-info');info.append(el('strong','',unitLabel(u)),el('small','',u.traits.map(name=>traitLabel(name)).join(' · ')),el('small','',t('{cost}-cost · Range {range}{slots}{unlock}',{cost:u.cost,range:u.range,slots:u.slots>1?t(' · {n} slots',{n:u.slots}):'',unlock:u.unlock?t(' · Unlock'):''})));const check=el('input');check.type='checkbox';check.checked=!excluded.has(u.id);check.disabled=fixed.includes(u.id)||forbidden.includes(u.id);check.setAttribute('aria-label',t('Include {name}',{name:unitLabel(u)}));check.addEventListener('change',()=>{if(check.checked){state.excluded.delete(u.id);excluded.delete(u.id);}else{state.excluded.add(u.id);excluded.add(u.id);}label.classList.toggle('disabled',!check.checked);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-excluded.size});markDirty();});label.append(info,check);fragment.append(label);}
+ $('pool-grid').replaceChildren(fragment);$('pool-selected').textContent=t('{n} selected',{n:DATA.units.length-excluded.size});
 }
 function renderExtras(){
  $('extra-list').replaceChildren();for(const [id,traits]of Object.entries(state.extras))for(const trait of traits){const name=unitLabel(DATA.units.find(u=>u.id===id));const chip=el('span','extra-chip',name+' · '+traitLabel(trait));const button=el('button','','×');button.type='button';button.setAttribute('aria-label',t('Remove {trait} from {name}',{trait:traitLabel(trait),name}));button.addEventListener('click',()=>{state.extras[id]=state.extras[id].filter(t=>t!==trait);if(!state.extras[id].length)delete state.extras[id];renderExtras();markDirty();});chip.append(button);$('extra-list').append(chip);}
@@ -423,10 +429,7 @@ async function exportCsv(){
 function bindEvents(){
  $('criteria-form').addEventListener('submit',runSearch);$('criteria-form').addEventListener('input',e=>{if(!e.target.closest('.collab-section'))markDirty();});
  bindCollabFilters();
- $('require_rakan').addEventListener('change',()=>{
-  if($('require_rakan').checked){state.excluded.delete(SONA_RAKAN_ID);state.championRules[1].delete(SONA_RAKAN_ID);}
-  renderChampionRules();
- });
+ $('require_rakan').addEventListener('change',()=>renderChampionRules());
  $('clear-collab').addEventListener('click',()=>selectCollab(null));
  for(const button of document.querySelectorAll('[data-step]'))button.addEventListener('click',()=>{const [id,delta]=button.dataset.step.split(':'),input=$(id);input.value=Math.max(Number(input.min),Math.min(Number(input.max),Number(input.value)+Number(delta)));markDirty();});
  $('reset').addEventListener('click',()=>{$('criteria-form').reset();selectCollab(null);state.excluded.clear();state.championRules=[new Set(),new Set(state.defaults.exclude_unit_ids)];state.extras={};state.bonuses={};state.required={};state.requiredMode='at_least';applyCriteria(state.defaults);renderChampionRules();renderRequirements();populateRequiredTraits();renderExtras();renderBonuses();markDirty();notify(t('Default criteria restored.'));});
@@ -440,7 +443,7 @@ function bindEvents(){
  $('export').addEventListener('click',exportCsv);$('open-pool').addEventListener('click',()=>{renderPool();$('pool-dialog').showModal();});$('open-help').addEventListener('click',()=>$('help-dialog').showModal());
  for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>$(button.dataset.close).close());
  for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- $('pool-query').addEventListener('input',renderPool);$('select-all').addEventListener('click',()=>{state.excluded.clear();renderPool();markDirty();});$('select-none').addEventListener('click',()=>{const fixed=lockedChampionIds();state.excluded=new Set(DATA.units.filter(u=>!fixed.includes(u.id)).map(u=>u.id));renderPool();markDirty();});
+ $('pool-query').addEventListener('input',renderPool);$('select-all').addEventListener('click',()=>{state.excluded.clear();renderPool();markDirty();});$('select-none').addEventListener('click',()=>{const {required_unit_ids:fixed}=lockedChampionRules();state.excluded=new Set(DATA.units.filter(u=>!fixed.includes(u.id)).map(u=>u.id));renderPool();markDirty();});
  $('add-extra').addEventListener('click',()=>{const id=$('extra-unit').value,trait=$('extra-trait').value;if(DATA.units.find(u=>u.id===id).traits.includes(trait)){notify(t('This champion already has that trait.'));return;}state.extras[id]=[...new Set([...(state.extras[id]||[]),trait])];renderExtras();markDirty();});
  window.addEventListener('beforeunload',e=>{if(Object.values(solverStates).some(solver=>solver.running)){e.preventDefault();e.returnValue='';}});
 }
