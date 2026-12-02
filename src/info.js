@@ -3,8 +3,8 @@ function unitLabel(u){return getLanguage()==='zh-Hant'?(INFO.units[u.id]?.name_z
 function unitSearchText(u){return u.name+' '+(INFO.units[u.id]?.name_zh||'');}
 function abilityLabel(u){const a=INFO.units[u.id];return getLanguage()==='zh-Hant'?(a?.ability_zh||a?.ability||''):a?.ability||'';}
 function abilitySummary(u){const a=INFO.units[u.id];return getLanguage()==='zh-Hant'?(a?.full_description_zh||a?.full_description||a?.description_zh||a?.description||''):(a?.full_description||a?.description||'');}
-function hasInfoUnlock(u){const a=INFO.units[u.id];return Array.isArray(a?.full_unlock)?a.full_unlock.length>0:u.unlock;}
-function infoUnlockLines(u){const a=INFO.units[u.id];if(!hasInfoUnlock(u))return [];if(getLanguage()==='zh-Hant'&&a.unlock_zh)return [a.unlock_zh];return a.full_unlock||[a.unlock||t('Unlock required')];}
+function hasInfoUnlock(u){return u.unlock||Boolean(INFO.units[u.id]?.full_unlock?.length);}
+function infoUnlockLines(u){const a=INFO.units[u.id];if(!hasInfoUnlock(u))return [];if(getLanguage()==='zh-Hant'&&a?.unlock_zh)return [a.unlock_zh];return a?.full_unlock?.length?a.full_unlock:[a?.unlock||t('Unlock required')];}
 function infoPortrait(u,options){const p=portrait(u,options);p.title=unitLabel(u)+' · '+u.cost+'g · '+t('Range {range}',{range:u.range});return p;}
 function numericDescription(u,cls){
  const paragraph=el('p',cls),text=abilitySummary(u).replaceAll('[unavailable]',t('[unavailable]'));
