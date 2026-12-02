@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_deep">#090D17</color>
+    <color name="bg_panel">#101622</color>
+    <color name="bg_raised">#151E30</color>
+    <color name="bg_header">#151E30</color>
+    <color name="border_subtle">#29354B</color>
+    <color name="border_strong">#485A78</color>
+    <color name="text_primary">#EFF3FF</color>
+    <color name="text_muted">#8F9BB3</color>
+    <color name="gold">#EECB82</color>
+    <color name="gold_bright">#F7DFAC</color>
+    <color name="gold_dark">#302718</color>
+    <color name="blue_accent">#769DFF</color>
+    <color name="green_ok">#6CDBB2</color>
+    <color name="danger">#E85D75</color>
+    <color name="danger_bg">#462325</color>
+    <color name="scrim">#88030712</color>
+</resources>

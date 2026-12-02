@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle gold ring -->
+    <path
+        android:pathData="M54,18 A36,36 0 1,0 54,90 A36,36 0 1,0 54,18 Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="#E8C780"
+        android:fillColor="#00000000" />
+
+    <!-- Stylized figure 8 -->
+    <path
+        android:pathData="M48,34 C40,34 35,38.5 35,44.5 C35,49.2 38.2,52.3 42.2,53.8 C37.2,55.8 33.5,59.8 33.5,65.5 C33.5,72.5 39.8,77.5 48,77.5 C56.2,77.5 62.5,72.5 62.5,65.5 C62.5,59.8 58.8,55.8 53.8,53.8 C57.8,52.3 61,49.2 61,44.5 C61,38.5 56,34 48,34 Z M48,39.5 C52.2,39.5 55,41.8 55,45.2 C55,48.6 52.2,51 48,51 C43.8,51 41,48.6 41,45.2 C41,41.8 43.8,39.5 48,39.5 Z M48,56.5 C53,56.5 56.5,59.5 56.5,64.8 C56.5,69.5 53,72.2 48,72.2 C43,72.2 39.5,69.5 39.5,64.8 C39.5,59.5 43,56.5 48,56.5 Z"
+        android:fillColor="#F2D38F" />
+
+    <!-- Four-point sparkle star ✦ -->
+    <path
+        android:pathData="M71,32 L73.4,38.6 L80,41 L73.4,43.4 L71,50 L68.6,43.4 L62,41 L68.6,38.6 Z"
+        android:fillColor="#F7DFAC" />
+</vector>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Eightfold TFT</string>
+    <string name="app_subtitle">聯盟戰棋懸浮陣容求解器 · Android Overlay</string>
+    <string name="status_overlay_ready">懸浮視窗權限：已開啟</string>
+    <string name="status_overlay_missing">懸浮視窗權限：尚未開啟（需允許「顯示在其他應用程式上層」）</string>
+    <string name="status_service_running">懸浮球執行中 — 可切到遊戲中使用</string>
+    <string name="status_service_stopped">懸浮球未啟動</string>
+    <string name="btn_grant_permission">前往開啟懸浮視窗權限</string>
+    <string name="btn_start_overlay">啟動懸浮球（並縮至背景）</string>
+    <string name="btn_stop_overlay">關閉懸浮球</string>
+    <string name="btn_open_fullscreen">全螢幕模式開啟（不使用懸浮球）</string>
+    <string name="settings_title">懸浮球設定</string>
+    <string name="setting_start_expanded">啟動時立即展開求解器介面</string>
+    <string name="setting_snap_edge">放開時自動吸附螢幕左右邊緣（Messenger 風格）</string>
+    <string name="setting_bubble_size">懸浮圓圈大小</string>
+    <string name="size_small">小 (48dp)</string>
+    <string name="size_medium">中 (56dp)</string>
+    <string name="size_large">大 (64dp)</string>
+    <string name="guide_title">操作說明</string>
+    <string name="guide_body">• 點擊金色 8✦ 圓圈即可展開／縮回求解器介面，原本的條件、搜尋進度與模擬器棋盤都會保留。\n• 拖曳圓圈可自由移動位置；拖到螢幕下方 × 即可快速關閉懸浮球。\n• 支援直向與橫向（聯盟戰棋手遊橫屏），可點標題列透明度按鈕快速調整半透明。\n• 介面直接同步線上網頁版，已隱藏匯出 CSV，支援一鍵複製陣容代碼。</string>
+    <string name="notif_channel_name">Eightfold 懸浮球服務</string>
+    <string name="notif_channel_desc">維持 Eightfold 懸浮圓圈於遊戲與其他應用程式上層顯示</string>
+    <string name="notif_title">Eightfold 懸浮求解器執行中</string>
+    <string name="notif_text">點擊通知可展開／收合，或點按鈕關閉懸浮球</string>
+    <string name="notif_action_toggle">展開 / 收合</string>
+    <string name="notif_action_stop">關閉</string>
+    <string name="cd_bubble_toggle">點擊展開或縮回 Eightfold 懸浮視窗</string>
+    <string name="cd_opacity">切換視窗透明度</string>
+    <string name="cd_reload">重新整理線上頁面</string>
+    <string name="cd_collapse">縮成懸浮圓圈</string>
+    <string name="cd_close">關閉懸浮球</string>
+    <string name="error_load_title">無法載入線上網頁</string>
+    <string name="error_load_desc">請確認網路連線後點擊下方重新整理。</string>
+    <string name="btn_retry">重新載入</string>
+    <string name="toast_copied">已複製陣容代碼到剪貼簿</string>
+    <string name="toast_permission_needed">請先開啟「顯示在其他應用程式上層」權限</string>
+    <string name="toast_overlay_started">Eightfold 懸浮球已啟動，點擊圓圈即可展開／縮放</string>
+</resources>
