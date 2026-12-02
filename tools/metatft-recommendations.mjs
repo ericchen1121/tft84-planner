@@ -1,6 +1,19 @@
 // Rank the PBE item/build rows using MetaTFT's unit-detail tier score.
 // The score is source behavior, not a claim of causal item strength.
 export const unitKey = u => ({"Kai'Sa":'Kaisa19','Akali (K|DA)':'AkaliKDA19','Akali (True Damage)':'Akali_TrueDamage19','Nunu & Willump':'Nunu19'}[u.name] || u.name.replace(/[^a-z0-9]/gi,'')+'19');
+const manaItems=new Set(['DA_SpearOfShojin','DA_BlueBuff','DA_AdaptiveHelm']);
+const attackSpeedItems=new Set(['DA_GuinsoosRageblade','DA_RedBuff']);
+
+export function displayRecommendations(unit,popularItems,allowed){
+ const items=[...new Set(popularItems||[])].filter(id=>allowed.has(id)).slice(0,5);
+ let startupItems;
+ if(unit.role.includes('Caster')||unit.name==='Sona')startupItems=manaItems;
+ // Gnar gains attack speed every third attack. Bard gains mana from attacks.
+ if(unit.range>2&&(unit.role.includes('Marksman')||unit.name==='Gnar'))startupItems=attackSpeedItems;
+ const startupIndex=items.findIndex(id=>startupItems?.has(id));
+ if(startupIndex>=3)items.splice(2,0,...items.splice(startupIndex,1));
+ return items;
+}
 const count = a => a.reduce((s,n)=>s+n,0);
 const weighted = a => a.reduce((s,n,i)=>s+n*(i+1),0);
 function adjustedChange(places,total,average,allCount,excludedCount){

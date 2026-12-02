@@ -208,7 +208,7 @@ const info=JSON.parse(capture('info-data'));
 assert.equal(Object.keys(info.units).length,data.units.length);
 for(const u of data.units){const a=info.units[u.id];assert(a);assert(a.ability);assert(a.description);assert(!/DA_Role_|Image:|†/.test(a.description));assert(a.mana===null||/^\d+\/\d+$/.test(a.mana),'Invalid mana for '+u.name);if(u.unlock)assert(a.unlock,'Missing unlock for '+u.name);}
 const infoControls=new Map(['info-query','info-cost','info-trait','info-unlock'].map(id=>[id,{value:''}]));
-const helpers=new vm.Script(get('src/info.js')+';({unitLabel,unitSearchText,abilitySummary,infoUnits})').runInNewContext({DATA:data,INFO:info,getLanguage,traitSearchText,$:id=>infoControls.get(id)});
+const helpers=new vm.Script(get('src/info.js')+';({unitLabel,unitSearchText,abilitySummary,infoUnits,hasInfoUnlock,infoUnlockLines})').runInNewContext({DATA:data,INFO:info,getLanguage,traitSearchText,$:id=>infoControls.get(id)});
 setLanguage('zh-Hant');assert.equal(helpers.unitLabel(data.units[0]),'伊莉絲');assert.equal(helpers.unitLabel(data.units.find(u=>u.name==='Leona')),'雷歐娜');
 assert.equal(helpers.abilitySummary(data.units[1]),info.units.u1.full_description_zh);
 assert.equal(helpers.abilitySummary(data.units[88]),info.units.u88.full_description_zh);
@@ -216,8 +216,12 @@ assert.match(info.units.u88.full_description_zh,/全能吸血/);
 assert(helpers.unitSearchText(data.units[0]).includes('Elise'));assert(helpers.unitSearchText(data.units[0]).includes('伊莉絲'));
 assert.equal(helpers.infoUnits().length,94);infoControls.get('info-query').value='伊莉絲';assert.equal(helpers.infoUnits()[0].id,'u0');infoControls.get('info-query').value='Elise';assert.equal(helpers.infoUnits()[0].id,'u0');
 infoControls.get('info-query').value='';infoControls.get('info-cost').value='4';infoControls.get('info-trait').value='K|DA';const subset=helpers.infoUnits();assert(subset.length);assert(subset.every(u=>u.cost===4&&u.traits.includes('K|DA')));
-infoControls.get('info-unlock').value='locked';assert(helpers.infoUnits().every(u=>info.units[u.id].full_unlock.length>0));
-infoControls.get('info-cost').value='';infoControls.get('info-trait').value='';infoControls.get('info-unlock').value='';const all=helpers.infoUnits();assert(all.every((u,i)=>!i||all[i-1].cost>=u.cost));
+infoControls.get('info-cost').value='';infoControls.get('info-trait').value='';
+infoControls.get('info-unlock').value='locked';assert.deepEqual(Array.from(helpers.infoUnits(),u=>u.id).sort(),data.units.filter(u=>u.unlock).map(u=>u.id).sort());
+for(const id of ['u26','u28','u40','u46']){const u=data.units.find(u=>u.id===id);assert(helpers.hasInfoUnlock(u));assert(helpers.infoUnlockLines(u).length);}
+assert.match(info.units.u92.unlock_zh,/9項/);
+assert.match(info.units.u93.unlock_zh,/20次/);
+infoControls.get('info-unlock').value='';const all=helpers.infoUnits();assert(all.every((u,i)=>!i||all[i-1].cost>=u.cost));
 setLanguage('en');assert.equal(helpers.unitLabel(data.units[0]),'Elise');assert.equal(helpers.abilitySummary(data.units[0]),info.units.u0.full_description);
 assert.equal(JSON.stringify(data),canonicalBefore);assert.equal(fs.readFileSync(new URL('index.html',root),'utf8'),html);
 console.log(JSON.stringify({info:'PASS',champions:all.length,translated_names:Object.values(info.units).filter(a=>a.name_zh).length,translated_summaries:Object.values(info.units).filter(a=>a.full_description_zh).length,bilingual_search:true,combined_filters:true,cost_descending:true}));
