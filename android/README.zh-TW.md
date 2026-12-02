@@ -4,7 +4,7 @@
 
 ## 安裝方式
 
-1. 從本機建置輸出 `release/Eightfold-TFT-Android.apk`，或到 GitHub Actions 下載 `Eightfold-TFT-Android-APK` artifact 內的 `Eightfold-TFT-Android.apk`。
+1. 直接下載最新版本 APK：`https://github.com/ericchen1121/tft84-planner/releases/download/android-latest/Eightfold-TFT-Android.apk`（或到 GitHub Actions 下載 `Eightfold-TFT-Android-APK` artifact）。
 2. 傳到 Android 手機並安裝（若系統提示未知來源應用程式，允許即可）。
 3. 首次開啟 App 時，點選「**前往開啟懸浮視窗權限**」，允許 Eightfold **顯示在其他應用程式上層**。
 4. 返回 App 點選「**啟動懸浮球（並縮至背景）**」，即可切換到《聯盟戰棋》手遊使用。

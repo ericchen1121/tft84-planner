@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android-apk:
@@ -53,3 +53,22 @@ jobs:
             release/Eightfold-TFT-Android.apk
             release/Eightfold-TFT-Android-debug.apk
           retention-days: 30
+
+      - name: Publish direct APK download release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view android-latest >/dev/null 2>&1; then
+            gh release upload android-latest \
+              release/Eightfold-TFT-Android.apk \
+              release/Eightfold-TFT-Android-debug.apk \
+              --clobber
+          else
+            gh release create android-latest \
+              release/Eightfold-TFT-Android.apk \
+              release/Eightfold-TFT-Android-debug.apk \
+              --target "${{ github.sha }}" \
+              --title "Eightfold Android Overlay (Latest)" \
+              --notes "Messenger 風格懸浮圓圈版 Android APK，直接點擊下方 Eightfold-TFT-Android.apk 即可在手機下載安裝。" \
+              --prerelease
+          fi
