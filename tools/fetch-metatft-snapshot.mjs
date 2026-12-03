@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import {rankRecommendations,unitKey} from './metatft-recommendations.mjs';
 const root=new URL('../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
 const data=read('dist/units.json'),codes=read('dist/team-codes.json'),previous=read('dist/item-recommendations.json');
+if(previous.mode!=='PBE')throw Error('The active snapshot uses Ranked data. Run npm run refresh:recommendations.');
 const cache=process.argv[2]; // Optional previously fetched source folder for an offline rebuild.
 const source='https://data.metatft.com/lookups/TFTSet19_pbe_en_us.json';
 async function json(url,file){if(cache)return JSON.parse(fs.readFileSync(cache+'/'+file,'utf8'));const r=await fetch(url);if(!r.ok)throw Error(url+' HTTP '+r.status);return r.json();}

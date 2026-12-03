@@ -410,7 +410,7 @@
         "Bodyguard"
       ],
       "slots": 1,
-      "unlock": true,
+      "unlock": false,
       "source_line": 919,
       "exclusive_group": "u26"
     },
@@ -440,7 +440,7 @@
         "Choreographer"
       ],
       "slots": 1,
-      "unlock": true,
+      "unlock": false,
       "source_line": 988,
       "exclusive_group": "u28"
     },
@@ -620,7 +620,7 @@
         "Frontman"
       ],
       "slots": 1,
-      "unlock": true,
+      "unlock": false,
       "source_line": 1399,
       "exclusive_group": "u40"
     },
@@ -711,7 +711,7 @@
         "Choreographer"
       ],
       "slots": 1,
-      "unlock": true,
+      "unlock": false,
       "source_line": 1601,
       "exclusive_group": "u46"
     },

@@ -3,14 +3,15 @@ import fs from 'node:fs';
 import {displayRecommendations} from './metatft-recommendations.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const info=read('dist/info.json'),data=read('dist/units.json'),items=read('dist/items.json'),snapshot=read('dist/item-recommendations.json');
-assert.equal(snapshot.mode,'PBE');assert.equal(snapshot.patch,'19.1');assert.equal(snapshot.set,'TFTSet19');
+assert.equal(snapshot.mode,'Ranked');assert.equal(snapshot.patch,'19.1');assert.equal(snapshot.set,'TFTSet19');
+assert.equal(info.recommendations.mode,snapshot.mode);
 assert.equal(Object.keys(snapshot.units).length,94);assert.equal(snapshot.craftable_items.length,36);
 const allowed=new Set(snapshot.craftable_items),catalog=new Set(items.items.map(x=>x.id));
 for(const id of allowed){assert(catalog.has(id));assert(!/Artifact|Radiant|Emblem|Component|Tactician|Heavenscale|Chalice|Zekes|Randuins/.test(id));}
 let count=0;
 for(const u of data.units){const a=info.units[u.id],list=a.recommended_items;
  assert.equal(new Set(list).size,list.length,u.name+' duplicate item');
- if(!list.length){assert.equal(snapshot.units[Object.keys(snapshot.units).find(key=>snapshot.units[key].unit_id===u.id)]?.popular_items.length,0);assert.equal(a.recommendation_status,'no-pbe-data');continue;}
+ if(!list.length){assert.equal(snapshot.units[Object.keys(snapshot.units).find(key=>snapshot.units[key].unit_id===u.id)]?.popular_items.length,0);assert.equal(a.recommendation_status,'no-data');continue;}
  count++;assert(list.length>=3&&list.length<=5,u.name+' source-backed alternatives');
  const key=a.recommendation_source.split('/units/')[1].split('?')[0],source=snapshot.units[key];assert(source,u.name+' source mapping');
  assert(a.recommendation_source.endsWith('?set=TFTSet19'));

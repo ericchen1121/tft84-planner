@@ -8,9 +8,10 @@
     "https://data.metatft.com/lookups/TFTSet19_pbe_zh_tw.json",
     "https://hackmd.io/ePn0DXrGT6SU9VQkOKS8kQ?view#PBE%E6%9B%B4%E6%96%B0-20261201",
     "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
-    "https://data.metatft.com/lookups/TFTSet19_latest_zh_tw.json"
+    "https://data.metatft.com/lookups/TFTSet19_latest_zh_tw.json",
+    "https://www.metatft.com/units/Galio19?set=TFTSet19"
   ],
-  "notes": "MetaTFT Set 19 PBE ability descriptions, mana, and available Traditional Chinese text from the same release. Slash-separated values are for one, two, and three stars. Unresolved source values are shown as unavailable. Unlock text and recommended builds use their recorded sources. Recommended items use the PBE / 19.1 snapshot dated 2026-11-21. The display uses the five highest-ranked normal craftable items. The highest-ranked suitable startup item appears in the first three when available.",
+  "notes": "MetaTFT Set 19 PBE ability descriptions, mana, and available Traditional Chinese text from the same release. Slash-separated values are for one, two, and three stars. Unresolved source values are shown as unavailable. Unlock text and recommended builds use their recorded sources. Recommended items use the Ranked / 19.1 snapshot dated 2026-12-03. The display uses the five highest-ranked normal craftable items. The highest-ranked suitable startup item appears in the first three when available.",
   "units": {
     "u0": {
       "name_zh": "伊莉絲",
@@ -25,11 +26,11 @@
       "full_mana": "60/120",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_IonicSpark",
-        "DA_SunfireCape",
-        "DA_ProtectorsVow",
-        "DA_JeweledGauntlet"
+        "DA_StrikersFlail",
+        "DA_JeweledGauntlet",
+        "DA_HandOfJustice",
+        "DA_GiantSlayer",
+        "DA_BlueBuff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Elise19?set=TFTSet19",
@@ -49,11 +50,11 @@
       "full_mana": "0/3",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_GuinsoosRageblade",
+        "DA_TitansResolve",
         "DA_LastWhisper",
-        "DA_KrakensFury",
-        "DA_RedBuff",
-        "DA_Deathblade",
-        "DA_GiantSlayer"
+        "DA_HextechGunblade",
+        "DA_KrakensFury"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Gnar19?set=TFTSet19",
@@ -73,11 +74,11 @@
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_JeweledGauntlet",
-        "DA_HandOfJustice",
+        "DA_GiantSlayer",
+        "DA_RedBuff",
+        "DA_StrikersFlail",
         "DA_EdgeOfNight",
-        "DA_RabadonsDeathcap",
-        "DA_ThiefsGloves"
+        "DA_RabadonsDeathcap"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Katarina19?set=TFTSet19",
@@ -97,11 +98,11 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
+        "DA_Quicksilver",
         "DA_InfinityEdge",
-        "DA_HandOfJustice",
         "DA_SteraksGage",
-        "DA_TitansResolve"
+        "DA_GiantSlayer",
+        "DA_HandOfJustice"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Kayn19?set=TFTSet19",
@@ -121,11 +122,11 @@
       "full_mana": "0/0",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_JeweledGauntlet",
-        "DA_HandOfJustice",
-        "DA_EdgeOfNight",
-        "DA_ThiefsGloves",
-        "DA_Bloodthirster"
+        "DA_BlueBuff",
+        "DA_Bloodthirster",
+        "DA_DragonsClaw",
+        "DA_Quicksilver",
+        "DA_JeweledGauntlet"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Kennen19?set=TFTSet19",
@@ -146,10 +147,10 @@
       "source_missing_values": true,
       "recommended_items": [
         "DA_GargoyleStoneplate",
+        "DA_ProtectorsVow",
         "DA_WarmogsArmor",
         "DA_SpiritVisage",
-        "DA_Crownguard",
-        "DA_DragonsClaw"
+        "DA_Crownguard"
       ],
       "full_unlock": [
         "2-star Ziggs with 1 item"
@@ -171,11 +172,11 @@
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_IonicSpark",
-        "DA_SunfireCape",
-        "DA_WarmogsArmor",
-        "DA_Crownguard"
+        "DA_AdaptiveHelm",
+        "DA_SpearOfShojin",
+        "DA_Evenshroud",
+        "DA_ProtectorsVow",
+        "DA_ArchangelsStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Lillia19?set=TFTSet19",
@@ -195,10 +196,10 @@
       "full_mana": "0/40",
       "source_missing_values": true,
       "recommended_items": [
-        "DA_JeweledGauntlet",
+        "DA_GiantSlayer",
         "DA_StrikersFlail",
         "DA_SpearOfShojin",
-        "DA_VoidStaff",
+        "DA_JeweledGauntlet",
         "DA_BlueBuff"
       ],
       "full_unlock": [],
@@ -219,11 +220,11 @@
       "full_mana": "0/0",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SunfireCape",
+        "DA_DragonsClaw",
         "DA_Evenshroud",
-        "DA_IonicSpark",
-        "DA_BrambleVest"
+        "DA_ProtectorsVow",
+        "DA_Deathblade",
+        "DA_Crownguard"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Olaf19?set=TFTSet19",
@@ -243,11 +244,11 @@
       "full_mana": "30/90",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SunfireCape",
-        "DA_IonicSpark",
         "DA_Evenshroud",
-        "DA_SteraksGage"
+        "DA_IonicSpark",
+        "DA_SteadfastHeart",
+        "DA_StrikersFlail",
+        "DA_EdgeOfNight"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Sett19?set=TFTSet19",
@@ -267,11 +268,11 @@
       "full_mana": "30/90",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_IonicSpark",
-        "DA_SunfireCape",
         "DA_Evenshroud",
-        "DA_Crownguard"
+        "DA_SteadfastHeart",
+        "DA_SunfireCape",
+        "DA_ProtectorsVow",
+        "DA_IonicSpark"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Taric19?set=TFTSet19",
@@ -291,11 +292,11 @@
       "full_mana": "30/70",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_LastWhisper",
         "DA_RedBuff",
+        "DA_InfinityEdge",
         "DA_SpearOfShojin",
-        "DA_Deathblade",
-        "DA_ThiefsGloves"
+        "DA_GuinsoosRageblade",
+        "DA_LastWhisper"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Varus19?set=TFTSet19",
@@ -315,11 +316,11 @@
       "full_mana": "50/80",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
         "DA_KrakensFury",
         "DA_GuinsoosRageblade",
-        "DA_Deathblade",
-        "DA_LastWhisper"
+        "DA_GiantSlayer",
+        "DA_LastWhisper",
+        "DA_InfinityEdge"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yunara19?set=TFTSet19",
@@ -339,11 +340,11 @@
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_TitansResolve",
+        "DA_StrikersFlail",
         "DA_GuinsoosRageblade",
-        "DA_JeweledGauntlet",
-        "DA_HextechGunblade",
         "DA_RabadonsDeathcap",
-        "DA_GiantSlayer"
+        "DA_HextechGunblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Ziggs19?set=TFTSet19",
@@ -363,11 +364,11 @@
       "full_mana": "15/90",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_VoidStaff",
-        "DA_Morellonomicon",
-        "DA_RedBuff",
-        "DA_GiantSlayer"
+        "DA_BlueBuff",
+        "DA_GiantSlayer",
+        "DA_InfinityEdge",
+        "DA_RabadonsDeathcap",
+        "DA_ArchangelsStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Zoe19?set=TFTSet19",
@@ -387,11 +388,11 @@
       "full_mana": "20/80",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
+        "DA_AdaptiveHelm",
         "DA_IonicSpark",
-        "DA_SunfireCape",
-        "DA_Crownguard",
-        "DA_SpiritVisage"
+        "DA_ArchangelsStaff",
+        "DA_StrikersFlail",
+        "DA_WarmogsArmor"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Annie19?set=TFTSet19",
@@ -411,11 +412,11 @@
       "full_mana": "20/60",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_RedBuff",
+        "DA_Quicksilver",
+        "DA_StrikersFlail",
         "DA_KrakensFury",
-        "DA_LastWhisper",
-        "DA_GuinsoosRageblade",
-        "DA_Deathblade",
-        "DA_InfinityEdge"
+        "DA_LastWhisper"
       ],
       "full_unlock": [
         "A Beach Pop champion with 2 items."
@@ -437,11 +438,11 @@
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
         "DA_Evenshroud",
-        "DA_InfinityEdge",
-        "DA_Deathblade",
-        "DA_GiantSlayer"
+        "DA_BlueBuff",
+        "DA_EdgeOfNight",
+        "DA_HandOfJustice",
+        "DA_Bloodthirster"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Camille19?set=TFTSet19",
@@ -461,11 +462,11 @@
       "full_mana": "0/35",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_LastWhisper",
-        "DA_ThiefsGloves",
-        "DA_BlueBuff",
-        "DA_RedBuff",
-        "DA_VoidStaff"
+        "DA_AdaptiveHelm",
+        "DA_GiantSlayer",
+        "DA_Deathblade",
+        "DA_HextechGunblade",
+        "DA_GuinsoosRageblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Ezreal19?set=TFTSet19",
@@ -486,10 +487,10 @@
       "source_missing_values": true,
       "recommended_items": [
         "DA_GargoyleStoneplate",
-        "DA_WarmogsArmor",
         "DA_SpiritVisage",
-        "DA_SunfireCape",
-        "DA_IonicSpark"
+        "DA_Crownguard",
+        "DA_WarmogsArmor",
+        "DA_BrambleVest"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Gragas19?set=TFTSet19",
@@ -509,11 +510,11 @@
       "full_mana": "30/90",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SunfireCape",
+        "DA_DragonsClaw",
+        "DA_Crownguard",
+        "DA_WarmogsArmor",
         "DA_SpiritVisage",
-        "DA_Evenshroud",
-        "DA_ProtectorsVow"
+        "DA_GargoyleStoneplate"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Illaoi19?set=TFTSet19",
@@ -533,10 +534,10 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_TitansResolve",
         "DA_Bloodthirster",
+        "DA_TitansResolve",
         "DA_SpearOfShojin",
-        "DA_ThiefsGloves",
+        "DA_NashorsTooth",
         "DA_JeweledGauntlet"
       ],
       "full_unlock": [],
@@ -557,11 +558,11 @@
       "full_mana": "10/50",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_AdaptiveHelm",
+        "DA_StrikersFlail",
         "DA_BlueBuff",
-        "DA_VoidStaff",
-        "DA_JeweledGauntlet",
-        "DA_Morellonomicon",
-        "DA_ArchangelsStaff"
+        "DA_ArchangelsStaff",
+        "DA_JeweledGauntlet"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Karthus19?set=TFTSet19",
@@ -581,11 +582,11 @@
       "full_mana": "0/20",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_LastWhisper",
-        "DA_KrakensFury",
-        "DA_GiantSlayer",
-        "DA_RedBuff"
+        "DA_VoidStaff",
+        "DA_JeweledGauntlet",
+        "DA_SpearOfShojin",
+        "DA_NashorsTooth",
+        "DA_Deathblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Lucian19?set=TFTSet19",
@@ -605,11 +606,11 @@
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_AdaptiveHelm",
-        "DA_BlueBuff",
         "DA_ArchangelsStaff",
-        "DA_VoidStaff"
+        "DA_Quicksilver",
+        "DA_AdaptiveHelm",
+        "DA_GiantSlayer",
+        "DA_NashorsTooth"
       ],
       "full_unlock": [
         "Have your Hyperpop champions cast 10 times with the trait active."
@@ -631,11 +632,11 @@
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_GiantSlayer",
-        "DA_Morellonomicon",
-        "DA_VoidStaff",
-        "DA_RedBuff"
+        "DA_NashorsTooth",
+        "DA_HextechGunblade",
+        "DA_SpearOfShojin",
+        "DA_LastWhisper",
+        "DA_ArchangelsStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Lux19?set=TFTSet19",
@@ -649,17 +650,17 @@
       "mana": "25/75",
       "description": "Create a magnificent hex field that lasts several seconds. While active, heal each second, and allies within the field heal. Enemies take magic damage and are Captivated if they have less maximum Health than Nasus. Captivated enemies grant bonuses to Classical champions.",
       "description_zh": "創造魔能領域，持續治療自己與領域內友軍。最大生命低於納瑟斯的敵軍會受到魔法傷害並被迷倒。",
-      "unlock": "Equip the required number of items to a Classical champion.",
+      "unlock": null,
       "unlock_zh": null,
       "full_description": "Create a magnificent 2 hex field that lasts 5 seconds. While active, heal 100/130/225 each second and allies within the field heal 20/30/50. Enemies take 30/45/70 magic damage and are Captivated if they have less max Health than Nasus.\n\nCaptivated enemies grant bonuses to Classical champions.",
       "full_mana": "25/75",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_DragonsClaw",
+        "DA_Crownguard",
         "DA_IonicSpark",
-        "DA_SpiritVisage",
-        "DA_SunfireCape",
-        "DA_WarmogsArmor",
-        "DA_TitansResolve"
+        "DA_AdaptiveHelm",
+        "DA_JeweledGauntlet"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Nasus19?set=TFTSet19",
@@ -679,11 +680,11 @@
       "full_mana": "0/40",
       "source_missing_values": true,
       "recommended_items": [
-        "DA_HandOfJustice",
+        "DA_Deathblade",
         "DA_EdgeOfNight",
-        "DA_ThiefsGloves",
-        "DA_SteraksGage",
-        "DA_Bloodthirster"
+        "DA_InfinityEdge",
+        "DA_HandOfJustice",
+        "DA_SpearOfShojin"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Qiyana19?set=TFTSet19",
@@ -697,17 +698,17 @@
       "mana": "0/45",
       "description": "Fires a musical bar at the target, applying Toxin stacks that deal magic damage over time. Also applies Toxin to nearby enemies, prioritizing unpoisoned enemies. Enemies are Captivated when Toxin is applied; the effect lasts longer if their star level is less than or equal to Renata’s. Captivated enemies grant bonuses to Classical champions.",
       "description_zh": "向目標與附近敵軍施加持續造成魔法傷害的毒素，優先選擇未中毒敵軍。毒素也會迷倒敵軍，目標星級不高於睿娜妲時持續較久。",
-      "unlock": "Equip the required number of items to a Classical or Choreographer champion.",
+      "unlock": null,
       "unlock_zh": null,
       "full_description": "Fire a musical bar at the target, applying 2 stacks of Toxin. Toxin stacks deal 160/240/580 magic damage over 15 seconds. Additionally, apply 1 stack of Toxin to 2 nearby enemies, prioritizing unpoisoned enemies. \n\nEnemies are Captivated for 3 seconds upon Toxin application, increased to 6 seconds if their star level is less than Renata's.\n\nCaptivated enemies grant bonuses to Classical champions.",
       "full_mana": "0/45",
       "source_missing_values": false,
       "recommended_items": [
         "DA_HextechGunblade",
-        "DA_ArchangelsStaff",
-        "DA_SpearOfShojin",
         "DA_BlueBuff",
-        "DA_VoidStaff"
+        "DA_VoidStaff",
+        "DA_SpearOfShojin",
+        "DA_ArchangelsStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/RenataGlasc19?set=TFTSet19",
@@ -727,11 +728,11 @@
       "full_mana": "60/110",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_HandOfJustice",
+        "DA_InfinityEdge",
+        "DA_GiantSlayer",
         "DA_SteraksGage",
-        "DA_TitansResolve",
-        "DA_Bloodthirster",
-        "DA_ThiefsGloves",
-        "DA_HandOfJustice"
+        "DA_GuinsoosRageblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Renekton19?set=TFTSet19",
@@ -751,11 +752,11 @@
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_LastWhisper",
-        "DA_ThiefsGloves",
-        "DA_RedBuff",
-        "DA_Morellonomicon",
-        "DA_VoidStaff"
+        "DA_HandOfJustice",
+        "DA_Quicksilver",
+        "DA_SpearOfShojin",
+        "DA_GuinsoosRageblade",
+        "DA_StrikersFlail"
       ],
       "full_unlock": [
         "2 items on a Classical, Renegade, or Trickshot champion."
@@ -780,8 +781,8 @@
         "DA_VoidStaff",
         "DA_Morellonomicon",
         "DA_SpearOfShojin",
-        "DA_JeweledGauntlet",
-        "DA_RabadonsDeathcap"
+        "DA_RabadonsDeathcap",
+        "DA_JeweledGauntlet"
       ],
       "full_unlock": [
         "Reroll 4 times before Stage 2 Carousel."
@@ -803,11 +804,11 @@
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
+        "DA_GuinsoosRageblade",
+        "DA_KrakensFury",
         "DA_Deathblade",
-        "DA_LastWhisper",
-        "DA_GiantSlayer",
-        "DA_InfinityEdge"
+        "DA_StrikersFlail",
+        "DA_RedBuff"
       ],
       "full_unlock": [
         "Get 5 kills with Hyperpop active."
@@ -829,11 +830,11 @@
       "full_mana": "60/120",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_TitansResolve",
+        "DA_Crownguard",
         "DA_GargoyleStoneplate",
         "DA_SpiritVisage",
-        "DA_WarmogsArmor",
-        "DA_Crownguard",
-        "DA_SteadfastHeart"
+        "DA_WarmogsArmor"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Amumu19?set=TFTSet19",
@@ -853,11 +854,11 @@
       "full_mana": "20/80",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
+        "DA_AdaptiveHelm",
         "DA_Morellonomicon",
         "DA_RedBuff",
-        "DA_VoidStaff",
-        "DA_LastWhisper"
+        "DA_ArchangelsStaff",
+        "DA_BlueBuff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Bard19?set=TFTSet19",
@@ -877,11 +878,11 @@
       "full_mana": "75/135",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_SunfireCape",
-        "DA_WarmogsArmor",
+        "DA_Evenshroud",
+        "DA_IonicSpark",
         "DA_SpiritVisage",
-        "DA_ThiefsGloves",
-        "DA_ProtectorsVow"
+        "DA_BrambleVest",
+        "DA_WarmogsArmor"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Braum19?set=TFTSet19",
@@ -902,10 +903,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_TitansResolve",
+        "DA_LastWhisper",
+        "DA_RedBuff",
         "DA_SteraksGage",
-        "DA_Bloodthirster",
-        "DA_ThiefsGloves",
-        "DA_InfinityEdge"
+        "DA_HandOfJustice"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Briar19?set=TFTSet19",
@@ -925,11 +926,11 @@
       "full_mana": "0/60",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_LastWhisper",
         "DA_Deathblade",
-        "DA_SpearOfShojin",
-        "DA_InfinityEdge",
-        "DA_StrikersFlail"
+        "DA_BlueBuff",
+        "DA_StrikersFlail",
+        "DA_SteraksGage",
+        "DA_HextechGunblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Draven19?set=TFTSet19",
@@ -949,11 +950,11 @@
       "full_mana": "30/120",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_Crownguard",
-        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage",
         "DA_AdaptiveHelm",
-        "DA_WarmogsArmor",
-        "DA_SpiritVisage"
+        "DA_GargoyleStoneplate",
+        "DA_Evenshroud",
+        "DA_Crownguard"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Ekko19?set=TFTSet19",
@@ -973,11 +974,11 @@
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_JeweledGauntlet",
         "DA_HandOfJustice",
         "DA_RabadonsDeathcap",
-        "DA_GiantSlayer"
+        "DA_SpearOfShojin",
+        "DA_JeweledGauntlet",
+        "DA_StrikersFlail"
       ],
       "full_unlock": [
         "3 unique K/DA or Renegade champions."
@@ -993,17 +994,17 @@
       "mana": "50/120",
       "description": "Gain a shield for a duration. Fire wind at the enemy who dealt the most damage this fight, dealing magic damage and stunning them for a duration.",
       "description_zh": null,
-      "unlock": "Have the required number of Bodyguard, Juggernaut, or Frontman traits active.\nLevel 7",
+      "unlock": null,
       "unlock_zh": null,
       "full_description": "Gain 410/460/660 Shield for 4 seconds. Stun for 1 second and deal 120/180/300 magic damage to the enemy that's dealt the most damage this combat.",
       "full_mana": "50/120",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SunfireCape",
-        "DA_Evenshroud",
         "DA_IonicSpark",
-        "DA_Crownguard"
+        "DA_ProtectorsVow",
+        "DA_EdgeOfNight",
+        "DA_ArchangelsStaff",
+        "DA_SteadfastHeart"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Galio19?set=TFTSet19",
@@ -1023,11 +1024,11 @@
       "full_mana": "70/140",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SunfireCape",
-        "DA_Evenshroud",
-        "DA_SpiritVisage",
-        "DA_ProtectorsVow"
+        "DA_ProtectorsVow",
+        "DA_BrambleVest",
+        "DA_SteraksGage",
+        "DA_IonicSpark",
+        "DA_SunfireCape"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/KSante19?set=TFTSet19",
@@ -1047,11 +1048,11 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_RedBuff",
         "DA_KrakensFury",
+        "DA_GuinsoosRageblade",
         "DA_LastWhisper",
-        "DA_Deathblade",
-        "DA_GiantSlayer"
+        "DA_EdgeOfNight",
+        "DA_HextechGunblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Kaisa19?set=TFTSet19",
@@ -1071,11 +1072,11 @@
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_JeweledGauntlet",
         "DA_StrikersFlail",
         "DA_RabadonsDeathcap",
-        "DA_HextechGunblade",
-        "DA_GiantSlayer"
+        "DA_JeweledGauntlet",
+        "DA_GiantSlayer",
+        "DA_EdgeOfNight"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Malzahar19?set=TFTSet19",
@@ -1095,10 +1096,10 @@
       "full_mana": "0/20",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_LastWhisper",
         "DA_Deathblade",
-        "DA_SpearOfShojin",
-        "DA_RedBuff",
+        "DA_LastWhisper",
+        "DA_BlueBuff",
+        "DA_Morellonomicon",
         "DA_InfinityEdge"
       ],
       "full_unlock": [],
@@ -1119,11 +1120,11 @@
       "full_mana": "70/120",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SunfireCape",
         "DA_IonicSpark",
+        "DA_SteadfastHeart",
         "DA_ProtectorsVow",
-        "DA_Crownguard"
+        "DA_BrambleVest",
+        "DA_Morellonomicon"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Swain19?set=TFTSet19",
@@ -1137,15 +1138,15 @@
       "mana": "0/30",
       "description": "Spike a volleyball at the target, dealing magic damage. It bounces to the enemy behind them with the fewest items, dealing magic damage.",
       "description_zh": null,
-      "unlock": "Field the required number of unique star levels of Beach Pop or Choreographer.",
+      "unlock": null,
       "unlock_zh": null,
       "full_description": "Spike a volleyball at target, dealing 350/525/850 magic damage. It bounces to an enemy behind them with the least items, dealing 110/165/265 magic damage.",
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_VoidStaff",
-        "DA_Morellonomicon",
-        "DA_ThiefsGloves",
+        "DA_StrikersFlail",
+        "DA_GiantSlayer",
+        "DA_AdaptiveHelm",
         "DA_HextechGunblade",
         "DA_RedBuff"
       ],
@@ -1167,11 +1168,11 @@
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
         "DA_Evenshroud",
-        "DA_SunfireCape",
+        "DA_BrambleVest",
         "DA_IonicSpark",
-        "DA_SpiritVisage"
+        "DA_AdaptiveHelm",
+        "DA_NashorsTooth"
       ],
       "full_unlock": [
         "2-star Annie holding 1 item."
@@ -1193,11 +1194,11 @@
       "full_mana": "0/40",
       "source_missing_values": true,
       "recommended_items": [
-        "DA_InfinityEdge",
         "DA_HandOfJustice",
+        "DA_InfinityEdge",
         "DA_EdgeOfNight",
-        "DA_ThiefsGloves",
-        "DA_TitansResolve"
+        "DA_LastWhisper",
+        "DA_SteraksGage"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Viego19?set=TFTSet19",
@@ -1217,9 +1218,9 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_VoidStaff",
-        "DA_SpearOfShojin",
         "DA_JeweledGauntlet",
+        "DA_SpearOfShojin",
+        "DA_NashorsTooth",
         "DA_RabadonsDeathcap",
         "DA_StrikersFlail"
       ],
@@ -1241,11 +1242,11 @@
       "full_mana": "70/155",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_IonicSpark",
-        "DA_SteadfastHeart",
         "DA_ProtectorsVow",
-        "DA_DragonsClaw"
+        "DA_AdaptiveHelm",
+        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage",
+        "DA_GiantSlayer"
       ],
       "full_unlock": [
         "Level 7",
@@ -1268,11 +1269,11 @@
       "full_mana": "20/65",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_AdaptiveHelm",
         "DA_RedBuff",
         "DA_Morellonomicon",
-        "DA_AdaptiveHelm",
-        "DA_VoidStaff",
-        "DA_GiantSlayer"
+        "DA_HextechGunblade",
+        "DA_VoidStaff"
       ],
       "full_unlock": [
         "Level 7",
@@ -1295,11 +1296,11 @@
       "full_mana": "0/60",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_Morellonomicon",
+        "DA_StrikersFlail",
+        "DA_RedBuff",
+        "DA_SpearOfShojin",
         "DA_VoidStaff",
-        "DA_BlueBuff",
-        "DA_ThiefsGloves",
-        "DA_RedBuff"
+        "DA_ArchangelsStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Aurora19?set=TFTSet19",
@@ -1319,11 +1320,11 @@
       "full_mana": "30/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SunfireCape",
-        "DA_IonicSpark",
+        "DA_SteraksGage",
         "DA_ProtectorsVow",
-        "DA_SteadfastHeart"
+        "DA_WarmogsArmor",
+        "DA_GargoyleStoneplate",
+        "DA_Crownguard"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Garen19?set=TFTSet19",
@@ -1343,11 +1344,11 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_LastWhisper",
         "DA_Deathblade",
         "DA_SteraksGage",
-        "DA_ThiefsGloves",
-        "DA_GiantSlayer"
+        "DA_EdgeOfNight",
+        "DA_StrikersFlail",
+        "DA_NashorsTooth"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Graves19?set=TFTSet19",
@@ -1367,11 +1368,11 @@
       "full_mana": "4/4",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_LastWhisper",
         "DA_StrikersFlail",
-        "DA_Deathblade",
         "DA_InfinityEdge",
-        "DA_GiantSlayer"
+        "DA_LastWhisper",
+        "DA_Deathblade",
+        "DA_GuinsoosRageblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Jhin19?set=TFTSet19",
@@ -1392,10 +1393,10 @@
       "source_missing_values": true,
       "recommended_items": [
         "DA_GuinsoosRageblade",
-        "DA_InfinityEdge",
         "DA_KrakensFury",
-        "DA_LastWhisper",
-        "DA_Deathblade"
+        "DA_StrikersFlail",
+        "DA_InfinityEdge",
+        "DA_LastWhisper"
       ],
       "full_unlock": [
         "Level 7",
@@ -1418,11 +1419,11 @@
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_StrikersFlail",
-        "DA_JeweledGauntlet",
-        "DA_RedBuff",
-        "DA_VoidStaff",
-        "DA_GiantSlayer"
+        "DA_GiantSlayer",
+        "DA_RabadonsDeathcap",
+        "DA_GuinsoosRageblade",
+        "DA_HextechGunblade",
+        "DA_EdgeOfNight"
       ],
       "full_unlock": [
         "Level 7",
@@ -1445,11 +1446,11 @@
       "full_mana": "60/115",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
+        "DA_ProtectorsVow",
+        "DA_Crownguard",
         "DA_IonicSpark",
-        "DA_SunfireCape",
         "DA_WarmogsArmor",
-        "DA_ProtectorsVow"
+        "DA_SpiritVisage"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Leona19?set=TFTSet19",
@@ -1469,11 +1470,11 @@
       "full_mana": "0/25",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_RabadonsDeathcap",
         "DA_EdgeOfNight",
-        "DA_IonicSpark",
-        "DA_HandOfJustice"
+        "DA_Crownguard",
+        "DA_Quicksilver",
+        "DA_ProtectorsVow",
+        "DA_JeweledGauntlet"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Locke19?set=TFTSet19",
@@ -1495,9 +1496,9 @@
       "recommended_items": [
         "DA_Morellonomicon",
         "DA_VoidStaff",
-        "DA_ThiefsGloves",
+        "DA_SpearOfShojin",
         "DA_RedBuff",
-        "DA_ArchangelsStaff"
+        "DA_AdaptiveHelm"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Mel19?set=TFTSet19",
@@ -1519,9 +1520,9 @@
       "recommended_items": [
         "DA_GargoyleStoneplate",
         "DA_SpiritVisage",
+        "DA_Crownguard",
         "DA_WarmogsArmor",
-        "DA_ThiefsGloves",
-        "DA_ProtectorsVow"
+        "DA_Evenshroud"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Shyvana19?set=TFTSet19",
@@ -1541,11 +1542,11 @@
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ProtectorsVow",
+        "DA_GargoyleStoneplate",
         "DA_Crownguard",
         "DA_SpiritVisage",
-        "DA_GargoyleStoneplate",
-        "DA_WarmogsArmor"
+        "DA_WarmogsArmor",
+        "DA_DragonsClaw"
       ],
       "full_unlock": [
         "Enemies spend 275 seconds Captivated by Classical."
@@ -1567,11 +1568,11 @@
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_KrakensFury",
-        "DA_LastWhisper",
         "DA_GuinsoosRageblade",
         "DA_GiantSlayer",
-        "DA_Deathblade"
+        "DA_Deathblade",
+        "DA_LastWhisper",
+        "DA_KrakensFury"
       ],
       "full_unlock": [
         "Level 7",
@@ -1594,11 +1595,11 @@
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ProtectorsVow",
-        "DA_SpiritVisage",
-        "DA_GargoyleStoneplate",
-        "DA_WarmogsArmor",
-        "DA_Crownguard"
+        "DA_BrambleVest",
+        "DA_SteraksGage",
+        "DA_Crownguard",
+        "DA_BlueBuff",
+        "DA_GuinsoosRageblade"
       ],
       "full_unlock": [
         "Allies deal 25000 damage while fielding Xayah."
@@ -1620,9 +1621,9 @@
       "full_mana": "0/60",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_GiantSlayer",
+        "DA_InfinityEdge",
         "DA_Deathblade",
-        "DA_ThiefsGloves",
+        "DA_SpearOfShojin",
         "DA_StrikersFlail",
         "DA_LastWhisper"
       ],
@@ -1644,11 +1645,11 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SteraksGage",
-        "DA_EdgeOfNight",
-        "DA_InfinityEdge",
-        "DA_Deathblade"
+        "DA_RedBuff",
+        "DA_LastWhisper",
+        "DA_HextechGunblade",
+        "DA_KrakensFury",
+        "DA_BlueBuff"
       ],
       "full_unlock": [
         "Level 7",
@@ -1671,11 +1672,11 @@
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SteraksGage",
-        "DA_EdgeOfNight",
-        "DA_HandOfJustice",
-        "DA_Quicksilver"
+        "DA_VoidStaff",
+        "DA_Morellonomicon",
+        "DA_JeweledGauntlet",
+        "DA_Evenshroud",
+        "DA_StrikersFlail"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yone19?set=TFTSet19",
@@ -1695,11 +1696,11 @@
       "full_mana": "50/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_SunfireCape",
-        "DA_SpiritVisage",
-        "DA_GargoyleStoneplate",
         "DA_WarmogsArmor",
-        "DA_Evenshroud"
+        "DA_Evenshroud",
+        "DA_Crownguard",
+        "DA_ProtectorsVow",
+        "DA_GargoyleStoneplate"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yorick19?set=TFTSet19",
@@ -1719,11 +1720,11 @@
       "full_mana": "0/20",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_ArchangelsStaff",
         "DA_VoidStaff",
+        "DA_SpearOfShojin",
         "DA_Morellonomicon",
-        "DA_RedBuff",
-        "DA_ThiefsGloves",
-        "DA_GiantSlayer"
+        "DA_RabadonsDeathcap"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yuumi19?set=TFTSet19",
@@ -1743,11 +1744,11 @@
       "full_mana": "60/110",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_Crownguard",
-        "DA_SunfireCape",
-        "DA_ProtectorsVow",
         "DA_GargoyleStoneplate",
-        "DA_SpiritVisage"
+        "DA_Evenshroud",
+        "DA_SpiritVisage",
+        "DA_WarmogsArmor",
+        "DA_ProtectorsVow"
       ],
       "full_unlock": [
         "Level 7",
@@ -1770,11 +1771,11 @@
       "full_mana": "0/45",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_RedBuff",
         "DA_SteraksGage",
+        "DA_EdgeOfNight",
+        "DA_BlueBuff",
         "DA_Deathblade",
-        "DA_EdgeOfNight"
+        "DA_StrikersFlail"
       ],
       "full_unlock": [
         "12 unique star levels of K/DA without True Damage Akali unlocked."
@@ -1796,11 +1797,11 @@
       "full_mana": "0/50",
       "source_missing_values": true,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_HandOfJustice",
-        "DA_JeweledGauntlet",
-        "DA_EdgeOfNight",
-        "DA_HextechGunblade"
+        "DA_GiantSlayer",
+        "DA_TitansResolve",
+        "DA_InfinityEdge",
+        "DA_HextechGunblade",
+        "DA_LastWhisper"
       ],
       "full_unlock": [
         "Earn 320 True Damage Bling without K/DA Akali unlocked."
@@ -1822,11 +1823,11 @@
       "full_mana": "40/180",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_KrakensFury",
-        "DA_GuinsoosRageblade",
-        "DA_RedBuff",
         "DA_LastWhisper",
-        "DA_GiantSlayer"
+        "DA_NashorsTooth",
+        "DA_RedBuff",
+        "DA_TitansResolve",
+        "DA_Morellonomicon"
       ],
       "full_unlock": [
         "2-star Alune or Yone."
@@ -1848,11 +1849,11 @@
       "full_mana": "20/80",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
         "DA_WarmogsArmor",
-        "DA_SpiritVisage",
         "DA_GargoyleStoneplate",
-        "DA_SunfireCape"
+        "DA_Crownguard",
+        "DA_SpiritVisage",
+        "DA_SteadfastHeart"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/DrMundo19?set=TFTSet19",
@@ -1873,10 +1874,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_JeweledGauntlet",
-        "DA_ThiefsGloves",
-        "DA_RabadonsDeathcap",
+        "DA_BlueBuff",
+        "DA_HextechGunblade",
         "DA_VoidStaff",
-        "DA_HandOfJustice"
+        "DA_Evenshroud"
       ],
       "full_unlock": [
         "Ionic Spark fans cheer 250 times."
@@ -1898,11 +1899,11 @@
       "full_mana": "0/45",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_RedBuff",
+        "DA_BlueBuff",
+        "DA_SpearOfShojin",
         "DA_AdaptiveHelm",
-        "DA_Morellonomicon",
-        "DA_VoidStaff",
-        "DA_BlueBuff"
+        "DA_RedBuff",
+        "DA_Morellonomicon"
       ],
       "full_unlock": [
         "Earn 25 interest while fielding Xayah."
@@ -1924,11 +1925,11 @@
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
         "DA_SteraksGage",
-        "DA_Bloodthirster",
         "DA_EdgeOfNight",
-        "DA_HandOfJustice"
+        "DA_Morellonomicon",
+        "DA_InfinityEdge",
+        "DA_TitansResolve"
       ],
       "full_unlock": [
         "Deal 40 player damage while fielding Xayah."
@@ -1950,11 +1951,11 @@
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
         "DA_RedBuff",
         "DA_LastWhisper",
+        "DA_SpearOfShojin",
         "DA_Deathblade",
-        "DA_GiantSlayer"
+        "DA_InfinityEdge"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/MissFortune19?set=TFTSet19",
@@ -1974,11 +1975,11 @@
       "full_mana": "0/60",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_GuinsoosRageblade",
         "DA_EdgeOfNight",
-        "DA_Quicksilver",
+        "DA_GiantSlayer",
+        "DA_GuinsoosRageblade",
         "DA_JeweledGauntlet",
-        "DA_Bloodthirster"
+        "DA_Quicksilver"
       ],
       "full_unlock": [
         "9 unique star levels of Pentakill."
@@ -2000,11 +2001,11 @@
       "full_mana": "20/45",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_VoidStaff",
         "DA_RabadonsDeathcap",
-        "DA_GiantSlayer",
-        "DA_HextechGunblade"
+        "DA_HandOfJustice",
+        "DA_JeweledGauntlet",
+        "DA_HextechGunblade",
+        "DA_ArchangelsStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Nidalee19?set=TFTSet19",
@@ -2024,11 +2025,11 @@
       "full_mana": "20/75",
       "source_missing_values": true,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SunfireCape",
+        "DA_Morellonomicon",
         "DA_IonicSpark",
         "DA_AdaptiveHelm",
-        "DA_Morellonomicon"
+        "DA_JeweledGauntlet",
+        "DA_VoidStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Nunu19?set=TFTSet19",
@@ -2048,11 +2049,11 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
         "DA_SteraksGage",
-        "DA_EdgeOfNight",
+        "DA_StrikersFlail",
+        "DA_Bloodthirster",
         "DA_HandOfJustice",
-        "DA_Deathblade"
+        "DA_EdgeOfNight"
       ],
       "full_unlock": [
         "Level 7",
@@ -2075,11 +2076,11 @@
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
+        "DA_GargoyleStoneplate",
         "DA_ProtectorsVow",
-        "DA_Crownguard",
-        "DA_SunfireCape",
-        "DA_Evenshroud"
+        "DA_Evenshroud",
+        "DA_SpiritVisage",
+        "DA_Crownguard"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Rell19?set=TFTSet19",
@@ -2099,11 +2100,11 @@
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_RabadonsDeathcap",
-        "DA_Morellonomicon",
-        "DA_ArchangelsStaff",
+        "DA_VoidStaff",
         "DA_JeweledGauntlet",
-        "DA_VoidStaff"
+        "DA_SpearOfShojin",
+        "DA_Morellonomicon",
+        "DA_AdaptiveHelm"
       ],
       "full_unlock": [
         "A champion of each cost starts in a Beach Pop hex."
@@ -2126,10 +2127,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_JeweledGauntlet",
-        "DA_VoidStaff",
-        "DA_SpearOfShojin",
+        "DA_BlueBuff",
         "DA_RabadonsDeathcap",
-        "DA_ArchangelsStaff"
+        "DA_StrikersFlail",
+        "DA_AdaptiveHelm"
       ],
       "full_unlock": [
         "Collect 900 Hyperpop Hype."
@@ -2151,11 +2152,11 @@
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_GuinsoosRageblade",
         "DA_VoidStaff",
-        "DA_ThiefsGloves",
         "DA_GiantSlayer",
-        "DA_HextechGunblade",
-        "DA_RabadonsDeathcap"
+        "DA_ArchangelsStaff",
+        "DA_HextechGunblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/TwistedFate19?set=TFTSet19",
@@ -2175,11 +2176,11 @@
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_SteraksGage",
         "DA_TitansResolve",
+        "DA_SteraksGage",
         "DA_Bloodthirster",
-        "DA_HandOfJustice"
+        "DA_GiantSlayer",
+        "DA_EdgeOfNight"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Vi19?set=TFTSet19",
@@ -2199,11 +2200,11 @@
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_AdaptiveHelm",
-        "DA_Morellonomicon",
+        "DA_SpearOfShojin",
+        "DA_RabadonsDeathcap",
         "DA_BlueBuff",
-        "DA_SpearOfShojin"
+        "DA_RedBuff",
+        "DA_JeweledGauntlet"
       ],
       "full_unlock": [
         "Level 8",
@@ -2226,11 +2227,11 @@
       "full_mana": "0/150",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_RedBuff",
+        "DA_InfinityEdge",
         "DA_SpearOfShojin",
-        "DA_GiantSlayer",
-        "DA_StrikersFlail"
+        "DA_BlueBuff",
+        "DA_StrikersFlail",
+        "DA_LastWhisper"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Zeri19?set=TFTSet19",
@@ -2250,11 +2251,11 @@
       "full_mana": "80/120",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_InfinityEdge",
-        "DA_HandOfJustice",
-        "DA_SteraksGage",
-        "DA_Deathblade",
-        "DA_RedBuff"
+        "DA_GuinsoosRageblade",
+        "DA_BlueBuff",
+        "DA_GiantSlayer",
+        "DA_JeweledGauntlet",
+        "DA_Deathblade"
       ],
       "full_unlock": [
         "Collect all 5 members of Baron's ensemble.",
@@ -2278,11 +2279,11 @@
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ThiefsGloves",
-        "DA_JeweledGauntlet",
+        "DA_EdgeOfNight",
         "DA_AdaptiveHelm",
-        "DA_ProtectorsVow",
-        "DA_HandOfJustice"
+        "DA_JeweledGauntlet",
+        "DA_IonicSpark",
+        "DA_Morellonomicon"
       ],
       "full_unlock": [
         "Win 4 combats in a row at Level 8+",
@@ -2307,9 +2308,9 @@
       "source_missing_values": true,
       "recommended_items": [
         "DA_SteraksGage",
-        "DA_ThiefsGloves",
+        "DA_Bloodthirster",
+        "DA_GiantSlayer",
         "DA_EdgeOfNight",
-        "DA_Deathblade",
         "DA_TitansResolve"
       ],
       "full_unlock": [
@@ -2334,11 +2335,11 @@
       "full_mana": "0/220",
       "source_missing_values": true,
       "recommended_items": [
-        "DA_AdaptiveHelm",
-        "DA_BlueBuff",
-        "DA_VoidStaff",
         "DA_ArchangelsStaff",
-        "DA_Morellonomicon"
+        "DA_VoidStaff",
+        "DA_GuinsoosRageblade",
+        "DA_Morellonomicon",
+        "DA_RabadonsDeathcap"
       ],
       "full_unlock": [
         "Level 10",
@@ -2360,10 +2361,10 @@
   },
   "recommendations": {
     "source": "https://www.metatft.com/units",
-    "mode": "PBE",
+    "mode": "Ranked",
     "patch": "19.1",
     "set": "TFTSet19",
-    "snapshot_date": "2026-11-21",
+    "snapshot_date": "2026-12-03",
     "window": "Last 3 Days"
   },
   "localization": {
