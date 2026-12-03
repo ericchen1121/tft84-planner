@@ -23,7 +23,8 @@ function infoUnlockBlock(u){
  if(hasInfoUnlock(u)){const list=el('ul');for(const line of infoUnlockLines(u))list.append(el('li','',line));block.append(list);}return block;
 }
 function recommendedEquipment(u){
- const box=el('div','recommended-equipment'),heading=el('div','equipment-heading');heading.append(el('strong','',t('Recommended items')),el('small','','PBE / 19.1'));box.append(heading);
+ const {mode,patch}=INFO.recommendations;
+ const box=el('div','recommended-equipment'),heading=el('div','equipment-heading');heading.append(el('strong','',t('Recommended items')),el('small','',`${t(mode)} / ${patch}`));box.append(heading);
  const row=el('div','equipment-slots');row.setAttribute('aria-label',t('Recommended items'));
  const recommended=INFO.units[u.id]?.recommended_items||[];
  for(let slot=0;slot<5;slot++){
@@ -31,7 +32,7 @@ function recommendedEquipment(u){
   if(item){const label=getLanguage()==='zh-Hant'?(item.name_zh||item.name):item.name;circle.title=label;const img=new Image();img.src=item.image;img.alt=label;img.loading='lazy';img.addEventListener('error',()=>{img.remove();circle.classList.add('empty');circle.textContent='◇';});circle.append(img);}else{circle.textContent='◇';circle.title=t('Recommendation slot {n} · Not set',{n:slot+1});}
   row.append(circle);
  }
- box.append(row);if(!recommended.length)box.append(el('small','equipment-pending',t('No PBE item data available')));return box;
+ box.append(row);if(!recommended.length)box.append(el('small','equipment-pending',t('No item recommendation data available')));return box;
 }
 function roleLabel(u){const role=u.role.replace('DA_Role_','').replace(/_(?:Manaless|Ammo|Time)$/,'');const labels={MagicTank:['Magic tank','魔法坦克'],AttackTank:['Attack tank','物理坦克'],MagicCaster:['Magic caster','魔法法師'],AttackCaster:['Attack caster','物理法師'],MagicFighter:['Magic fighter','魔法鬥士'],AttackFighter:['Attack fighter','物理鬥士'],MagicAssassin:['Magic assassin','魔法刺客'],AttackAssassin:['Attack assassin','物理刺客'],AttackMarksman:['Attack marksman','物理射手'],MagicMarksman:['Magic marksman','魔法射手'],AttackSpecialist:['Attack specialist','物理專家'],MagicSpecialist:['Magic specialist','魔法專家'],HybridSpecialist:['Hybrid specialist','混合專家']};return labels[role]?.[getLanguage()==='zh-Hant'?1:0]||role.replace(/_/g,' ');}
 function infoUnits(){

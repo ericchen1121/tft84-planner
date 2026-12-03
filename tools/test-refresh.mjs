@@ -8,7 +8,12 @@ const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'
 const info=read('dist/info.json'),data=read('dist/units.json'),snapshot=read('dist/item-recommendations.json'),audit=read('dist/team-code-audit.json'),codes=read('dist/team-codes.json');
 assert.equal(snapshot.snapshot_date,info.recommendations.snapshot_date);
 for(const source of Object.values(snapshot.units)){
- for(const url of Object.values(source.request_urls)){const q=new URL(url).searchParams;assert.equal(q.get('queue'),'pbe');assert.equal(q.get('patch'),'19.1');assert.equal(q.get('days'),'3');assert.equal(q.get('unit'),source.apiName);}
+ for(const [endpoint,url] of Object.entries(source.request_urls)){
+  const q=new URL(url).searchParams;
+  assert.equal(q.get('queue'),'1100');assert.equal(q.get('patch'),'19.1');assert.equal(q.get('days'),'3');assert.equal(q.get('unit'),source.apiName);
+  assert.equal(q.get('rank'),'CHALLENGER,DIAMOND,EMERALD,GRANDMASTER,MASTER,PLATINUM');
+  if(endpoint==='unit_detail_items'){assert.equal(q.get('artifact_count'),'0');assert.equal(q.get('num_items'),'3');}
+ }
  assert(source.top_items.every((x,i,a)=>x.count>0&&Number.isFinite(x.score)&&(!i||a[i-1].score>=x.score)));
 }
 // Explicit identity regressions for the two previously empty recommendation panels.

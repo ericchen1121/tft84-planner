@@ -218,7 +218,13 @@ assert.equal(helpers.infoUnits().length,94);infoControls.get('info-query').value
 infoControls.get('info-query').value='';infoControls.get('info-cost').value='4';infoControls.get('info-trait').value='K|DA';const subset=helpers.infoUnits();assert(subset.length);assert(subset.every(u=>u.cost===4&&u.traits.includes('K|DA')));
 infoControls.get('info-cost').value='';infoControls.get('info-trait').value='';
 infoControls.get('info-unlock').value='locked';assert.deepEqual(Array.from(helpers.infoUnits(),u=>u.id).sort(),data.units.filter(u=>u.unlock).map(u=>u.id).sort());
-for(const id of ['u26','u28','u40','u46']){const u=data.units.find(u=>u.id===id);assert(helpers.hasInfoUnlock(u));assert(helpers.infoUnlockLines(u).length);}
+assert.equal(data.units.filter(u=>u.unlock).length,32);
+for(const id of ['u26','u28','u40','u46']){
+ const u=data.units.find(u=>u.id===id);
+ assert.equal(u.unlock,false);
+ assert.equal(helpers.hasInfoUnlock(u),false);
+ assert.equal(helpers.infoUnlockLines(u).length,0);
+}
 assert.match(info.units.u92.unlock_zh,/9項/);
 assert.match(info.units.u93.unlock_zh,/20次/);
 infoControls.get('info-unlock').value='';const all=helpers.infoUnits();assert(all.every((u,i)=>!i||all[i-1].cost>=u.cost));
