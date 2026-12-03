@@ -1,6 +1,6 @@
 {
   "name": "eightfold-tft-planner",
-  "version": "1.0.43",
+  "version": "1.0.44",
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",
@@ -15,7 +15,8 @@
     "dev": "node tools/serve.mjs",
     "refresh:pbe": "node tools/fetch-metatft-snapshot.mjs && node tools/update-recommendations.mjs && node tools/update-localization.mjs && node tools/build.mjs",
     "refresh:augments": "node tools/update-augments.mjs && node tools/build.mjs",
-    "refresh:equipment": "node tools/update-equipment.mjs && node tools/build.mjs"
+    "refresh:equipment": "node tools/update-equipment.mjs && node tools/build.mjs",
+    "refresh:recommendations": "node tools/fetch-ranked-recommendations.mjs && node tools/update-recommendations.mjs && node tools/build.mjs"
   },
   "engines": {
     "node": ">=22.12"
