@@ -14,8 +14,12 @@ assert.deepEqual(values('造成80/120/180魔法傷害、1%燃燒和重創，持�
 assert.deepEqual(values('At 70% Health, gain 300 max Health and 150% Attack Speed.'),[['70%','hp'],['300','hp'],['150%','']]);
 assert.deepEqual(values('生命降至30%時，獲得300最大生命和100%物攻。'),[['30%','hp'],['300','hp'],['100%','ad']]);
 assert.deepEqual(values('獲得1玩家生命。'),[['1','hp']]);
-assert.deepEqual(values('普攻造成55/82/123物理傷害。','u67'),[['55/82/123','ad-ap']]);
+assert.deepEqual(values('普攻造成58/87/130.5物理傷害。','u67'),[['58/87/130.5','ad-ap']]);
 const info=JSON.parse(fs.readFileSync(new URL('../dist/info.json',import.meta.url),'utf8'));
+for(const field of ['full_description','full_description_zh']){
+ const yone=values(info.units.u67[field],'u67');
+ assert.deepEqual(yone.filter(([number])=>['42/63/350','200/300/1500'].includes(number)),[['42/63/350','ad-ap'],['200/300/1500','ad-ap']]);
+}
 const counts={};
 for(const [id,u]of Object.entries(info.units)){
  const segments=numericSegments(u.full_description,id);

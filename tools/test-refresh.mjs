@@ -10,7 +10,7 @@ assert.equal(snapshot.snapshot_date,info.recommendations.snapshot_date);
 for(const source of Object.values(snapshot.units)){
  for(const [endpoint,url] of Object.entries(source.request_urls)){
   const q=new URL(url).searchParams;
-  assert.equal(q.get('queue'),'1100');assert.equal(q.get('patch'),'19.1');assert.equal(q.get('days'),'3');assert.equal(q.get('unit'),source.apiName);
+  assert.equal(q.get('queue'),'1100');assert.equal(q.get('patch'),snapshot.patch);assert.equal(q.get('days'),'3');assert.equal(q.get('unit'),source.apiName);
   assert.equal(q.get('rank'),'CHALLENGER,DIAMOND,EMERALD,GRANDMASTER,MASTER,PLATINUM');
   if(endpoint==='unit_detail_items'){assert.equal(q.get('artifact_count'),'0');assert.equal(q.get('num_items'),'3');}
  }

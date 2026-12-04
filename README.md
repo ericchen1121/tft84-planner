@@ -158,7 +158,7 @@ Required traits use a searchable checkbox list, sharing the same 28 allowed trai
 
 ## PBE data refresh — 2026-11-21
 
-Recommendations cover all 94 solver units using MetaTFT Ranked / 19.1 (Platinum+, last three days, exactly three equipped items and no artifacts). The five displayed alternatives come from the individual ranking of first-copy craftable items. A suitable startup item already in the top five can move up to the third slot. Exact unit identities, filters, ranks, and counts are recorded in `dist/item-recommendations.json`. Run `npm run refresh:recommendations` to fetch and rebuild.
+Recommendations cover all 94 solver units using MetaTFT Ranked / 19.1b (Platinum+, last three days, exactly three equipped items and no artifacts). The five displayed alternatives come from the individual ranking of first-copy craftable items. A suitable startup item already in the top five can move up to the third slot. Exact unit identities, filters, ranks, and counts are recorded in `dist/item-recommendations.json`. Run `npm run refresh:recommendations` to fetch and rebuild.
 
 The Taiwan PBE lookup adds eight champion translations and eighteen trait translations, and corrects Hyperpop to 超流行 and Gu Feng to 古風. Both Akali variants retain their suffixes. Still-untranslated source names retain their existing labels. Only display metadata changes; unit IDs, canonical trait keys, preset results, abilities and solver rules remain intact.
 
