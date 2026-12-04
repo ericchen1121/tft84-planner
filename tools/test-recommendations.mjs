@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {displayRecommendations} from './metatft-recommendations.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const info=read('dist/info.json'),data=read('dist/units.json'),items=read('dist/items.json'),snapshot=read('dist/item-recommendations.json');
-assert.equal(snapshot.mode,'Ranked');assert.equal(snapshot.patch,'19.1');assert.equal(snapshot.set,'TFTSet19');
+assert.equal(snapshot.mode,'Ranked');assert.equal(snapshot.patch,'19.1b');assert.equal(snapshot.set,'TFTSet19');
 assert.equal(info.recommendations.mode,snapshot.mode);
 assert.equal(Object.keys(snapshot.units).length,94);assert.equal(snapshot.craftable_items.length,36);
 const allowed=new Set(snapshot.craftable_items),catalog=new Set(items.items.map(x=>x.id));

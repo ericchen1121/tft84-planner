@@ -67,7 +67,7 @@ export const UI_ZH=Object.freeze({
   '10 population · Sona and Smeech required · At least 3 Collab':'10 人口 · 必須上場索娜與斯米奇 · 至少 3 合作',
   'Select this match’s Collab group first.':'請先選擇本局合作組合。',
   'Select this match’s Collab group and search.':'選擇本局合作組合後即可搜尋。',
-  'December 1 PBE notes':'12/01 PBE 更新',
+  '19.1b patch notes':'19.1b 更新公告',
   'Choose champions or start a lineup search.':'選擇棋子條件，或直接搜尋陣容。',
   'Smeech Solver':'斯米奇求解器',
   'Required champions':'必要出現奕子',

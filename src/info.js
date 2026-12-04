@@ -58,7 +58,7 @@ function renderInfo(){
   for(const [enTitle,enText,zhTitle,zhText] of update.entries){
    const item=el('li');item.append(el('strong','',zh?zhTitle:enTitle),document.createTextNode(' · '+(zh?zhText:enText)));rows.append(item);
   }
-  const link=el('a','',t('December 1 PBE notes'));link.href=update.source;link.target='_blank';link.rel='noopener noreferrer';
+  const link=el('a','',t('19.1b patch notes'));link.href=update.source;link.target='_blank';link.rel='noopener noreferrer';
   $('info-balance-body').replaceChildren(rows,link);
  }
  const units=infoUnits(),fragment=document.createDocumentFragment();
