@@ -162,7 +162,7 @@ Recommendations cover all 94 solver units using MetaTFT Ranked / 19.2 (Platinum+
 
 The Taiwan PBE lookup adds eight champion translations and eighteen trait translations, and corrects Hyperpop to 超流行 and Gu Feng to 古風. Both Akali variants retain their suffixes. Still-untranslated source names retain their existing labels. Only display metadata changes; unit IDs, canonical trait keys, preset results, abilities and solver rules remain intact.
 
-Team-code audit: all 91 mapped IDs still agree with the current lookup and the original eight-unit client sample remains exact. Graves, Nasus and Mordekaiser still share 449 in MetaTFT. The checked CommunityDragon PBE planner file contains sets 17 and 18, with no set-19 mapping. These three remain explicitly omitted with the existing red copy label and named warning. No guessed replacement IDs are introduced. See `dist/team-code-audit.json`.
+Team-code audit: all 94 units have unique MetaTFT Set 19.2 codes. Nasus (44a), Graves (449), and Mordekaiser (44b) are included in exports. The original client export still matches exactly. CommunityDragon’s live and PBE planner files expose Sets 17 and 18. See the lookup evidence in `dist/team-code-audit.json`.
 
 ## Augment library / 海克斯圖鑑
 
