@@ -24,7 +24,9 @@ function infoUnlockBlock(u){
 }
 function recommendedEquipment(u){
  const {mode,patch}=INFO.recommendations;
- const box=el('div','recommended-equipment'),heading=el('div','equipment-heading');heading.append(el('strong','',t('Recommended items')),el('small','',`${t(mode)} / ${patch}`));box.append(heading);
+ const {recommendation_patch,recommendation_date}=INFO.units[u.id]||{};
+ const sample=[`${t(mode)} / ${recommendation_patch||patch}`,recommendation_date].filter(Boolean).join(' · ');
+ const box=el('div','recommended-equipment'),heading=el('div','equipment-heading');heading.append(el('strong','',t('Recommended items')),el('small','',sample));box.append(heading);
  const row=el('div','equipment-slots');row.setAttribute('aria-label',t('Recommended items'));
  const recommended=INFO.units[u.id]?.recommended_items||[];
  for(let slot=0;slot<5;slot++){
@@ -58,7 +60,7 @@ function renderInfo(){
   for(const [enTitle,enText,zhTitle,zhText] of update.entries){
    const item=el('li');item.append(el('strong','',zh?zhTitle:enTitle),document.createTextNode(' · '+(zh?zhText:enText)));rows.append(item);
   }
-  const link=el('a','',t('19.1b patch notes'));link.href=update.source;link.target='_blank';link.rel='noopener noreferrer';
+  const link=el('a','',t('19.2 patch notes'));link.href=update.source;link.target='_blank';link.rel='noopener noreferrer';
   $('info-balance-body').replaceChildren(rows,link);
  }
  const units=infoUnits(),fragment=document.createDocumentFragment();

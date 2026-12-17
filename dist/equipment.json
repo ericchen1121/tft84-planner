@@ -1,22 +1,22 @@
 {
   "set": "TFTSet19",
-  "mode": "PBE",
-  "patch": "19.1",
-  "snapshot_date": "2026-12-01",
+  "mode": "MetaTFT",
+  "patch": "19.2",
+  "snapshot_date": "2026-12-17",
   "source": "https://www.metatft.com/items?set=TFTSet19",
   "metadata": {
     "set": "TFTSet19",
     "setName": "Set 19",
     "patch": "pbe",
-    "generated": "2026-12-01T09:41:07.660Z",
-    "coreHash": "d934355b694e30daca35ca6cd4e0d832949bbc4f",
-    "release": "rls-19.1.0.6056524.Set19.Shipping.pbe",
-    "manifest": "531D4B0E09D27E8A",
+    "generated": "2026-12-15T01:39:20.527Z",
+    "coreHash": "c2e389952cbba7f86a83405a1a2d803cc0973800",
+    "release": "rls-19.2.0.6144448.Set19.Shipping.pbe",
+    "manifest": "7A77970F3509BF77",
     "tooltips": "curvetable"
   },
   "lookups": [
-    "https://data.metatft.com/lookups/TFTSet19_pbe_en_us.json",
-    "https://data.metatft.com/lookups/TFTSet19_pbe_zh_tw.json"
+    "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
+    "https://data.metatft.com/lookups/TFTSet19_latest_zh_tw.json"
   ],
   "notes": "All source item entries are retained. Categories follow source item tags. Only explicit two-component compositions are recipes; radiant from/upgrade links are separate. Traditional Chinese falls back to English field by field. Dynamic and unconfirmed values are explicit.",
   "items": [
@@ -110,8 +110,8 @@
       "id": "DA_RanduinsOmen",
       "name": "Randuin's Omen",
       "name_zh": "蘭頓之兆",
-      "description": "Grant 33 Armor and Magic Resist to the holder and allies within 1 hex.",
-      "description_zh": "賦予裝備者以及1格內的友軍33雙防。",
+      "description": "Grant 40 Armor and Magic Resist to the holder and allies within 1 hex.",
+      "description_zh": "賦予裝備者以及1格內的友軍40雙防。",
       "category": "support",
       "recipe": [],
       "stats": [
@@ -142,7 +142,7 @@
           "AllyResists": [
             [
               1,
-              33
+              40
             ]
           ],
           "AllyHexes": [
@@ -174,7 +174,7 @@
           "AllyResists": [
             [
               1,
-              33
+              40
             ]
           ]
         }
@@ -320,8 +320,8 @@
       "id": "DA_AdaptiveHelm",
       "name": "Adaptive Helm",
       "name_zh": "適性神盔",
-      "description": "Gain an additional 15% Mana from all sources. The wearer gains an additional bonus based on their Role:\n\nTanks and Fighters: Gain [source values differ] Armor and Magic Resistance.\n\nOther Roles: Gain 10% Attack Damage and Ability Power.",
-      "description_zh": "從所有來源獲得額外15%魔力。裝備者根據自身定位獲得額外加成：\n\n坦克和鬥士：增加[source values differ]雙防。\n\n其他定位：增加10%雙攻。",
+      "description": "Gain an additional 15% Mana from all sources. The wearer gains an additional bonus based on their Role:\n\nTanks and Fighters: Gain 35 Armor and Magic Resistance.\n\nOther Roles: Gain 10% Attack Damage and Ability Power.",
+      "description_zh": "從所有來源獲得額外15%魔力。裝備者根據自身定位獲得額外加成：\n\n坦克和鬥士：增加35雙防。\n\n其他定位：增加10%雙攻。",
       "category": "normal",
       "recipe": [
         "DA_Component_TearOfTheGoddess",
@@ -345,9 +345,7 @@
       "upgrade": "DA_AdaptiveHelm_Radiant",
       "traits": [],
       "missing_values": [],
-      "conflicting_values": [
-        "ArmorForTanksAndFighters"
-      ],
+      "conflicting_values": [],
       "dynamic": false,
       "source_data": {
         "description": "Gain an additional <TFTCurveTable row=\"ManaMultiplierFromAllSources\" format=\"percent\"/> Mana from all sources. The wearer gains an additional bonus based on their Role:\r\n\r\nTanks and Fighters: Gain <TFTCurveTable row=\"ArmorForTanksAndFighters\"/> Armor and Magic Resistance.\r\n\r\nOther Roles: Gain <TFTCurveTable row=\"ADForOthers\" format=\"percent\"/> Attack Damage and Ability Power.",
@@ -373,7 +371,7 @@
           "ArmorForTanksAndFighters": [
             [
               1,
-              80
+              85
             ]
           ],
           "ADForOthers": [
@@ -411,7 +409,13 @@
           "ArmorForTanksandFighters": [
             [
               1,
-              30
+              35
+            ]
+          ],
+          "MRForTanksandFighters": [
+            [
+              1,
+              35
             ]
           ],
           "MagicResistBase": [
@@ -431,22 +435,17 @@
               1,
               3
             ]
-          ],
-          "MRForTanksandFighters": [
-            [
-              1,
-              30
-            ]
           ]
         }
-      }
+      },
+      "verified_by": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
       "id": "DA_AdaptiveHelm_Radiant",
       "name": "Radiant Adaptive Helm",
       "name_zh": "聖光適性神盔",
-      "description": "Gain an additional 30% Mana from all sources. The wearer gains an additional bonus based on their Role:\n\nTanks and Fighters: Gain 80 Armor and Magic Resistance.\n\nOther Roles: Gain 35% Attack Damage and Ability Power.",
-      "description_zh": "從所有來源獲得額外30%魔力。裝備者根據自身定位獲得額外加成：\n\n坦克和鬥士：增加80雙防。\n\n其他定位：增加35%雙攻。",
+      "description": "Gain an additional 30% Mana from all sources. The wearer gains an additional bonus based on their Role:\n\nTanks and Fighters: Gain 85 Armor and Magic Resistance.\n\nOther Roles: Gain 35% Attack Damage and Ability Power.",
+      "description_zh": "從所有來源獲得額外30%魔力。裝備者根據自身定位獲得額外加成：\n\n坦克和鬥士：增加85雙防。\n\n其他定位：增加35%雙攻。",
       "category": "radiant",
       "recipe": [],
       "stats": [
@@ -491,7 +490,7 @@
           "ArmorForTanksAndFighters": [
             [
               1,
-              80
+              85
             ]
           ],
           "ADForOthers": [
@@ -529,7 +528,13 @@
           "ArmorForTanksAndFighters": [
             [
               1,
-              80
+              85
+            ]
+          ],
+          "MRForTanksAndFighters": [
+            [
+              1,
+              85
             ]
           ],
           "MagicResistBase": [
@@ -548,12 +553,6 @@
             [
               1,
               6
-            ]
-          ],
-          "MRForTanksAndFighters": [
-            [
-              1,
-              80
             ]
           ]
         }
@@ -1014,8 +1013,8 @@
       "id": "DA_Artifact_BlightingJewel",
       "name": "Blighting Jewel",
       "name_zh": "枯萎寶石",
-      "description": "Dealing magic damage reduces the target’s Magic Resist by 3. If their Magic Resist is 0, grant the holder 2 Mana instead. \n\nDamage over time effects can only trigger on each enemy once every 0.5 seconds.",
-      "description_zh": "造成魔法傷害會降低目標3魔防。若其魔防為0，改為賦予裝備者2魔力。\n\n每0.5秒內，持續傷害效果只能對各個敵軍觸發一次。",
+      "description": "Dealing magic damage reduces the target’s Magic Resist by 2. If their Magic Resist is 0, grant the holder 2 Mana instead. \n\nDamage over time effects can only trigger on each enemy once every 0.5 seconds.",
+      "description_zh": "造成魔法傷害會降低目標2魔防。若其魔防為0，改為賦予裝備者2魔力。\n\n每0.5秒內，持續傷害效果只能對各個敵軍觸發一次。",
       "category": "artifact",
       "recipe": [],
       "stats": [
@@ -1051,7 +1050,7 @@
           "MagicResistShred": [
             [
               1,
-              3
+              2
             ]
           ],
           "ManaGain": [
@@ -1089,7 +1088,7 @@
           "MagicResistShred": [
             [
               1,
-              3
+              2
             ]
           ],
           "ManaRegenBase": [
@@ -1683,8 +1682,8 @@
       "id": "DA_Artifact_ForbiddenIdol",
       "name": "Forbidden Idol",
       "name_zh": "禁忌之像",
-      "description": "Shields have 40% of their value converted to max Health instead.",
-      "description_zh": "護盾改為將40%護盾值轉換為最大生命。",
+      "description": "Shields have 50% of their value converted to max Health instead.",
+      "description_zh": "護盾改為將50%護盾值轉換為最大生命。",
       "category": "artifact",
       "recipe": [],
       "stats": [
@@ -1721,7 +1720,7 @@
           "ShieldConversionPercent": [
             [
               1,
-              0.4
+              0.5
             ]
           ],
           "Health": [
@@ -1741,7 +1740,7 @@
           "ShieldConversionPercent": [
             [
               1,
-              0.4
+              0.5
             ]
           ],
           "Health": [
@@ -1759,10 +1758,10 @@
         },
         "attributeValues": {
           "TFTCalculationAttributes.GenericCalc1": [
-            1.4,
-            1.4,
-            1.4,
-            1.4
+            1.5,
+            1.5,
+            1.5,
+            1.5
           ]
         },
         "attributeCalcs": {
@@ -1782,20 +1781,20 @@
                 "op": "add",
                 "type": "flat",
                 "values": [
-                  0.4,
-                  0.4,
-                  0.4,
-                  0.4
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
                 ],
                 "row": "ShieldConversionPercent",
                 "table": "CT_Artifact_ForbiddenIdol"
               }
             ],
             "values": [
-              1.4,
-              1.4,
-              1.4,
-              1.4
+              1.5,
+              1.5,
+              1.5,
+              1.5
             ],
             "resolved": true
           }
@@ -1935,8 +1934,8 @@
       "id": "DA_Artifact_GoldCollector",
       "name": "Gold Collector",
       "name_zh": "金幣蒐集者",
-      "description": "Attacks and Abilities execute enemies below 12% of their maximum Health. Executions on champions have a 33% chance to drop 1 gold.\n\nGold collected: [current game value]\n\nUnique - only 1 per champion",
-      "description_zh": "普攻與技能會處決低於12%最大生命的敵軍，處決英雄有33%機率掉落1金錢。\n\n已收集金錢：[current game value]\n\n唯一：每一名英雄僅限1件",
+      "description": "Attacks and Abilities execute enemies below 12% of their maximum Health. Executions on champions have a 25% chance to drop 1 gold.\n\nGold collected: [current game value]\n\nUnique - only 1 per champion",
+      "description_zh": "普攻與技能會處決低於12%最大生命的敵軍，處決英雄有25%機率掉落1金錢。\n\n已收集金錢：[current game value]\n\n唯一：每一名英雄僅限1件",
       "category": "artifact",
       "recipe": [],
       "stats": [
@@ -1979,7 +1978,7 @@
           "GoldDropChance": [
             [
               1,
-              0.33
+              0.25
             ]
           ],
           "AttackDamage": [
@@ -2017,7 +2016,7 @@
           "GoldDropChance": [
             [
               1,
-              0.33
+              0.25
             ]
           ]
         }
@@ -2577,27 +2576,27 @@
           "ProcDamage": [
             [
               1,
-              200
+              175
             ],
             [
               3,
-              300
+              275
             ],
             [
               4,
-              400
+              375
             ],
             [
               5,
-              500
+              475
             ],
             [
               6,
-              600
+              575
             ],
             [
               8,
-              600
+              575
             ]
           ]
         },
@@ -3264,7 +3263,7 @@
         {
           "key": "damageamp",
           "label": "Damage amplification",
-          "value": "5%"
+          "value": "8%"
         }
       ],
       "image": "https://cdn.metatft.com/file/metatft/items/da_artifact_rapidfirecannon.png",
@@ -3294,7 +3293,7 @@
           "DamageAmp": [
             [
               1,
-              1.05
+              1.08
             ]
           ]
         },
@@ -3320,7 +3319,7 @@
           "DamageAmp": [
             [
               1,
-              1.05
+              1.08
             ]
           ]
         }
@@ -3343,17 +3342,17 @@
         {
           "key": "armor",
           "label": "Armor",
-          "value": "10"
+          "value": "15"
         },
         {
           "key": "mr",
           "label": "Magic resist",
-          "value": "10"
+          "value": "15"
         },
         {
           "key": "omnivamp",
           "label": "Omnivamp",
-          "value": "20%"
+          "value": "25%"
         }
       ],
       "image": "https://cdn.metatft.com/file/metatft/items/da_artifact_seekersarmguard.png",
@@ -3390,19 +3389,19 @@
           "Armor": [
             [
               1,
-              10
+              15
             ]
           ],
           "MagicResist": [
             [
               1,
-              10
+              15
             ]
           ],
           "Omnivamp": [
             [
               1,
-              0.2
+              0.25
             ]
           ]
         },
@@ -3410,13 +3409,13 @@
           "Armor": [
             [
               1,
-              10
+              15
             ]
           ],
           "MagicResist": [
             [
               1,
-              10
+              15
             ]
           ],
           "AbilityPower": [
@@ -3464,7 +3463,7 @@
           "Omnivamp": [
             [
               1,
-              0.2
+              0.25
             ]
           ]
         }
@@ -3965,8 +3964,8 @@
       "id": "DA_Artifact_TheIndomitable",
       "name": "The Indomitable",
       "name_zh": "不屈鬥魂",
-      "description": "The holder's Move Speed is drastically reduced.\n\nGain 15% max Health, become unstoppable, and pull the current target into melee range.",
-      "description_zh": "裝備者的跑速大幅降低。\n\n獲得15%最大生命、進入無人能擋狀態，並將當前目標拉入近戰範圍。",
+      "description": "The holder's Move Speed is drastically reduced.\n\nGain 15% max Health, become unstoppable, and pull the current target into melee range.\n\nUnique - only 1 per champion",
+      "description_zh": "裝備者的跑速大幅降低。\n\n獲得15%最大生命、進入無人能擋狀態，並將目前目標拉入近戰範圍。\n\n唯一：每一名英雄僅限1件",
       "category": "artifact",
       "recipe": [],
       "stats": [
@@ -3987,7 +3986,7 @@
         }
       ],
       "image": "https://cdn.metatft.com/file/metatft/items/da_artifact_theindomitable.png",
-      "unique": false,
+      "unique": true,
       "from": null,
       "upgrade": null,
       "traits": [],
@@ -3995,8 +3994,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "The holder's Move Speed is drastically reduced.\r\n\r\nGain <TFTCurveTable row=\"HealthMaxPercent\" format=\"percentMinusOne\"/> max Health, become unstoppable, and pull the current target into melee range.",
-        "description_zh": "裝備者的跑速大幅降低。\r\n\r\n獲得<TFTCurveTable row=\"HealthMaxPercent\" format=\"percentMinusOne\"/>最大生命、進入無人能擋狀態，並將當前目標拉入近戰範圍。",
+        "description": "The holder's Move Speed is drastically reduced.\r\n\r\nGain <TFTCurveTable row=\"HealthMaxPercent\" format=\"percentMinusOne\"/> max Health, become unstoppable, and pull the current target into melee range.\r\n\r\n<rules>Unique - only 1 per champion</>",
+        "description_zh": "裝備者的跑速大幅降低。\r\n\r\n獲得<TFTCurveTable row=\"HealthMaxPercent\" format=\"percentMinusOne\"/>最大生命、進入無人能擋狀態，並將目前目標拉入近戰範圍。\r\n\r\n<rules>唯一：每一名英雄僅限1件</>",
         "statLine": "<TFTCurveTable row=\"HealthMaxBase\" icon=\"icon.Health\" type=\"stat\"/> <TFTCurveTable row=\"ArmorBase\" type=\"stat\" icon=\"icon.Armor\"/> <TFTCurveTable row=\"MagicResistBase\" type=\"stat\" icon=\"icon.MR\"/>",
         "composition": [],
         "tags": [
@@ -5878,8 +5877,8 @@
     },
     {
       "id": "DA_CrownguardRadiant",
-      "name": "Prismatic Crownguard",
-      "name_zh": "稜鏡皇冠守衛",
+      "name": "Radiant Crownguard",
+      "name_zh": "聖光皇冠守衛",
       "description": "Combat start: Gain a 30% max Health Shield for 8 seconds.\n\nAll healing and shielding applied to the holder is increased by 50%.",
       "description_zh": "戰鬥開始：獲得最大生命30%的護盾，持續8秒。\n\n裝備者獲得的所有治療和護盾效果提升50%。",
       "category": "radiant",
@@ -6144,8 +6143,8 @@
       "id": "DA_DragonsClaw",
       "name": "Dragon's Claw",
       "name_zh": "龍之爪",
-      "description": "Gain 6% max Health. Every 2 seconds, heal 2.5% max Health.",
-      "description_zh": "增加6%最大生命。每2秒回復2.5%最大生命。",
+      "description": "Gain 9% max Health. Every 2 seconds, heal 2.5% max Health.",
+      "description_zh": "增加9%最大生命。每2秒回復2.5%最大生命。",
       "category": "normal",
       "recipe": [
         "DA_Component_NegatronCloak",
@@ -6182,7 +6181,7 @@
           "MaxHealthMultiplier": [
             [
               1,
-              1.06
+              1.09
             ]
           ],
           "PercentHealthHeal": [
@@ -6199,16 +6198,16 @@
           ]
         },
         "curveTable": {
-          "MaxHealthMultiplier": [
-            [
-              1,
-              1.06
-            ]
-          ],
           "MagicResist": [
             [
               1,
               60
+            ]
+          ],
+          "MaxHealthMultiplier": [
+            [
+              1,
+              1.09
             ]
           ],
           "PercentHealthHeal": [
@@ -9266,7 +9265,7 @@
         {
           "key": "as",
           "label": "Attack speed",
-          "value": "10%"
+          "value": "15%"
         },
         {
           "key": "critchance",
@@ -9316,7 +9315,7 @@
           "AttackSpeedBase": [
             [
               1,
-              1.1
+              1.15
             ]
           ],
           "CritChance": [
@@ -9327,34 +9326,16 @@
           ]
         },
         "curveTable": {
-          "HealthBase": [
-            [
-              1,
-              150
-            ]
-          ],
-          "AttackSpeedBase": [
-            [
-              1,
-              1.1
-            ]
-          ],
           "AbilityPowerBase": [
             [
               1,
               0.15
             ]
           ],
-          "ManaPerAttack": [
+          "AttackSpeedBase": [
             [
               1,
-              2
-            ]
-          ],
-          "ManaPerAttack_BonusOnCrit": [
-            [
-              1,
-              2
+              1.15
             ]
           ],
           "CritChance": [
@@ -9367,6 +9348,24 @@
             [
               1,
               4
+            ]
+          ],
+          "HealthBase": [
+            [
+              1,
+              150
+            ]
+          ],
+          "ManaPerAttack": [
+            [
+              1,
+              2
+            ]
+          ],
+          "ManaPerAttack_BonusOnCrit": [
+            [
+              1,
+              2
             ]
           ]
         },
@@ -10935,6 +10934,11 @@
       ],
       "stats": [
         {
+          "key": "health",
+          "label": "Health",
+          "value": "300"
+        },
+        {
           "key": "armor",
           "label": "Armor",
           "value": "20"
@@ -10999,16 +11003,10 @@
           ]
         },
         "curveTable": {
-          "Base_Health": [
+          "Base_Armor": [
             [
               1,
-              250
-            ]
-          ],
-          "LowHealthIncDmgMod": [
-            [
-              1,
-              5
+              20
             ]
           ],
           "Base_CritChance": [
@@ -11017,10 +11015,10 @@
               0.2
             ]
           ],
-          "MaxHealthThreshold": [
+          "Base_Health": [
             [
               1,
-              0.5
+              300
             ]
           ],
           "HighHealthIncomingDmgMod": [
@@ -11029,19 +11027,25 @@
               15
             ]
           ],
-          "Base_Armor": [
+          "LowHealthIncDmgMod": [
             [
               1,
-              20
+              5
+            ]
+          ],
+          "MaxHealthThreshold": [
+            [
+              1,
+              0.5
             ]
           ]
         },
         "attributeValues": {
           "TFTCalculationAttributes.HealthCalc1": [
-            250,
-            250,
-            250,
-            250
+            300,
+            300,
+            300,
+            300
           ]
         },
         "attributeCalcs": {
@@ -11051,20 +11055,20 @@
                 "op": "add",
                 "type": "flat",
                 "values": [
-                  250,
-                  250,
-                  250,
-                  250
+                  300,
+                  300,
+                  300,
+                  300
                 ],
                 "row": "Base_Health",
                 "table": "CT_SteadfastHeart"
               }
             ],
             "values": [
-              250,
-              250,
-              250,
-              250
+              300,
+              300,
+              300,
+              300
             ],
             "resolved": true
           }
@@ -11080,6 +11084,11 @@
       "category": "radiant",
       "recipe": [],
       "stats": [
+        {
+          "key": "health",
+          "label": "Health",
+          "value": "500"
+        },
         {
           "key": "armor",
           "label": "Armor",
@@ -12944,8 +12953,8 @@
       "id": "TFT19_MundoUnique_Contract",
       "name": "Dr. Mundo's Record Contract",
       "name_zh": "蒙多醫生的唱片合約",
-      "description": "Use on a champion to sign them as a Recording Artist. They gain 5% Damage Amp and their kills grant Dr. Mundo permanent Health.\n\nCannot be used on champions in combat.\nBench or sell the champion to remove the contract!",
-      "description_zh": "用在英雄身上，可將其簽下成為唱片藝人。他們會獲得5%傷害增幅，取得擊殺時，賦予蒙多醫生永久生命。\n\n無法對戰鬥中的英雄使用。\n將該英雄放到備戰區或出售，即可解除契約！",
+      "description": "Use on a champion to sign them as a Recording Artist. They gain 5% Damage Amp and their kills grant Dr. Mundo permanent Health.\n\nBench or sell the champion to remove the contract!",
+      "description_zh": "用在英雄身上，可將其簽下成為唱片藝人。該英雄會獲得5%傷害增幅，且取得擊殺時會賦予蒙多醫生永久生命。\n\n將該英雄放到備戰區或出售，即可解除契約！",
       "category": "other",
       "recipe": [],
       "stats": [],
@@ -12958,8 +12967,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Use on a champion to sign them as a Recording Artist. They gain <TFTCurveTable row=\"HeadlinerDA\" format=\"percent\"/> Damage Amp and their kills grant Dr. Mundo permanent Health.\r\n\r\n<Rules>Cannot be used on champions in combat.</>\r\n<Rules>Bench or sell the champion to remove the contract!</>",
-        "description_zh": "用在英雄身上，可將其簽下成為唱片藝人。他們會獲得<TFTCurveTable row=\"HeadlinerDA\" format=\"percent\"/>傷害增幅，取得擊殺時，賦予蒙多醫生永久生命。\r\n\r\n<Rules>無法對戰鬥中的英雄使用。</>\r\n<Rules>將該英雄放到備戰區或出售，即可解除契約！</>",
+        "description": "Use on a champion to sign them as a Recording Artist. They gain <TFTCurveTable row=\"HeadlinerDA\" format=\"percent\"/> Damage Amp and their kills grant Dr. Mundo permanent Health.\r\n\r\n<Rules>Bench or sell the champion to remove the contract!</>",
+        "description_zh": "用在英雄身上，可將其簽下成為唱片藝人。該英雄會獲得<TFTCurveTable row=\"HeadlinerDA\" format=\"percent\"/>傷害增幅，且取得擊殺時會賦予蒙多醫生永久生命。\r\n\r\n<Rules>將該英雄放到備戰區或出售，即可解除契約！</>",
         "statLine": null,
         "composition": [],
         "tags": [
@@ -17870,8 +17879,8 @@
       "id": "TFT_Emblem_CHANGEME",
       "name": "Prodigy Emblem",
       "name_zh": "不世之才徽章",
-      "description": "The holder gains the Prodigy trait.\n\nOn cast, gain 1% max Health for every 10 Mana spent.",
-      "description_zh": "裝備者獲得「不世之才」特性。\n\n施放時，每消耗10魔力，獲得1%最大生命。",
+      "description": "The holder gains the Prodigy trait.\n\nOn cast, gain 1% max Health for every 15 Mana spent.",
+      "description_zh": "裝備者獲得「不世之才」特性。\n\n施放時，每消耗15魔力，獲得1%最大生命。",
       "category": "emblem",
       "recipe": [
         "DA_Component_FryingPan",
@@ -17925,7 +17934,7 @@
           "PerXManaSpent": [
             [
               1,
-              10
+              15
             ]
           ],
           "EmblemHealth": [
@@ -18023,7 +18032,7 @@
           "PerXManaSpent": [
             [
               1,
-              10
+              15
             ]
           ],
           "HealthGainPercent": [
