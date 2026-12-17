@@ -1,14 +1,14 @@
 {
-  "source": "https://data.metatft.com/lookups/TFTSet19_pbe_en_us.json",
-  "snapshot_date": "2026-11-21",
+  "source": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
+  "snapshot_date": "2026-12-17",
   "metadata": {
     "set": "TFTSet19",
     "setName": "Set 19",
     "patch": "pbe",
-    "generated": "2026-11-21T00:38:30.278Z",
-    "coreHash": "cc5d992ec0dd8502685c86a480f93398ef4dbcca",
-    "release": "rls-19.1.0.6005555.Set19.Shipping.pbe",
-    "manifest": "577129E866661C1E",
+    "generated": "2026-12-15T01:39:20.527Z",
+    "coreHash": "c2e389952cbba7f86a83405a1a2d803cc0973800",
+    "release": "rls-19.2.0.6144448.Set19.Shipping.pbe",
+    "manifest": "7A77970F3509BF77",
     "tooltips": "curvetable"
   },
   "units": {
@@ -255,7 +255,7 @@
       "candidates": [
         {
           "apiName": "DA_Nasus19",
-          "code": "449"
+          "code": "44a"
         }
       ]
     },
@@ -732,7 +732,7 @@
       "candidates": [
         {
           "apiName": "DA_Mordekaiser19",
-          "code": "449"
+          "code": "44b"
         }
       ]
     },
@@ -863,25 +863,11 @@
       ]
     }
   },
-  "conflicts": [
-    {
-      "code": "449",
-      "ids": [
-        "u26",
-        "u54",
-        "u79"
-      ],
-      "names": [
-        "Nasus",
-        "Graves",
-        "Mordekaiser"
-      ]
-    }
-  ],
+  "conflicts": [],
   "secondary_source": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json",
   "secondary_sets": [
     "TFTSet17",
     "TFTSet18"
   ],
-  "secondary_result": "No TFTSet19 mapping was available in the checked PBE planner dataset."
+  "secondary_result": "The checked CommunityDragon live and PBE planner datasets do not contain a TFTSet19 mapping. The three changed or restored IDs agree across MetaTFT 19.2 and the current PBE lookup."
 }

@@ -1,12 +1,12 @@
 {
-  "source": "https://data.metatft.com/lookups/TFTSet19_pbe_en_us.json",
+  "source": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
   "snapshot_date": "2026-11-19",
   "set": "TFTSet19",
   "mode": "PBE",
   "version": "02",
   "suffix": "TFTSet19",
   "slots": 10,
-  "notes": "Set suffix TFTSet19 follows the corrected client export supplied by the user on 2026-11-21. Codes verified against all eight champions in that export. Conflicting source IDs are omitted from exports rather than guessed. Buttons are red whenever any such champion is present, and the omitted names are reported. This exports the champion list only, without positioning, items, stars or emblem bonuses.",
+  "notes": "The TFTSet19 suffix and original eight champion codes match the corrected client export supplied on 2026-11-21. All 94 codes are distinct in the MetaTFT 19.2 lookup. This exports the champion list only.",
   "units": {
     "u0": {
       "name": "Elise",
@@ -189,6 +189,13 @@
       "code": "417",
       "apiNames": [
         "DA_Lux19"
+      ]
+    },
+    "u26": {
+      "name": "Nasus",
+      "code": "44a",
+      "apiNames": [
+        "DA_Nasus19"
       ]
     },
     "u27": {
@@ -380,6 +387,13 @@
         "DA_Garen19"
       ]
     },
+    "u54": {
+      "name": "Graves",
+      "code": "449",
+      "apiNames": [
+        "DA_Graves19"
+      ]
+    },
     "u55": {
       "name": "Jhin",
       "code": "408",
@@ -548,6 +562,13 @@
         "DA_MissFortune19"
       ]
     },
+    "u79": {
+      "name": "Mordekaiser",
+      "code": "44b",
+      "apiNames": [
+        "DA_Mordekaiser19"
+      ]
+    },
     "u80": {
       "name": "Nidalee",
       "code": "41d",
@@ -647,35 +668,7 @@
       ]
     }
   },
-  "unavailable": [
-    {
-      "id": "u26",
-      "name": "Nasus",
-      "code": "449",
-      "apiNames": [
-        "DA_Nasus19"
-      ],
-      "reason": "conflicting-source-code"
-    },
-    {
-      "id": "u54",
-      "name": "Graves",
-      "code": "449",
-      "apiNames": [
-        "DA_Graves19"
-      ],
-      "reason": "conflicting-source-code"
-    },
-    {
-      "id": "u79",
-      "name": "Mordekaiser",
-      "code": "449",
-      "apiNames": [
-        "DA_Mordekaiser19"
-      ],
-      "reason": "conflicting-source-code"
-    }
-  ],
-  "last_verified": "2026-11-21",
+  "unavailable": [],
+  "last_verified": "2026-12-17",
   "audit": "dist/team-code-audit.json"
 }
