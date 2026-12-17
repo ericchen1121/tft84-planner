@@ -10,8 +10,11 @@ const sample=['Vladimir','Thresh','Locke','Kayle','Yorick','Mel','Swain','Olaf']
 assert.equal(encodeTeamCode(sample,lookup),'0243a43241440d43f41942d447000000TFTSet19');
 assert.deepEqual(encodeTeamCode(sample,lookup).slice(2,32).match(/.{3}/g),['43a','432','414','40d','43f','419','42d','447','000','000']);
 assert.equal(new Set(Object.values(lookup.units).map(u=>u.code)).size,Object.keys(lookup.units).length);
-assert.equal(Object.keys(lookup.units).length,91);
-assert.deepEqual(lookup.unavailable.map(u=>u.name).sort(),['Graves','Mordekaiser','Nasus']);
+assert.equal(Object.keys(lookup.units).length,roster.length);
+assert.deepEqual(lookup.unavailable,[]);
+const restored=['Nasus','Graves','Mordekaiser'].map(name=>byName.get(name));
+assert.equal(encodeTeamCode(restored,lookup),'0244a44944b'+ '000'.repeat(7)+'TFTSet19');
+
 for(const u of roster){const status=teamCodeStatus([u.id],lookup);if(lookup.units[u.id]){assert(status.ok);const code=encodeTeamCode([u.id],lookup);assert.equal(code.length,40);assert.equal(code.slice(5,32),'000'.repeat(9));}else{assert.equal(status.reason,'empty');assert.deepEqual(status.skipped,[u.id]);assert.throws(()=>encodeTeamCode([u.id],lookup));}}
 assert.equal(teamCodeStatus([],lookup).reason,'empty');
 assert.equal(teamCodeStatus([sample[0],sample[0]],lookup).reason,'duplicates');
@@ -32,16 +35,19 @@ assert.equal(encodeTeamCode(userIds,lookup),userPayload+'TFTSet19');
 assert(!encodeTeamCode(userIds,lookup).endsWith('None'));
 
 // Validate representative full-sized teams independently of the encoder.
-for(let i=0;i<91;i+=7){const ids=Object.keys(lookup.units).slice(i,i+8);if(!ids.length)continue;const code=encodeTeamCode(ids,lookup);const decoded=code.slice(2,32).match(/.{3}/g).filter(s=>s!=='000').map(s=>reverse.get(s));assert.deepEqual(decoded,ids);}
-console.log(JSON.stringify({team_codes:'PASS',sample_exact:true,mapped:91,conflicting_ids_withheld:3,ten_slots:true,no_truncation:true,variants_distinct:true}));
+for(let i=0;i<roster.length;i+=7){const ids=Object.keys(lookup.units).slice(i,i+8);if(!ids.length)continue;const code=encodeTeamCode(ids,lookup);const decoded=code.slice(2,32).match(/.{3}/g).filter(s=>s!=='000').map(s=>reverse.get(s));assert.deepEqual(decoded,ids);}
+console.log(JSON.stringify({team_codes:'PASS',sample_exact:true,mapped:roster.length,conflicting_ids_withheld:lookup.unavailable.length,ten_slots:true,no_truncation:true,variants_distinct:true}));
 
 // Exercise browser clipboard acknowledgement and the manual-copy failure path.
-const skipped=lookup.unavailable.map(u=>u.id),mixed=[sample[0],...skipped,sample[1]],original=[...mixed];
-assert.equal(encodeTeamCode(mixed,lookup),encodeTeamCode([sample[0],sample[1]],lookup));
+// Simulate a future source conflict to preserve coverage of partial exports.
+const conflictLookup={...lookup,units:{...lookup.units},unavailable:restored.map(id=>({id,reason:'conflicting-source-code'}))};
+for(const id of restored)delete conflictLookup.units[id];
+const skipped=restored,mixed=[sample[0],...skipped,sample[1]],original=[...mixed];
+assert.equal(encodeTeamCode(mixed,conflictLookup),encodeTeamCode([sample[0],sample[1]],lookup));
 assert.deepEqual(mixed,original,'Export must not mutate the solver lineup');
-assert.deepEqual(teamCodeStatus(mixed,lookup).skipped,skipped);
-assert.equal(teamCodeStatus([...ten,...skipped],lookup).ok,true,'Limit applies to exported champions');
-assert.equal(teamCodeStatus([...sample,skipped[0],'unknown'],lookup).reason,'unavailable');
+assert.deepEqual(teamCodeStatus(mixed,conflictLookup).skipped,skipped);
+assert.equal(teamCodeStatus([...ten.filter(id=>!skipped.includes(id)),...skipped],conflictLookup).ok,true,'Limit applies to exported champions');
+assert.equal(teamCodeStatus([...sample,skipped[0],'unknown'],conflictLookup).reason,'unavailable');
 const source=fs.readFileSync(new URL('../src/team-code-ui.js',import.meta.url),'utf8');
 const notices=[],writes=[],field={value:'',focus(){this.focused=true;},select(){this.selected=true;}},dialog={open:false,showModal(){this.open=true;}};
 let reject=false;
@@ -55,12 +61,18 @@ reject=true;await context.copyTeamCode(sample,button);
 assert.equal(notices.length,1,'Failed copy must not claim success');assert(dialog.open&&field.focused&&field.selected);assert.equal(field.value,writes[0]);assert.equal(button.disabled,false);
 console.log(JSON.stringify({clipboard_flow:'PASS',success_acknowledged:true,denied_copy_selects_manual_code:true}));
 
-reject=false;await context.copyTeamCode(mixed,button);
+reject=false;await context.copyTeamCode(restored,button);
+assert.equal(writes.at(-1),encodeTeamCode(restored,lookup));
+assert(!context.teamCodeButton(restored.map(id=>roster.find(u=>u.id===id))).className.includes('has-skipped-units'));
+const conflictContext=vm.createContext({...context,document:{getElementById:()=>({textContent:JSON.stringify(conflictLookup)})}});
+vm.runInContext(source,conflictContext);
+await conflictContext.copyTeamCode(mixed,button);
+
 assert.equal(writes.at(-1),encodeTeamCode([sample[0],sample[1]],lookup));
 assert(notices.at(-1).includes('Graves')&&notices.at(-1).includes('Nasus')&&notices.at(-1).includes('Mordekaiser'));
-const mixedButton=context.teamCodeButton(mixed.map(id=>roster.find(u=>u.id===id)));
+const mixedButton=conflictContext.teamCodeButton(mixed.map(id=>roster.find(u=>u.id===id)));
 assert.equal(mixedButton.disabled,false);assert(mixedButton.className.includes('has-skipped-units'));assert(mixedButton.title.includes('Skipped'));
 const normalButton=context.teamCodeButton(sample.map(id=>roster.find(u=>u.id===id)));assert(!normalButton.className.includes('has-skipped-units'));
-const emptyButton=context.teamCodeButton(skipped.map(id=>roster.find(u=>u.id===id)));assert.equal(emptyButton.disabled,true);
-reject=true;await context.copyTeamCode(mixed,button);assert.equal(field.value,writes.at(-1));assert(note.textContent.includes('Graves'));assert.equal(note.hidden,false);
+const emptyButton=conflictContext.teamCodeButton(skipped.map(id=>roster.find(u=>u.id===id)));assert.equal(emptyButton.disabled,true);
+reject=true;await conflictContext.copyTeamCode(mixed,button);assert.equal(field.value,writes.at(-1));assert(note.textContent.includes('Graves'));assert.equal(note.hidden,false);
 console.log(JSON.stringify({partial_export:'PASS',omitted_units:3,solver_lineup_unchanged:true,red_warning_label:true,normal_copy_enabled:true,all_omitted_disabled:true,manual_copy_warns:true}));
