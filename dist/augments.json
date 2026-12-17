@@ -1,24 +1,24 @@
 {
   "set": "TFTSet19",
-  "mode": "PBE",
-  "patch": "19.1",
-  "snapshot_date": "2026-12-01",
+  "mode": "MetaTFT",
+  "patch": "19.2",
+  "snapshot_date": "2026-12-17",
   "source": "https://www.metatft.com/new-set",
   "lookups": [
-    "https://data.metatft.com/lookups/TFTSet19_pbe_en_us.json",
-    "https://data.metatft.com/lookups/TFTSet19_pbe_zh_tw.json"
+    "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
+    "https://data.metatft.com/lookups/TFTSet19_latest_zh_tw.json"
   ],
   "metadata": {
     "set": "TFTSet19",
     "setName": "Set 19",
     "patch": "pbe",
-    "generated": "2026-12-01T09:41:07.660Z",
-    "coreHash": "d934355b694e30daca35ca6cd4e0d832949bbc4f",
-    "release": "rls-19.1.0.6056524.Set19.Shipping.pbe",
-    "manifest": "531D4B0E09D27E8A",
+    "generated": "2026-12-15T01:39:20.527Z",
+    "coreHash": "c2e389952cbba7f86a83405a1a2d803cc0973800",
+    "release": "rls-19.2.0.6144448.Set19.Shipping.pbe",
+    "manifest": "7A77970F3509BF77",
     "tooltips": "curvetable"
   },
-  "notes": "Only source-provided Traditional Chinese is used, independently for names and descriptions. Missing fields fall back to English. Curve values use the same English PBE release. Dynamic game counters and unavailable source values are explicit. Round availability is copied, not inferred.",
+  "notes": "Only source-provided Traditional Chinese is used, independently for names and descriptions. Missing fields fall back to English. Curve values use the same English lookup release. Dynamic game counters and unavailable source values are explicit. Round availability is copied, not inferred.",
   "augments": [
     {
       "id": "DA_AdvancedLoan|CT_AdvancedLoan|Gold|2-1",
@@ -115,8 +115,8 @@
       "apiName": "DA_19_AimHigh",
       "name": "Aim High",
       "name_zh": "志存高遠",
-      "description": "The first 2 times you purchase a unique unlockable 5-cost champion, gain a recommended item for them.",
-      "description_zh": "前2次購買可解鎖的獨特5費英雄時，都會獲得1件該英雄的推薦道具。",
+      "description": "The first 2 times you purchase a unique unlockable 5-cost champion, gain a recommended item for them and 7 gold.",
+      "description_zh": "前2次購買可解鎖的獨特5費英雄時，都會獲得1件該英雄的推薦道具及7金錢。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -129,21 +129,33 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "The first <TFTCurveTable row=\"NumTimes\"/> times you purchase a unique unlockable 5-cost champion, gain a recommended item for them.",
-        "description_zh": "前<TFTCurveTable row=\"NumTimes\"/>次購買可解鎖的獨特5費英雄時，都會獲得1件該英雄的推薦道具。",
+        "description": "The first <TFTCurveTable row=\"NumTimes\"/> times you purchase a unique unlockable 5-cost champion, gain a recommended item for them and <TFTCurveTable row=\"Gold\"/> gold.",
+        "description_zh": "前<TFTCurveTable row=\"NumTimes\"/>次購買可解鎖的獨特5費英雄時，都會獲得1件該英雄的推薦道具及<TFTCurveTable row=\"Gold\"/>金錢。",
         "curveValues": {
           "NumTimes": [
             [
-              0,
+              1,
               2
+            ]
+          ],
+          "Gold": [
+            [
+              1,
+              7
             ]
           ]
         },
         "curveTable": {
           "NumTimes": [
             [
-              0,
+              1,
               2
+            ]
+          ],
+          "Gold": [
+            [
+              1,
+              7
             ]
           ]
         }
@@ -355,8 +367,8 @@
       "apiName": "DA_Ascension",
       "name": "Ascension",
       "name_zh": "飛昇",
-      "description": "After 12 seconds of combat, your units gain 35% Damage Amp.",
-      "description_zh": "戰鬥開始12秒後，我方單位獲得35%傷害增幅。",
+      "description": "After 12 seconds of combat, your team gains 35% Damage Amp.",
+      "description_zh": "戰鬥開始12秒後，我方隊伍增加35%傷害增幅。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -370,8 +382,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "After <TFTCurveTable row=\"ActivationDelay\"/> seconds of combat, your units gain <TFTCurveTable row=\"DamageAmp\" format=\"percent\"/> Damage Amp.",
-        "description_zh": "戰鬥開始<TFTCurveTable row=\"ActivationDelay\"/>秒後，我方單位獲得<TFTCurveTable row=\"DamageAmp\" format=\"percent\"/>傷害增幅。",
+        "description": "After <TFTCurveTable row=\"ActivationDelay\"/> seconds of combat, your team gains <TFTCurveTable row=\"DamageAmp\" format=\"percent\"/> Damage Amp.",
+        "description_zh": "戰鬥開始<TFTCurveTable row=\"ActivationDelay\"/>秒後，我方隊伍增加<TFTCurveTable row=\"DamageAmp\" format=\"percent\"/>傷害增幅。",
         "curveValues": {
           "ActivationDelay": [
             [
@@ -407,8 +419,8 @@
       "apiName": "DA_PartialAscension",
       "name": "Partial Ascension",
       "name_zh": "不完全飛昇",
-      "description": "After 12 seconds of combat, your units gain 20% Damage Amp.",
-      "description_zh": "戰鬥開始12秒後，我方單位獲得20%傷害增幅。",
+      "description": "After 12 seconds of combat, your team gains 20% Damage Amp.",
+      "description_zh": "戰鬥開始12秒後，我方隊伍增加20%傷害增幅。",
       "tier": "Silver",
       "type": "regular",
       "rounds": [
@@ -422,8 +434,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "After <TFTCurveTable row=\"ActivationDelay\"/> seconds of combat, your units gain <TFTCurveTable row=\"DamageAmp\" format=\"percent\"/> Damage Amp.",
-        "description_zh": "戰鬥開始<TFTCurveTable row=\"ActivationDelay\"/>秒後，我方單位獲得<TFTCurveTable row=\"DamageAmp\" format=\"percent\"/>傷害增幅。",
+        "description": "After <TFTCurveTable row=\"ActivationDelay\"/> seconds of combat, your team gains <TFTCurveTable row=\"DamageAmp\" format=\"percent\"/> Damage Amp.",
+        "description_zh": "戰鬥開始<TFTCurveTable row=\"ActivationDelay\"/>秒後，我方隊伍增加<TFTCurveTable row=\"DamageAmp\" format=\"percent\"/>傷害增幅。",
         "curveValues": {
           "ActivationDelay": [
             [
@@ -916,8 +928,8 @@
       "apiName": "DA_BonusGift",
       "name": "Bonus Gifts",
       "name_zh": "額外禮物",
-      "description": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 1 gray loot orbs.",
-      "description_zh": "開啟戰利品晶球時，有35%機率獲得1顆灰色戰利品晶球。獲得1顆灰色戰利品晶球。",
+      "description": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 1 gray loot orbs.\n\nLoot orbs not dropped by monsters have reduced odds.",
+      "description_zh": "開啟戰利品晶球時，有35%機率獲得1顆灰色戰利品晶球。獲得1顆灰色戰利品晶球。\n\n非野怪掉落戰利品晶球的機率較低。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -930,8 +942,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Whenever you open a loot orb, you have a <TFTCurveTable row=\"Chance\" format=\"Percent\"/> chance to gain a gray loot orb. Gain <TFTCurveTable row=\"StartingOrbs\"/> gray loot orbs.",
-        "description_zh": "開啟戰利品晶球時，有<TFTCurveTable row=\"Chance\" format=\"Percent\"/>機率獲得1顆灰色戰利品晶球。獲得<TFTCurveTable row=\"StartingOrbs\"/>顆灰色戰利品晶球。",
+        "description": "Whenever you open a loot orb, you have a <TFTCurveTable row=\"Chance\" format=\"Percent\"/> chance to gain a gray loot orb. Gain <TFTCurveTable row=\"StartingOrbs\"/> gray loot orbs.\r\n\r\n<rules>Loot orbs not dropped by monsters have reduced odds.</>",
+        "description_zh": "開啟戰利品晶球時，有<TFTCurveTable row=\"Chance\" format=\"Percent\"/>機率獲得1顆灰色戰利品晶球。獲得<TFTCurveTable row=\"StartingOrbs\"/>顆灰色戰利品晶球。\r\n\r\n<rules>非野怪掉落戰利品晶球的機率較低。</>",
         "curveValues": {
           "Chance": [
             [
@@ -985,8 +997,8 @@
       "apiName": "DA_BonusGiftPlus",
       "name": "Bonus Gifts+",
       "name_zh": "額外禮物+",
-      "description": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 2 gray loot orbs.",
-      "description_zh": "開啟戰利品晶球時，有35%機率獲得1顆灰色戰利品晶球。獲得2顆灰色戰利品晶球。",
+      "description": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 2 gray loot orbs.\n\nLoot orbs not dropped by monsters have reduced odds.",
+      "description_zh": "開啟戰利品晶球時，有35%機率獲得1顆灰色戰利品晶球。獲得2顆灰色戰利品晶球。\n\n非野怪掉落戰利品晶球的機率較低。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -999,8 +1011,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Whenever you open a loot orb, you have a <TFTCurveTable row=\"Chance\" format=\"Percent\"/> chance to gain a gray loot orb. Gain <TFTCurveTable row=\"StartingOrbs\"/> gray loot orbs.",
-        "description_zh": "開啟戰利品晶球時，有<TFTCurveTable row=\"Chance\" format=\"Percent\"/>機率獲得1顆灰色戰利品晶球。獲得<TFTCurveTable row=\"StartingOrbs\"/>顆灰色戰利品晶球。",
+        "description": "Whenever you open a loot orb, you have a <TFTCurveTable row=\"Chance\" format=\"Percent\"/> chance to gain a gray loot orb. Gain <TFTCurveTable row=\"StartingOrbs\"/> gray loot orbs.\r\n\r\n<rules>Loot orbs not dropped by monsters have reduced odds.</>",
+        "description_zh": "開啟戰利品晶球時，有<TFTCurveTable row=\"Chance\" format=\"Percent\"/>機率獲得1顆灰色戰利品晶球。獲得<TFTCurveTable row=\"StartingOrbs\"/>顆灰色戰利品晶球。\r\n\r\n<rules>非野怪掉落戰利品晶球的機率較低。</>",
         "curveValues": {
           "Chance": [
             [
@@ -3193,6 +3205,12 @@
               1,
               1
             ]
+          ],
+          "OddsToPrintHighestCost": [
+            [
+              1,
+              0.2
+            ]
           ]
         }
       }
@@ -4568,8 +4586,8 @@
       "apiName": "DA_Epoch",
       "name": "Epoch",
       "name_zh": "紀元",
-      "description": "Now, and at the start of every stage, gain 4 XP and 2 free rerolls.",
-      "description_zh": "現在以及每個階段開始時，獲得4經驗值與2次免費重抽。",
+      "description": "Now, and at the start of every stage, gain 4 XP and 3 free rerolls.",
+      "description_zh": "現在以及每個階段開始時，獲得4經驗值與3次免費重抽。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -4594,7 +4612,7 @@
           "EpochRerolls": [
             [
               1,
-              2
+              3
             ]
           ]
         },
@@ -4602,7 +4620,7 @@
           "EpochRerolls": [
             [
               1,
-              2
+              3
             ]
           ],
           "EpochXP": [
@@ -4620,7 +4638,7 @@
           "EpochPlusRerolls": [
             [
               1,
-              2
+              3
             ]
           ]
         }
@@ -4631,8 +4649,8 @@
       "apiName": "DA_EpochPlus",
       "name": "Epoch+",
       "name_zh": "紀元+",
-      "description": "Now, and at the start of every stage, gain 8 XP and 2 free rerolls.",
-      "description_zh": "現在以及每個階段開始時獲得8經驗值與2次免費重抽機會。",
+      "description": "Now, and at the start of every stage, gain 8 XP and 3 free rerolls.",
+      "description_zh": "現在以及每個階段開始時獲得8經驗值與3次免費重抽機會。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -4657,7 +4675,7 @@
           "EpochPlusRerolls": [
             [
               1,
-              2
+              3
             ]
           ]
         },
@@ -4665,7 +4683,7 @@
           "EpochRerolls": [
             [
               1,
-              2
+              3
             ]
           ],
           "EpochXP": [
@@ -4683,7 +4701,7 @@
           "EpochPlusRerolls": [
             [
               1,
-              2
+              3
             ]
           ]
         }
@@ -5217,8 +5235,8 @@
       "apiName": "DA_18_FOURcing",
       "name": "FOURcing",
       "name_zh": "四之力",
-      "description": "Gain a random 4-cost champion. For each item equipped to that champion, your team gains 100 health.",
-      "description_zh": "獲得1名隨機4費英雄。該英雄每裝備1件道具，你的戰隊就會獲得100生命。",
+      "description": "Gain a random 4-cost champion. For each item equipped to that champion, your team gains 120 health.",
+      "description_zh": "獲得1名隨機4費英雄。該英雄每裝備1件道具，你的戰隊就會獲得120生命。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -5237,7 +5255,7 @@
           "Health": [
             [
               1,
-              100
+              120
             ]
           ]
         },
@@ -5245,7 +5263,7 @@
           "Health": [
             [
               1,
-              100
+              120
             ]
           ]
         }
@@ -6341,7 +6359,7 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Allies  in your back 2 rows gain <TFTCurveTable row=\"AbilityPowerPcntPerFrontLiner\" format=\"percent\"/> Ability Power and <TFTCurveTable row=\"AttackDamagePcntPerFrontLiner\" format=\"percent\"/> Attack Damage for each ally that starts combat in your front row.",
+        "description": "Allies in your back 2 rows gain <TFTCurveTable row=\"AbilityPowerPcntPerFrontLiner\" format=\"percent\"/> Ability Power and <TFTCurveTable row=\"AttackDamagePcntPerFrontLiner\" format=\"percent\"/> Attack Damage for each ally that starts combat in your front row.",
         "description_zh": "戰鬥開始時，我方前排每有1名友軍，後2排的友軍獲得<TFTCurveTable row=\"AbilityPowerPcntPerFrontLiner\" format=\"percent\"/>魔攻和<TFTCurveTable row=\"AttackDamagePcntPerFrontLiner\" format=\"percent\"/>物攻。",
         "curveValues": {
           "AbilityPowerPcntPerFrontLiner": [
@@ -7153,8 +7171,8 @@
       "apiName": "DA_LevelUp",
       "name": "Level Up!",
       "name_zh": "升級！",
-      "description": "When you buy XP, gain an additional 2. Gain 10 immediately.",
-      "description_zh": "購買經驗值時，額外獲得2經驗值。立即獲得10經驗值。",
+      "description": "When you buy XP, gain an additional 2. Gain 8 immediately.",
+      "description_zh": "購買經驗值時，額外獲得2經驗值。立即獲得8經驗值。",
       "tier": "Prismatic",
       "type": "regular",
       "rounds": [
@@ -7179,7 +7197,7 @@
           "InstantXP": [
             [
               1,
-              10
+              8
             ]
           ]
         },
@@ -7193,7 +7211,7 @@
           "InstantXP": [
             [
               1,
-              10
+              8
             ]
           ]
         }
@@ -7243,8 +7261,8 @@
       "apiName": "DA_MadScience",
       "name": "Mad Science",
       "name_zh": "瘋狂科學",
-      "description": "Each ally randomly becomes huge or tiny.\n\nHuge units gain 12% max Health and 20% Attack Damage and Ability Power. Tiny units gain 11% Durability and 20% Attack Speed",
-      "description_zh": "每個友軍會隨機變大或變小。\n\n巨大單位獲得12%最大生命與20%物攻和魔攻。迷你單位獲得11%續戰力與20%攻速",
+      "description": "Each ally randomly becomes huge or tiny.\n\nHuge allies gain 12% max Health and 16% Attack Damage and Ability Power. Tiny allies gain 11% Durability and 16% Attack Speed",
+      "description_zh": "每個友軍會隨機變大或變小。\n\n大型友軍獲得12%最大生命與16%物攻和魔攻。小型友友獲得11%續戰力和16%攻速",
       "tier": "Prismatic",
       "type": "regular",
       "rounds": [
@@ -7258,8 +7276,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Each ally randomly becomes huge or tiny.\r\n\r\nHuge units gain <TFTCurveTable row=\"HugeMaxHP\" format=\"percentMinusOne\"/> max Health and <TFTCurveTable row=\"HugeADAP\" format=\"percent\"/> Attack Damage and Ability Power. Tiny units gain <TFTCurveTable row=\"TinyDurability\" format=\"invertedPercent\"/> Durability and <TFTCurveTable row=\"TinyAS\" format=\"percentMinusOne\"/> Attack Speed",
-        "description_zh": "每個友軍會隨機變大或變小。\r\n\r\n巨大單位獲得<TFTCurveTable row=\"HugeMaxHP\" format=\"percentMinusOne\"/>最大生命與<TFTCurveTable row=\"HugeADAP\" format=\"percent\"/>物攻和魔攻。迷你單位獲得<TFTCurveTable row=\"TinyDurability\" format=\"invertedPercent\"/>續戰力與<TFTCurveTable row=\"TinyAS\" format=\"percentMinusOne\"/>攻速",
+        "description": "Each ally randomly becomes huge or tiny.\r\n\r\nHuge allies gain <TFTCurveTable row=\"HugeMaxHP\" format=\"percentMinusOne\"/> max Health and <TFTCurveTable row=\"HugeADAP\" format=\"percent\"/> Attack Damage and Ability Power. Tiny allies gain <TFTCurveTable row=\"TinyDurability\" format=\"invertedPercent\"/> Durability and <TFTCurveTable row=\"TinyAS\" format=\"percentMinusOne\"/> Attack Speed",
+        "description_zh": "每個友軍會隨機變大或變小。\r\n\r\n大型友軍獲得<TFTCurveTable row=\"HugeMaxHP\" format=\"percentMinusOne\"/>最大生命與<TFTCurveTable row=\"HugeADAP\" format=\"percent\"/>物攻和魔攻。小型友友獲得<TFTCurveTable row=\"TinyDurability\" format=\"invertedPercent\"/>續戰力和<TFTCurveTable row=\"TinyAS\" format=\"percentMinusOne\"/>攻速",
         "curveValues": {
           "HugeMaxHP": [
             [
@@ -7270,7 +7288,7 @@
           "HugeADAP": [
             [
               1,
-              0.2
+              0.16
             ]
           ],
           "TinyDurability": [
@@ -7282,7 +7300,7 @@
           "TinyAS": [
             [
               1,
-              1.2
+              1.16
             ]
           ]
         },
@@ -7296,7 +7314,7 @@
           "HugeADAP": [
             [
               1,
-              0.2
+              0.16
             ]
           ],
           "TinyDurability": [
@@ -7308,7 +7326,7 @@
           "TinyAS": [
             [
               1,
-              1.2
+              1.16
             ]
           ],
           "HugeScale": [
@@ -7365,7 +7383,7 @@
           "MR_Gold": [
             [
               1,
-              50
+              55
             ]
           ],
           "MR_Silver": [
@@ -7377,7 +7395,7 @@
           "Armor_Gold": [
             [
               1,
-              50
+              55
             ]
           ]
         }
@@ -7388,8 +7406,8 @@
       "apiName": "DA_MakeshiftArmorII",
       "name": "Makeshift Armor II",
       "name_zh": "臨時戰甲II",
-      "description": "Champions without items equipped gain 50 Armor and Magic Resist.",
-      "description_zh": "未裝備道具的英雄增加50雙防。",
+      "description": "Champions without items equipped gain 55 Armor and Magic Resist.",
+      "description_zh": "未裝備道具的英雄增加55雙防。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -7408,7 +7426,7 @@
           "Armor_Gold": [
             [
               1,
-              50
+              55
             ]
           ]
         },
@@ -7422,7 +7440,7 @@
           "MR_Gold": [
             [
               1,
-              50
+              55
             ]
           ],
           "MR_Silver": [
@@ -7434,7 +7452,7 @@
           "Armor_Gold": [
             [
               1,
-              50
+              55
             ]
           ]
         }
@@ -8100,8 +8118,8 @@
     {
       "id": "DA_PandorasBox||Prismatic|3-2",
       "apiName": "DA_PandorasBox",
-      "name": "Pandora's Box",
-      "name_zh": "潘朵拉的寶盒",
+      "name": "Supercombobulator",
+      "name_zh": "超級重整裝置",
       "description": "Champions on your board permanently transform into random champions 1 cost tier higher (max 5). Then reforge all of your items, gain a random gold augment, and gain a random completed item.",
       "description_zh": "我方盤面上的英雄永久變成高1費的隨機英雄(上限為5費)。隨後重鑄所有道具，獲得一個隨機金級增幅裝置，並獲得一個隨機完整道具。",
       "tier": "Prismatic",
@@ -8409,8 +8427,8 @@
       "apiName": "DA_19_PyramidScheme",
       "name": "Pyramid Scheme",
       "name_zh": "金字塔計畫",
-      "description": "After fighting a player who isn't in the Pyramid Scheme, steal 3 gold from them and give them a weaker copy of this augment. \n\nRound Start: Gain 1 gold per player in the Scheme, or 10 gold if all players are in the Scheme",
-      "description_zh": "和尚未加入金字塔計畫的對手對戰，就從他身上偷取3金錢，並給予對手此增幅裝置的弱化版本。\n\n回合開始：計畫中每多一個玩家就可獲得1金錢，如所有玩家都在計劃中則可獲得10金錢。",
+      "description": "After fighting a player who isn't in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment. \n\nRound Start: Gain 1 gold per player in the Scheme, or 10 gold if all players are in the Scheme",
+      "description_zh": "和尚未加入金字塔計畫的對手對戰，就從他身上偷取1金錢，並給予對手此增幅裝置的弱化版本。\n\n回合開始：計畫中每多一個玩家就可獲得1金錢，如所有玩家都在計劃中則可獲得10金錢。",
       "tier": "Prismatic",
       "type": "regular",
       "rounds": [
@@ -8429,7 +8447,7 @@
           "GoldToSteal": [
             [
               1,
-              3
+              1
             ]
           ],
           "GoldPerPlayer": [
@@ -8449,7 +8467,7 @@
           "GoldToSteal": [
             [
               1,
-              3
+              1
             ]
           ],
           "GoldPerPlayer": [
@@ -8478,8 +8496,8 @@
       "apiName": "DA_19_PyramidScheme_Level2",
       "name": "Pyramid Scheme, Level 2",
       "name_zh": "金字塔計畫，等級2",
-      "description": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 2 gold from them and give them a weaker copy of this augment.",
-      "description_zh": "戰鬥開始：如果你的對手尚未加入金字塔計畫，就會從對手身上偷取2金錢，並給予對手此增幅裝置的弱化版本。",
+      "description": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment.",
+      "description_zh": "戰鬥開始：如果你的對手尚未加入金字塔計畫，就會從對手身上偷取1金錢，並給予對手此增幅裝置的弱化版本。",
       "tier": "Silver",
       "type": "regular",
       "rounds": [],
@@ -8496,7 +8514,7 @@
           "GoldToSteal": [
             [
               1,
-              2
+              1
             ]
           ]
         },
@@ -8504,7 +8522,7 @@
           "GoldToSteal": [
             [
               1,
-              2
+              1
             ]
           ]
         }
@@ -9330,6 +9348,162 @@
       }
     },
     {
+      "id": "DA_SpreadingRoots|CT_SpreadingRoots|Gold|2-1",
+      "apiName": "DA_SpreadingRoots",
+      "name": "Spreading Roots",
+      "name_zh": "荊棘蔓延",
+      "description": "Gain a random Emblem. After 3 combats, gain another.",
+      "description_zh": "獲得1枚隨機徽章。3場戰鬥後，再獲得1枚。",
+      "tier": "Gold",
+      "type": "regular",
+      "rounds": [
+        "2-1"
+      ],
+      "traits": [],
+      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_spreadingroots.png",
+      "missing_values": [],
+      "missing_values_zh": [],
+      "conflicting_values": [],
+      "dynamic": false,
+      "source_data": {
+        "description": "Gain a random Emblem. After <TFTCurveTable row=\"Delay\"/> combats, gain another.",
+        "description_zh": "獲得1枚隨機徽章。<TFTCurveTable row=\"Delay\"/>場戰鬥後，再獲得1枚。",
+        "curveValues": {
+          "Delay": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "curveTable": {
+          "EmblemAmount": [
+            [
+              1,
+              1
+            ]
+          ],
+          "GoldAmount": [
+            [
+              1,
+              0
+            ]
+          ],
+          "GoldAmount+": [
+            [
+              1,
+              2
+            ]
+          ],
+          "ReforgerAmount+": [
+            [
+              1,
+              1
+            ]
+          ],
+          "EmblemAmount+": [
+            [
+              1,
+              2
+            ]
+          ],
+          "Delay": [
+            [
+              1,
+              3
+            ]
+          ],
+          "EmblemAmountDelayed": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "DA_SpreadingRootsPlus|CT_SpreadingRoots|Gold|3-2",
+      "apiName": "DA_SpreadingRootsPlus",
+      "name": "Spreading Roots+",
+      "name_zh": "荊棘蔓延+",
+      "description": "Gain 2 random Emblems and 2 gold.",
+      "description_zh": "獲得2枚隨機徽章及2金錢。",
+      "tier": "Gold",
+      "type": "regular",
+      "rounds": [
+        "3-2"
+      ],
+      "traits": [],
+      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_spreadingroots.png",
+      "missing_values": [],
+      "missing_values_zh": [],
+      "conflicting_values": [],
+      "dynamic": false,
+      "source_data": {
+        "description": "Gain <TFTCurveTable row=\"EmblemAmount+\"/> random Emblems and <TFTCurveTable row=\"GoldAmount+\"/> gold.",
+        "description_zh": "獲得<TFTCurveTable row=\"EmblemAmount+\"/>枚隨機徽章及<TFTCurveTable row=\"GoldAmount+\"/>金錢。",
+        "curveValues": {
+          "EmblemAmount+": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GoldAmount+": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "curveTable": {
+          "EmblemAmount": [
+            [
+              1,
+              1
+            ]
+          ],
+          "GoldAmount": [
+            [
+              1,
+              0
+            ]
+          ],
+          "GoldAmount+": [
+            [
+              1,
+              2
+            ]
+          ],
+          "ReforgerAmount+": [
+            [
+              1,
+              1
+            ]
+          ],
+          "EmblemAmount+": [
+            [
+              1,
+              2
+            ]
+          ],
+          "Delay": [
+            [
+              1,
+              3
+            ]
+          ],
+          "EmblemAmountDelayed": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
       "id": "DA_StandUnited|CT_StandUnited|Silver|3-2,4-2",
       "apiName": "DA_StandUnited",
       "name": "Stand United",
@@ -9767,8 +9941,8 @@
       "apiName": "DA_SubmitToThePit",
       "name": "Submit to the Pit",
       "name_zh": "進入衝撞區",
-      "description": "Your and your opponent’s front 2 rows are The Pit. Allies gain 3% Attack Damage and Ability Power for every second they are in The Pit.",
-      "description_zh": "你和對手的前兩排是衝撞區。友軍位於衝撞區時，每秒獲得3%物攻與魔攻。",
+      "description": "Your and your opponent’s front 2 rows are The Pit. Allies gain 2.5% Attack Damage and Ability Power for every second they are in The Pit.",
+      "description_zh": "你和對手的前兩排是衝撞區。友軍位於衝撞區時，每秒獲得2.5%物攻與魔攻。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -9788,7 +9962,7 @@
           "AttackDamageAndAbilityPowerPerSecond": [
             [
               1,
-              0.03
+              0.025
             ]
           ]
         },
@@ -9814,7 +9988,7 @@
           "AttackDamageAndAbilityPowerPerSecond": [
             [
               1,
-              0.03
+              0.025
             ]
           ]
         }
@@ -9895,8 +10069,8 @@
       "apiName": "DA_RanduinsOmenAugment",
       "name": "Randuin's Omen",
       "name_zh": "蘭頓之兆",
-      "description": "Gain a Randuin's Omen, an item which grants 33 Armor and Magic Resist to the holder and allies within 1 hex.",
-      "description_zh": "獲得蘭頓之兆，這個道具會賦予裝備者以及1格內的友軍33雙防。",
+      "description": "Gain a Randuin's Omen, an item which grants 40 Armor and Magic Resist to the holder and allies within 1 hex.",
+      "description_zh": "獲得蘭頓之兆，這個道具會賦予裝備者以及1格內的友軍40雙防。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -9916,7 +10090,7 @@
           "AllyResists": [
             [
               1,
-              33
+              40
             ]
           ],
           "AllyHexes": [
@@ -9942,7 +10116,7 @@
           "AllyResists": [
             [
               1,
-              33
+              40
             ]
           ]
         }
@@ -10303,6 +10477,144 @@
             [
               1,
               0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "DA_TheTraitTree|CT_TheTraitTree|Prismatic|2-1",
+      "apiName": "DA_TheTraitTree",
+      "name": "The Trait Tree",
+      "name_zh": "特性神木",
+      "description": "Gain 3 random Emblems and 2 gold.",
+      "description_zh": "獲得3枚隨機徽章及2金錢。",
+      "tier": "Prismatic",
+      "type": "regular",
+      "rounds": [
+        "2-1"
+      ],
+      "traits": [],
+      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_thetraittree.png",
+      "missing_values": [],
+      "missing_values_zh": [],
+      "conflicting_values": [],
+      "dynamic": false,
+      "source_data": {
+        "description": "Gain <TFTCurveTable row=\"EmblemAmount\"/> random Emblems and <TFTCurveTable row=\"GoldAmount\"/> gold.",
+        "description_zh": "獲得<TFTCurveTable row=\"EmblemAmount\"/>枚隨機徽章及<TFTCurveTable row=\"GoldAmount\"/>金錢。",
+        "curveValues": {
+          "EmblemAmount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldAmount": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "curveTable": {
+          "EmblemAmount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldAmount": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GoldAmount+": [
+            [
+              1,
+              4
+            ]
+          ],
+          "ReforgerAmount+": [
+            [
+              1,
+              1
+            ]
+          ],
+          "EmblemAmount+": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "DA_TheTraitTreePlus|CT_TheTraitTree|Prismatic|3-2",
+      "apiName": "DA_TheTraitTreePlus",
+      "name": "The Trait Tree+",
+      "name_zh": "特性神木+",
+      "description": "Gain 3 random Emblems, a Reforger, and 4 gold.",
+      "description_zh": "獲得3枚隨機徽章、1台重鑄器，以及4金錢。",
+      "tier": "Prismatic",
+      "type": "regular",
+      "rounds": [
+        "3-2"
+      ],
+      "traits": [],
+      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_thetraittree.png",
+      "missing_values": [],
+      "missing_values_zh": [],
+      "conflicting_values": [],
+      "dynamic": false,
+      "source_data": {
+        "description": "Gain <TFTCurveTable row=\"EmblemAmount+\"/> random Emblems, a Reforger, and <TFTCurveTable row=\"GoldAmount+\"/> gold.",
+        "description_zh": "獲得<TFTCurveTable row=\"EmblemAmount+\"/>枚隨機徽章、1台重鑄器，以及<TFTCurveTable row=\"GoldAmount+\"/>金錢。",
+        "curveValues": {
+          "EmblemAmount+": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldAmount+": [
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        "curveTable": {
+          "EmblemAmount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldAmount": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GoldAmount+": [
+            [
+              1,
+              4
+            ]
+          ],
+          "ReforgerAmount+": [
+            [
+              1,
+              1
+            ]
+          ],
+          "EmblemAmount+": [
+            [
+              1,
+              3
             ]
           ]
         }
@@ -10683,6 +10995,51 @@
             [
               1,
               8
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "DA_TraitLadder|CT_TraitLadder|Prismatic|2-1",
+      "apiName": "DA_TraitLadder",
+      "name": "Trait Ladder",
+      "name_zh": "特性階梯",
+      "description": "Gain a random emblem. After fielding 2 non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward.",
+      "description_zh": "獲得1枚隨機徽章。在一場玩家戰鬥中部署2項非唯一特性後，獲得獎勵。然後提高所需特性數量和獎勵規模。",
+      "tier": "Prismatic",
+      "type": "regular",
+      "rounds": [
+        "2-1"
+      ],
+      "traits": [],
+      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_trait_ladder.png",
+      "missing_values": [],
+      "missing_values_zh": [],
+      "conflicting_values": [],
+      "dynamic": false,
+      "source_data": {
+        "description": "Gain a random emblem. After fielding <TFTCurveTable row=\"LowestTraitBreakpoint\"/> non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward.",
+        "description_zh": "獲得1枚隨機徽章。在一場玩家戰鬥中部署<TFTCurveTable row=\"LowestTraitBreakpoint\"/>項非唯一特性後，獲得獎勵。然後提高所需特性數量和獎勵規模。",
+        "curveValues": {
+          "LowestTraitBreakpoint": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "curveTable": {
+          "LowestTraitBreakpoint": [
+            [
+              1,
+              2
+            ]
+          ],
+          "StartingEmblemNum": [
+            [
+              1,
+              1
             ]
           ]
         }
@@ -12081,8 +12438,8 @@
       "apiName": "DA_CognitiveOverload",
       "name": "Cognitive Overload",
       "name_zh": "認知超載",
-      "description": "Gain 7 gold, 1 2-star 1-cost champion, 1 2-cost champion, 2 3-cost champions, 1 XP, and 1 Shop reroll.",
-      "description_zh": "獲得7金錢、1個2星1費英雄、1個2費英雄、2個3費英雄、1經驗值，以及1次商店重抽機會。",
+      "description": "Gain 11 gold, 1 2-star 1-cost champion, 1 2-cost champion, 2 3-cost champions, 1 XP, and 1 Shop reroll.",
+      "description_zh": "獲得11金錢、1個2星1費英雄、1個2費英雄、2個3費英雄、1經驗值，以及1次商店重抽機會。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -12101,7 +12458,7 @@
           "NumGold": [
             [
               1,
-              7
+              11
             ]
           ],
           "NumChamp": [
@@ -12163,7 +12520,7 @@
           "NumGold": [
             [
               1,
-              7
+              11
             ]
           ],
           "NumChamp": [
@@ -12405,7 +12762,7 @@
       "apiName": "DA_CryMeARiver",
       "name": "Cry Me A River",
       "name_zh": "淚如泉湧",
-      "description": "Gain a Tear of the Goddess. Your team gains 1 Mana Regen. After 12 seconds in combat, increase this to 3.",
+      "description": "Gain a Tear Of The Goddess. Your team gains 1 Mana Regen. After 12 seconds in combat, increase this to 3.",
       "description_zh": "獲得1滴女神之淚。我方隊伍獲得1魔力回復。戰鬥開始12秒後，提升至3。",
       "tier": "Gold",
       "type": "regular",
@@ -12420,7 +12777,7 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Tear of the Goddess. Your team gains <TFTCurveTable row=\"RegenBonus\"/> Mana Regen. After <TFTCurveTable row=\"UpgradeDelay\"/> seconds in combat, increase this to <TFTCurveTable row=\"UpgradedRegenBonus\"/>.",
+        "description": "Gain a Tear Of The Goddess. Your team gains <TFTCurveTable row=\"RegenBonus\"/> Mana Regen. After <TFTCurveTable row=\"UpgradeDelay\"/> seconds in combat, increase this to <TFTCurveTable row=\"UpgradedRegenBonus\"/>.",
         "description_zh": "獲得1滴女神之淚。我方隊伍獲得<TFTCurveTable row=\"RegenBonus\"/>魔力回復。戰鬥開始<TFTCurveTable row=\"UpgradeDelay\"/>秒後，提升至<TFTCurveTable row=\"UpgradedRegenBonus\"/>。",
         "curveValues": {
           "RegenBonus": [
@@ -12545,7 +12902,7 @@
       "apiName": "DA_CyberneticUplink_Gold",
       "name": "Cybernetic Uplink",
       "name_zh": "模控機械上鏈",
-      "description": "Your champions holding an item gain 100 Health and 2 Mana Regen. Gain a Tear of the Goddess.",
+      "description": "Your champions holding an item gain 100 Health and 2 Mana Regen. Gain a Tear Of The Goddess.",
       "description_zh": "裝備道具的我方英雄增加100生命，並獲得2魔力回復。獲得1滴女神之淚。",
       "tier": "Gold",
       "type": "regular",
@@ -12560,7 +12917,7 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Your champions holding an item gain <TFTCurveTable row=\"HPFromGold\"/> Health and <TFTCurveTable row=\"ManaRegenFromGold\"/> Mana Regen. Gain a Tear of the Goddess.",
+        "description": "Your champions holding an item gain <TFTCurveTable row=\"HPFromGold\"/> Health and <TFTCurveTable row=\"ManaRegenFromGold\"/> Mana Regen. Gain a Tear Of The Goddess.",
         "description_zh": "裝備道具的我方英雄增加<TFTCurveTable row=\"HPFromGold\"/>生命，並獲得<TFTCurveTable row=\"ManaRegenFromGold\"/>魔力回復。獲得1滴女神之淚。",
         "curveValues": {
           "HPFromGold": [
@@ -12723,8 +13080,8 @@
       "apiName": "DA_Dummify",
       "name": "Dummify",
       "name_zh": "鈍化",
-      "description": "Lose all champions on your board and bench. Gain a Training Dummy with 60% of their combined health. The dummy gains 1150 Health per stage. Gain a random non-tank 2-star 2 cost champion.",
-      "description_zh": "失去我方盤面和備戰區中所有英雄。獲得1個訓練假人，生命為所有英雄生命總和的60%。假人在每個階段都會獲得1150生命。獲得1名隨機非坦克的2星2費英雄。",
+      "description": "Lose all champions on your board and bench. Gain a Training Dummy with 75% of their combined health. The dummy gains 1150 Health per stage. Gain a random non-tank 2-star 2 cost champion.",
+      "description_zh": "失去我方盤面和備戰區中所有英雄。獲得1個訓練假人，生命為所有英雄生命總和的75%。假人在每個階段都會獲得1150生命。獲得1名隨機非坦克的2星2費英雄。",
       "tier": "Silver",
       "type": "regular",
       "rounds": [
@@ -12743,7 +13100,7 @@
           "CombinedHealthPercentage": [
             [
               1,
-              0.6
+              0.75
             ]
           ],
           "HealthGainPerStage": [
@@ -12757,7 +13114,7 @@
           "CombinedHealthPercentage": [
             [
               1,
-              0.6
+              0.75
             ]
           ],
           "HealthGainPerStage": [
@@ -12991,7 +13348,7 @@
       "apiName": "DA_FlowingTears",
       "name": "Flowing Tears",
       "name_zh": "淚光閃閃",
-      "description": "Gain a Tear of the Goddess. After your champions spend 7000 Mana, gain 2 more.",
+      "description": "Gain a Tear Of The Goddess. After your champions spend 7000 Mana, gain 2 more.",
       "description_zh": "獲得1滴女神之淚。我方英雄消耗7000魔力後，再獲得2滴。",
       "tier": "Silver",
       "type": "regular",
@@ -13005,7 +13362,7 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Tear of the Goddess. After your champions spend <TFTCurveTable row=\"CompletionManaRequired\"/> Mana, gain <TFTCurveTable row=\"CompletionNumRewards\"/> more.",
+        "description": "Gain a Tear Of The Goddess. After your champions spend <TFTCurveTable row=\"CompletionManaRequired\"/> Mana, gain <TFTCurveTable row=\"CompletionNumRewards\"/> more.",
         "description_zh": "獲得1滴女神之淚。我方英雄消耗<TFTCurveTable row=\"CompletionManaRequired\"/>魔力後，再獲得<TFTCurveTable row=\"CompletionNumRewards\"/>滴。",
         "curveValues": {
           "CompletionManaRequired": [
@@ -14817,8 +15174,8 @@
       "apiName": "DA_PromisedProtection",
       "name": "Promised Protection",
       "name_zh": "誓言守護",
-      "description": "Gain a Protector's Vow. Protector's Vow grants its holder 20% additional Mana from all sources and 175 max Health.",
-      "description_zh": "獲得1個保衛者之誓。保衛者之誓的裝備者從所有來源額外獲得20%魔力和175最大生命。",
+      "description": "Gain a Protector's Vow. Protector's Vow grants its holder 15% additional Mana from all sources and 175 max Health.",
+      "description_zh": "獲得1個保衛者之誓。保衛者之誓的裝備者從所有來源額外獲得15%魔力和175最大生命。",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -14838,7 +15195,7 @@
           "IncomingManaIncreasePercentage": [
             [
               1,
-              0.2
+              0.15
             ]
           ],
           "FlatHP": [
@@ -14852,7 +15209,7 @@
           "IncomingManaIncreasePercentage": [
             [
               1,
-              0.2
+              0.15
             ]
           ],
           "FlatHP": [
@@ -15736,162 +16093,6 @@
       }
     },
     {
-      "id": "DA_SpreadingRoots|CT_SpreadingRoots|Gold|2-1",
-      "apiName": "DA_SpreadingRoots",
-      "name": "Spreading Roots",
-      "name_zh": "荊棘蔓延",
-      "description": "Gain a random Emblems. After 3 combats, gain another.",
-      "description_zh": "獲得1枚隨機徽章。3場戰鬥後，再獲得1枚。",
-      "tier": "Gold",
-      "type": "regular",
-      "rounds": [
-        "2-1"
-      ],
-      "traits": [],
-      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_spreadingroots.png",
-      "missing_values": [],
-      "missing_values_zh": [],
-      "conflicting_values": [],
-      "dynamic": false,
-      "source_data": {
-        "description": "Gain a random Emblems. After <TFTCurveTable row=\"Delay\"/> combats, gain another.",
-        "description_zh": "獲得1枚隨機徽章。<TFTCurveTable row=\"Delay\"/>場戰鬥後，再獲得1枚。",
-        "curveValues": {
-          "Delay": [
-            [
-              1,
-              3
-            ]
-          ]
-        },
-        "curveTable": {
-          "EmblemAmount": [
-            [
-              1,
-              1
-            ]
-          ],
-          "GoldAmount": [
-            [
-              1,
-              0
-            ]
-          ],
-          "GoldAmount+": [
-            [
-              1,
-              2
-            ]
-          ],
-          "ReforgerAmount+": [
-            [
-              1,
-              1
-            ]
-          ],
-          "EmblemAmount+": [
-            [
-              1,
-              2
-            ]
-          ],
-          "Delay": [
-            [
-              1,
-              3
-            ]
-          ],
-          "EmblemAmountDelayed": [
-            [
-              1,
-              1
-            ]
-          ]
-        }
-      }
-    },
-    {
-      "id": "DA_SpreadingRootsPlus|CT_SpreadingRoots|Gold|3-2",
-      "apiName": "DA_SpreadingRootsPlus",
-      "name": "Spreading Roots+",
-      "name_zh": "荊棘蔓延+",
-      "description": "Gain 2 random Emblems and 2 gold.",
-      "description_zh": "獲得2枚隨機徽章及2金錢。",
-      "tier": "Gold",
-      "type": "regular",
-      "rounds": [
-        "3-2"
-      ],
-      "traits": [],
-      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_spreadingroots.png",
-      "missing_values": [],
-      "missing_values_zh": [],
-      "conflicting_values": [],
-      "dynamic": false,
-      "source_data": {
-        "description": "Gain <TFTCurveTable row=\"EmblemAmount+\"/> random Emblems and <TFTCurveTable row=\"GoldAmount+\"/> gold.",
-        "description_zh": "獲得<TFTCurveTable row=\"EmblemAmount+\"/>枚隨機徽章及<TFTCurveTable row=\"GoldAmount+\"/>金錢。",
-        "curveValues": {
-          "EmblemAmount+": [
-            [
-              1,
-              2
-            ]
-          ],
-          "GoldAmount+": [
-            [
-              1,
-              2
-            ]
-          ]
-        },
-        "curveTable": {
-          "EmblemAmount": [
-            [
-              1,
-              1
-            ]
-          ],
-          "GoldAmount": [
-            [
-              1,
-              0
-            ]
-          ],
-          "GoldAmount+": [
-            [
-              1,
-              2
-            ]
-          ],
-          "ReforgerAmount+": [
-            [
-              1,
-              1
-            ]
-          ],
-          "EmblemAmount+": [
-            [
-              1,
-              2
-            ]
-          ],
-          "Delay": [
-            [
-              1,
-              3
-            ]
-          ],
-          "EmblemAmountDelayed": [
-            [
-              1,
-              1
-            ]
-          ]
-        }
-      }
-    },
-    {
       "id": "DA_SweetTreats|CT_SweetTreats|Prismatic|3-2,4-2",
       "apiName": "DA_SweetTreats",
       "name": "Sweet Treats",
@@ -16074,7 +16275,7 @@
       "name": "The Golden Dragon",
       "name_zh": "黃金巨龍",
       "description": "Gain a Mogul's Mail. Champions holding Mogul's Mail take up +1 team slot but gain 600 Health and 15% Durability.\n\nMogul's Mail gives gold as well as combat power.\nDragonlands Championship, 2022",
-      "description_zh": "獲得1件權貴之甲。持有權貴之甲的英雄會占用1個隊伍人口，但會增加600生命與15%續戰力。\n\n權貴之甲會賦予金錢及戰鬥力。\n2022「龍之國度」冠軍賽",
+      "description_zh": "獲得1件權貴之甲。持有權貴之甲的英雄會占用 +1個隊伍人口，但會增加600生命與15%續戰力。\n\n權貴之甲會賦予金錢及戰鬥力。\n2022「龍之國度」冠軍賽",
       "tier": "Gold",
       "type": "regular",
       "rounds": [
@@ -16088,7 +16289,7 @@
       "dynamic": false,
       "source_data": {
         "description": "Gain a Mogul's Mail. Champions holding Mogul's Mail take up +<TFTCurveTable row=\"IncreasedTeamSizeContribution\"/> team slot but gain <TFTCurveTable row=\"BonusHealth\"/> Health and <TFTCurveTable row=\"BonusDurability\" format=\"percent\"/> Durability.\r\n\r\n<Rules>Mogul's Mail gives gold as well as combat power.</>\r\n<Rules>Dragonlands Championship, 2022</>",
-        "description_zh": "獲得1件權貴之甲。持有權貴之甲的英雄會占用<TFTCurveTable row=\"IncreasedTeamSizeContribution\"/>個隊伍人口，但會增加<TFTCurveTable row=\"BonusHealth\"/>生命與<TFTCurveTable row=\"BonusDurability\" format=\"percent\"/>續戰力。\r\n\r\n<Rules>權貴之甲會賦予金錢及戰鬥力。</>\r\n<Rules>2022「龍之國度」冠軍賽</>",
+        "description_zh": "獲得1件權貴之甲。持有權貴之甲的英雄會占用 +<TFTCurveTable row=\"IncreasedTeamSizeContribution\"/>個隊伍人口，但會增加<TFTCurveTable row=\"BonusHealth\"/>生命與<TFTCurveTable row=\"BonusDurability\" format=\"percent\"/>續戰力。\r\n\r\n<Rules>權貴之甲會賦予金錢及戰鬥力。</>\r\n<Rules>2022「龍之國度」冠軍賽</>",
         "curveValues": {
           "IncreasedTeamSizeContribution": [
             [
@@ -16197,189 +16398,6 @@
             [
               1,
               0
-            ]
-          ]
-        }
-      }
-    },
-    {
-      "id": "DA_TheTraitTree|CT_TheTraitTree|Prismatic|2-1",
-      "apiName": "DA_TheTraitTree",
-      "name": "The Trait Tree",
-      "name_zh": "特性神木",
-      "description": "Gain 3 random Emblems and 2 gold.",
-      "description_zh": "獲得3枚隨機徽章及2金錢。",
-      "tier": "Prismatic",
-      "type": "regular",
-      "rounds": [
-        "2-1"
-      ],
-      "traits": [],
-      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_thetraittree.png",
-      "missing_values": [],
-      "missing_values_zh": [],
-      "conflicting_values": [],
-      "dynamic": false,
-      "source_data": {
-        "description": "Gain <TFTCurveTable row=\"EmblemAmount\"/> random Emblems and <TFTCurveTable row=\"GoldAmount\"/> gold.",
-        "description_zh": "獲得<TFTCurveTable row=\"EmblemAmount\"/>枚隨機徽章及<TFTCurveTable row=\"GoldAmount\"/>金錢。",
-        "curveValues": {
-          "EmblemAmount": [
-            [
-              1,
-              3
-            ]
-          ],
-          "GoldAmount": [
-            [
-              1,
-              2
-            ]
-          ]
-        },
-        "curveTable": {
-          "EmblemAmount": [
-            [
-              1,
-              3
-            ]
-          ],
-          "GoldAmount": [
-            [
-              1,
-              2
-            ]
-          ],
-          "GoldAmount+": [
-            [
-              1,
-              4
-            ]
-          ],
-          "ReforgerAmount+": [
-            [
-              1,
-              1
-            ]
-          ],
-          "EmblemAmount+": [
-            [
-              1,
-              3
-            ]
-          ]
-        }
-      }
-    },
-    {
-      "id": "DA_TheTraitTreePlus|CT_TheTraitTree|Prismatic|3-2",
-      "apiName": "DA_TheTraitTreePlus",
-      "name": "The Trait Tree+",
-      "name_zh": "特性神木+",
-      "description": "Gain 3 random Emblems, a Reforger, and 4 gold.",
-      "description_zh": "獲得3枚隨機徽章、1台重鑄器，以及4金錢。",
-      "tier": "Prismatic",
-      "type": "regular",
-      "rounds": [
-        "3-2"
-      ],
-      "traits": [],
-      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_thetraittree.png",
-      "missing_values": [],
-      "missing_values_zh": [],
-      "conflicting_values": [],
-      "dynamic": false,
-      "source_data": {
-        "description": "Gain <TFTCurveTable row=\"EmblemAmount+\"/> random Emblems, a Reforger, and <TFTCurveTable row=\"GoldAmount+\"/> gold.",
-        "description_zh": "獲得<TFTCurveTable row=\"EmblemAmount+\"/>枚隨機徽章、1台重鑄器，以及<TFTCurveTable row=\"GoldAmount+\"/>金錢。",
-        "curveValues": {
-          "EmblemAmount+": [
-            [
-              1,
-              3
-            ]
-          ],
-          "GoldAmount+": [
-            [
-              1,
-              4
-            ]
-          ]
-        },
-        "curveTable": {
-          "EmblemAmount": [
-            [
-              1,
-              3
-            ]
-          ],
-          "GoldAmount": [
-            [
-              1,
-              2
-            ]
-          ],
-          "GoldAmount+": [
-            [
-              1,
-              4
-            ]
-          ],
-          "ReforgerAmount+": [
-            [
-              1,
-              1
-            ]
-          ],
-          "EmblemAmount+": [
-            [
-              1,
-              3
-            ]
-          ]
-        }
-      }
-    },
-    {
-      "id": "DA_TraitLadder|CT_TraitLadder|Prismatic|2-1",
-      "apiName": "DA_TraitLadder",
-      "name": "Trait Ladder",
-      "name_zh": "特性階梯",
-      "description": "Gain a random emblem. After fielding 2 non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward.",
-      "description_zh": "獲得1枚隨機徽章。在一場玩家戰鬥中部署2項非唯一特性後，獲得獎勵。然後提高所需特性數量和獎勵規模。",
-      "tier": "Prismatic",
-      "type": "regular",
-      "rounds": [
-        "2-1"
-      ],
-      "traits": [],
-      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_trait_ladder.png",
-      "missing_values": [],
-      "missing_values_zh": [],
-      "conflicting_values": [],
-      "dynamic": false,
-      "source_data": {
-        "description": "Gain a random emblem. After fielding <TFTCurveTable row=\"LowestTraitBreakpoint\"/> non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward.",
-        "description_zh": "獲得1枚隨機徽章。在一場玩家戰鬥中部署<TFTCurveTable row=\"LowestTraitBreakpoint\"/>項非唯一特性後，獲得獎勵。然後提高所需特性數量和獎勵規模。",
-        "curveValues": {
-          "LowestTraitBreakpoint": [
-            [
-              1,
-              2
-            ]
-          ]
-        },
-        "curveTable": {
-          "LowestTraitBreakpoint": [
-            [
-              1,
-              2
-            ]
-          ],
-          "StartingEmblemNum": [
-            [
-              1,
-              1
             ]
           ]
         }
@@ -16746,6 +16764,57 @@
       }
     },
     {
+      "id": "DA_19_HundredPercentChanceOfSlay|CT_19_HundredPercentChanceOfSlay|Gold|3-2",
+      "apiName": "DA_19_HundredPercentChanceOfSlay",
+      "name": "100% Chance of Slay",
+      "name_zh": "驚豔全場 機率百分百",
+      "description": "Gain a Kai'Sa and an Evelynn. When your strongest Kai'Sa attacks, she and your strongest Evelynn gain 3% Critical Strike Chance. At 100%, Evelynn executes enemies below 12% Health.",
+      "description_zh": "獲得1個凱莎及1個伊芙琳。我方最強大的凱莎普攻時，她和我方最強大的伊芙琳會獲得3%暴擊率。達100%時，伊芙琳會處決生命低於12%的敵軍。",
+      "tier": "Gold",
+      "type": "regular",
+      "rounds": [
+        "3-2"
+      ],
+      "traits": [],
+      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_100percent_chance_of_slay.png",
+      "missing_values": [],
+      "missing_values_zh": [],
+      "conflicting_values": [],
+      "dynamic": false,
+      "source_data": {
+        "description": "Gain a Kai'Sa and an Evelynn. When your strongest Kai'Sa attacks, she and your strongest Evelynn gain <TFTCurveTable row=\"CritPerAttack\" format=\"percent\" precision=\"0\"/><img id=\"Icon.Critchance\"/> Critical Strike Chance. At 100%<img id=\"Icon.Critchance\"/>, Evelynn executes enemies below <TFTCurveTable row=\"ExecuteThreshold\" format=\"percent\" precision=\"0\"/> Health.",
+        "description_zh": "獲得1個凱莎及1個伊芙琳。我方最強大的凱莎普攻時，她和我方最強大的伊芙琳會獲得<TFTCurveTable row=\"CritPerAttack\" format=\"percent\" precision=\"0\"/><img id=\"Icon.Critchance\"/>暴擊率。達100%<img id=\"Icon.Critchance\"/>時，伊芙琳會處決生命低於<TFTCurveTable row=\"ExecuteThreshold\" format=\"percent\" precision=\"0\"/>的敵軍。",
+        "curveValues": {
+          "CritPerAttack": [
+            [
+              1,
+              0.03
+            ]
+          ],
+          "ExecuteThreshold": [
+            [
+              1,
+              0.12
+            ]
+          ]
+        },
+        "curveTable": {
+          "CritPerAttack": [
+            [
+              1,
+              0.03
+            ]
+          ],
+          "ExecuteThreshold": [
+            [
+              1,
+              0.12
+            ]
+          ]
+        }
+      }
+    },
+    {
       "id": "DA_Kennen19_HeroAugment||Silver|2-1",
       "apiName": "DA_Kennen19_HeroAugment",
       "name": "He's Electric",
@@ -16875,8 +16944,8 @@
       "apiName": "DA_19_ArcanistCirclet",
       "name": "Arcanist Circlet",
       "name_zh": "奧術大師之環",
-      "description": "Gain an Arcanist Emblem, a Tear of the Goddess, and a Swain.",
-      "description_zh": "獲得1枚奧術大師徽章、1滴女神之淚及1個斯溫。",
+      "description": "Gain an Arcanist Emblem, a Tear Of The Goddess, a Swain, and a Karthus.",
+      "description_zh": "獲得1枚奧術大師徽章、1滴女神之淚、1個斯溫及1個卡爾瑟斯。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -16896,8 +16965,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain an Arcanist Emblem, a Tear of the Goddess, and a Swain.",
-        "description_zh": "獲得1枚奧術大師徽章、1滴女神之淚及1個斯溫。",
+        "description": "Gain an Arcanist Emblem, a Tear Of The Goddess, a Swain, and a Karthus.",
+        "description_zh": "獲得1枚奧術大師徽章、1滴女神之淚、1個斯溫及1個卡爾瑟斯。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -16907,8 +16976,8 @@
       "apiName": "DA_19_ArcanistCrown",
       "name": "Arcanist Crown",
       "name_zh": "奧術大師之冠",
-      "description": "Gain an Arcanist Emblem, a Jeweled Gauntlet, and a Swain.",
-      "description_zh": "獲得1枚奧術大師徽章、1副寶石手套及1個斯溫。",
+      "description": "Gain an Arcanist Emblem, a Jeweled Gauntlet, a Swain, and a Ziggs.",
+      "description_zh": "獲得1枚奧術大師徽章、1副寶石手套、1個斯溫及1個希格斯。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -16927,8 +16996,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain an Arcanist Emblem, a Jeweled Gauntlet, and a Swain.",
-        "description_zh": "獲得1枚奧術大師徽章、1副寶石手套及1個斯溫。",
+        "description": "Gain an Arcanist Emblem, a Jeweled Gauntlet, a Swain, and a Ziggs.",
+        "description_zh": "獲得1枚奧術大師徽章、1副寶石手套、1個斯溫及1個希格斯。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -17395,8 +17464,8 @@
       "apiName": "DA_19_HeartsteelCirclet",
       "name": "Heartsteel Circlet",
       "name_zh": "心鋼之聲之環",
-      "description": "Gain a Heartsteel Emblem, a Sparring Gloves, and a K'Sante.",
-      "description_zh": "獲得1枚心鋼之聲徽章、1副格鬥手套及1個卡桑帝。",
+      "description": "Gain a Heartsteel Emblem, a Sparring Gloves, a K'Sante, and an Ezreal.",
+      "description_zh": "獲得1枚心鋼之聲徽章、1副格鬥手套、1個卡桑帝及1個伊澤瑞爾。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17416,8 +17485,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Heartsteel Emblem, a Sparring Gloves, and a K'Sante.",
-        "description_zh": "獲得1枚心鋼之聲徽章、1副格鬥手套及1個卡桑帝。",
+        "description": "Gain a Heartsteel Emblem, a Sparring Gloves, a K'Sante, and an Ezreal.",
+        "description_zh": "獲得1枚心鋼之聲徽章、1副格鬥手套、1個卡桑帝及1個伊澤瑞爾。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -17427,8 +17496,8 @@
       "apiName": "DA_19_HeartsteelCrown",
       "name": "Heartsteel Crown",
       "name_zh": "心鋼之聲之冠",
-      "description": "Gain a Heartsteel Emblem, a Steadfast Heart, and a K'Sante.",
-      "description_zh": "獲得1枚心鋼之聲徽章、1個堅定之心及1個卡桑帝。",
+      "description": "Gain a Heartsteel Emblem, a Steadfast Heart, a K'Sante, and a Kayn.",
+      "description_zh": "獲得1枚心鋼之聲徽章、1個堅定之心、1個卡桑帝及1個慨影。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17447,8 +17516,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Heartsteel Emblem, a Steadfast Heart, and a K'Sante.",
-        "description_zh": "獲得1枚心鋼之聲徽章、1個堅定之心及1個卡桑帝。",
+        "description": "Gain a Heartsteel Emblem, a Steadfast Heart, a K'Sante, and a Kayn.",
+        "description_zh": "獲得1枚心鋼之聲徽章、1個堅定之心、1個卡桑帝及1個慨影。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -17458,8 +17527,8 @@
       "apiName": "DA_19_HeartsteelPrismaticTour",
       "name": "Heartsteel Prismatic Tour",
       "name_zh": "心鋼之聲稜鏡巡演",
-      "description": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold.\n\nHave Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!",
-      "description_zh": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、1個幸運道具寶箱及7金錢。\n\n啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
+      "description": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold.\n\nHave Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!",
+      "description_zh": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、1個幸運道具寶箱及7金錢。\n\n在隊伍中有7名心鋼之聲單位時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17478,10 +17547,36 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold.\r\n\r\n<rules>Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!</>",
-        "description_zh": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、1個幸運道具寶箱及7金錢。\r\n\r\n<rules>啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！</>",
-        "curveValues": {},
-        "curveTable": {}
+        "description": "Gain the Heartsteel Prismatic Quest, <TFTCurveTable row=\"ChampionsCount\" column=\"1\"/> Heartsteel champions, a Lucky Item Chest, and <TFTCurveTable row=\"GoldCount\" column=\"1\"/> gold.\r\n\r\n<rules>Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!</>",
+        "description_zh": "獲得心鋼之聲稜鏡任務、<TFTCurveTable row=\"ChampionsCount\" column=\"1\"/>名心鋼之聲英雄、1個幸運道具寶箱及<TFTCurveTable row=\"GoldCount\" column=\"1\"/>金錢。\r\n\r\n<rules>在隊伍中有7名心鋼之聲單位時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！</>",
+        "curveValues": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              7
+            ]
+          ]
+        },
+        "curveTable": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              7
+            ]
+          ]
+        }
       }
     },
     {
@@ -17489,8 +17584,8 @@
       "apiName": "DA_19_HeartsteelPrismaticTourPlus",
       "name": "Heartsteel Prismatic Tour+",
       "name_zh": "心鋼之聲稜鏡巡演+",
-      "description": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold.\n\nHave Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!",
-      "description_zh": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、3個組件及2金錢。\n\n啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
+      "description": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold.\n\nHave Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!",
+      "description_zh": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、3個組件及2金錢。\n\n在隊伍中有7名心鋼之聲單位時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17510,10 +17605,48 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold.\r\n\r\n<rules>Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!</>",
-        "description_zh": "獲得心鋼之聲稜鏡任務、3名心鋼之聲英雄、3個組件及2金錢。\r\n\r\n<rules>啟動(7)心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！</>",
-        "curveValues": {},
-        "curveTable": {}
+        "description": "Gain the Heartsteel Prismatic Quest, <TFTCurveTable row=\"ChampionsCount\" column=\"1\"/> Heartsteel champions, <TFTCurveTable row=\"ComponentCount\" column=\"1\"/> components, and <TFTCurveTable row=\"GoldCount\" column=\"1\"/> gold.\r\n\r\n<rules>Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!</>",
+        "description_zh": "獲得心鋼之聲稜鏡任務、<TFTCurveTable row=\"ChampionsCount\" column=\"1\"/>名心鋼之聲英雄、<TFTCurveTable row=\"ComponentCount\" column=\"1\"/>個組件及<TFTCurveTable row=\"GoldCount\" column=\"1\"/>金錢。\r\n\r\n<rules>在隊伍中有7名心鋼之聲單位時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命！</>",
+        "curveValues": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "ComponentCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "curveTable": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "ComponentCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
       }
     },
     {
@@ -17521,8 +17654,8 @@
       "apiName": "DA_Augment19_Heartsteel_SmallSquad",
       "name": "Small Squad",
       "name_zh": "小分隊",
-      "description": "When you field 3 or fewer Heartsteel champions, increase their bonuses by 125%. Gain a Sett and an Ezreal.",
-      "description_zh": "部署3名以下心鋼之聲英雄時，其加成會提升125%。獲得1個賽特及1個伊澤瑞爾。",
+      "description": "When you field 3 or fewer Heartsteel champions, increase their bonuses by 140%. Gain a Sett and an Ezreal.",
+      "description_zh": "部署3名以下心鋼之聲英雄時，其加成會提升140%。獲得1個賽特及1個伊澤瑞爾。",
       "tier": "Gold",
       "type": "trait",
       "rounds": [
@@ -17555,7 +17688,7 @@
           "BonusPercentIncrease": [
             [
               1,
-              1.25
+              1.4
             ]
           ]
         },
@@ -17563,7 +17696,7 @@
           "BonusPercentIncrease": [
             [
               1,
-              1.25
+              1.4
             ]
           ],
           "MaxHeartsteelChamps": [
@@ -17631,8 +17764,8 @@
       "apiName": "DA_19_HitmakerCirclet",
       "name": "Hitmaker Circlet",
       "name_zh": "金曲製造機之環",
-      "description": "Gain a Hitmaker Emblem, a B.F. Sword, and a Senna.",
-      "description_zh": "獲得1枚金曲製造機徽章、1把暴風之劍及1個姍娜。",
+      "description": "Gain a Hitmaker Emblem, a B.F. Sword, a Senna, and a Lucian.",
+      "description_zh": "獲得1枚金曲製造機徽章、1把暴風之劍、1個姍娜及1個路西恩。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17652,8 +17785,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Hitmaker Emblem, a B.F. Sword, and a Senna.",
-        "description_zh": "獲得1枚金曲製造機徽章、1把暴風之劍及1個姍娜。",
+        "description": "Gain a Hitmaker Emblem, a B.F. Sword, a Senna, and a Lucian.",
+        "description_zh": "獲得1枚金曲製造機徽章、1把暴風之劍、1個姍娜及1個路西恩。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -17663,8 +17796,8 @@
       "apiName": "DA_19_HitmakerCrown",
       "name": "Hitmaker Crown",
       "name_zh": "金曲製造機之冠",
-      "description": "Gain a Hitmaker Emblem, an Infinity Edge, and a Senna.",
-      "description_zh": "獲得1枚金曲製造機徽章、1把無盡之刃及1個姍娜。",
+      "description": "Gain a Hitmaker Emblem, an Infinity Edge, a Senna, and a Lucian.",
+      "description_zh": "獲得1枚金曲製造機徽章、1把無盡之刃、1個姍娜及1個路西恩。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17683,8 +17816,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Hitmaker Emblem, an Infinity Edge, and a Senna.",
-        "description_zh": "獲得1枚金曲製造機徽章、1把無盡之刃及1個姍娜。",
+        "description": "Gain a Hitmaker Emblem, an Infinity Edge, a Senna, and a Lucian.",
+        "description_zh": "獲得1枚金曲製造機徽章、1把無盡之刃、1個姍娜及1個路西恩。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -17726,8 +17859,8 @@
       "apiName": "DA_19_IllBeatsCrown",
       "name": "Illbeats Crown",
       "name_zh": "Illbeats之冠",
-      "description": "Gain an Illbeats Emblem, a Spear of Shojin, and a Draven.",
-      "description_zh": "獲得1枚Illbeats徽章、1把精進之矛及1個達瑞文。",
+      "description": "Gain an Illbeats Emblem, a B.F. Sword, and a Draven.",
+      "description_zh": "獲得1枚Illbeats徽章、1把暴風之劍及1個達瑞文。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17746,8 +17879,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain an Illbeats Emblem, a Spear of Shojin, and a Draven.",
-        "description_zh": "獲得1枚Illbeats徽章、1把精進之矛及1個達瑞文。",
+        "description": "Gain an Illbeats Emblem, a B.F. Sword, and a Draven.",
+        "description_zh": "獲得1枚Illbeats徽章、1把暴風之劍及1個達瑞文。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -17789,8 +17922,8 @@
       "apiName": "DA_19_IonicSparkCrown",
       "name": "Ionic Spark Crown",
       "name_zh": "Ionic Spark之冠",
-      "description": "Gain an Ionic Spark Emblem, a Negatron Cloak, and an Elise.",
-      "description_zh": "獲得1枚Ionic Spark徽章、1件負極斗篷及1個伊莉絲。",
+      "description": "Gain an Ionic Spark Emblem, a Negatron Cloak, an Elise, and an Annie.",
+      "description_zh": "獲得1枚Ionic Spark徽章、1件負極斗篷、1個伊莉絲及1個安妮。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17809,8 +17942,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain an Ionic Spark Emblem, a Negatron Cloak, and an Elise.",
-        "description_zh": "獲得1枚Ionic Spark徽章、1件負極斗篷及1個伊莉絲。",
+        "description": "Gain an Ionic Spark Emblem, a Negatron Cloak, an Elise, and an Annie.",
+        "description_zh": "獲得1枚Ionic Spark徽章、1件負極斗篷、1個伊莉絲及1個安妮。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -17889,8 +18022,8 @@
       "apiName": "DA_19_IonicSparkPrismaticTour",
       "name": "Ionic Spark Prismatic Tour",
       "name_zh": "Ionic Spark稜鏡巡演",
-      "description": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold.\n\nWith 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!",
-      "description_zh": "獲得離子星火稜鏡任務、3名離子星火英雄、1個幸運道具寶箱與7金錢。\n\n啟動(7)離子星火時，持續10回合收集專輯簽名，然後部署(10)離子星火！",
+      "description": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold.\n\nWith 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!",
+      "description_zh": "獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、1個幸運道具寶箱及7金錢。\n\n在隊伍中有7名Ionic Spark單位時，持續10回合收集專輯簽名，然後部署10 Ionic Spark！",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17909,10 +18042,60 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold.\r\n\r\n<rules>With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!</>",
-        "description_zh": "獲得離子星火稜鏡任務、3名離子星火英雄、1個幸運道具寶箱與7金錢。\r\n\r\n<rules>啟動(7)離子星火時，持續10回合收集專輯簽名，然後部署(10)離子星火！</>",
-        "curveValues": {},
-        "curveTable": {}
+        "description": "Gain the Ionic Spark Prismatic Quest, <TFTCurveTable row=\"ChampionsCount\" column=\"1\"/> Ionic Spark champions, a Lucky Item Chest, and <TFTCurveTable row=\"GoldCount\" column=\"1\"/> gold.\r\n\r\n<rules>With 7 Ionic Spark active, collect album signatures over </><TFTCurveTable row=\"SignaturesReq\" column=\"1\" style=\"rules\"/> <rules>rounds, then field </><TFTCurveTable row=\"FieldReq\" column=\"1\" style=\"rules\"/> <rules>Ionic Spark!</>",
+        "description_zh": "獲得Ionic Spark稜鏡任務、<TFTCurveTable row=\"ChampionsCount\" column=\"1\"/>名Ionic Spark英雄、1個幸運道具寶箱及<TFTCurveTable row=\"GoldCount\" column=\"1\"/>金錢。\r\n\r\n<rules>在隊伍中有7名Ionic Spark單位時，持續</><TFTCurveTable row=\"SignaturesReq\" column=\"1\" style=\"rules\"/><rules>回合收集專輯簽名，然後部署</><TFTCurveTable row=\"FieldReq\" column=\"1\" style=\"rules\"/> <rules>Ionic Spark！</>",
+        "curveValues": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              7
+            ]
+          ],
+          "SignaturesReq": [
+            [
+              1,
+              10
+            ]
+          ],
+          "FieldReq": [
+            [
+              1,
+              10
+            ]
+          ]
+        },
+        "curveTable": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "FieldReq": [
+            [
+              1,
+              10
+            ]
+          ],
+          "GoldCOunt": [
+            [
+              1,
+              7
+            ]
+          ],
+          "SignaturesReq": [
+            [
+              1,
+              10
+            ]
+          ]
+        }
       }
     },
     {
@@ -17920,8 +18103,8 @@
       "apiName": "DA_19_IonicSparkPrismaticTourPlus",
       "name": "Ionic Spark Prismatic Tour+",
       "name_zh": "Ionic Spark稜鏡巡演+",
-      "description": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold.\n\nWith 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!",
-      "description_zh": "獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、2個組件與10金錢。\n\n啟用7 Ionic Spark時，持續10回合收集專輯簽名，然後部署10個Ionic Spark！",
+      "description": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold.\n\nWith 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!",
+      "description_zh": "獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、2個組件及10金錢。\n\n在隊伍中有7名Ionic Spark單位時，持續10回合收集專輯簽名，然後部署10 Ionic Spark！",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -17941,10 +18124,72 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold.\r\n\r\n<rules>With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!</>",
-        "description_zh": "獲得Ionic Spark稜鏡任務、3名Ionic Spark英雄、2個組件與10金錢。\r\n\r\n<rules>啟用7 Ionic Spark時，持續10回合收集專輯簽名，然後部署10個Ionic Spark！</>",
-        "curveValues": {},
-        "curveTable": {}
+        "description": "Gain the Ionic Spark Prismatic Quest, <TFTCurveTable row=\"ChampionsCount\" column=\"1\"/> Ionic Spark champions, <TFTCurveTable row=\"ComponentCount\" column=\"1\"/> components, and <TFTCurveTable row=\"GoldCount\" column=\"1\"/> gold.\r\n\r\n<rules>With 7 Ionic Spark active, collect album signatures over </><TFTCurveTable row=\"SignaturesReq\" column=\"1\" style=\"rules\"/> <rules>rounds, then field </><TFTCurveTable row=\"FieldReq\" column=\"1\" style=\"rules\"/> <rules>Ionic Spark!</>",
+        "description_zh": "獲得Ionic Spark稜鏡任務、<TFTCurveTable row=\"ChampionsCount\" column=\"1\"/>名Ionic Spark英雄、<TFTCurveTable row=\"ComponentCount\" column=\"1\"/>個組件及<TFTCurveTable row=\"GoldCount\" column=\"1\"/>金錢。\r\n\r\n<rules>在隊伍中有7名Ionic Spark單位時，持續</><TFTCurveTable row=\"SignaturesReq\" column=\"1\" style=\"rules\"/><rules>回合收集專輯簽名，然後部署</><TFTCurveTable row=\"FieldReq\" column=\"1\" style=\"rules\"/> <rules>Ionic Spark！</>",
+        "curveValues": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "ComponentCount": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              10
+            ]
+          ],
+          "SignaturesReq": [
+            [
+              1,
+              10
+            ]
+          ],
+          "FieldReq": [
+            [
+              1,
+              10
+            ]
+          ]
+        },
+        "curveTable": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "FieldReq": [
+            [
+              1,
+              10
+            ]
+          ],
+          "GoldCOunt": [
+            [
+              1,
+              10
+            ]
+          ],
+          "SignaturesReq": [
+            [
+              1,
+              10
+            ]
+          ],
+          "ComponentCount": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
       }
     },
     {
@@ -18105,8 +18350,8 @@
       "apiName": "DA_19_JazzCirclet",
       "name": "Jazz Circlet",
       "name_zh": "爵士樂之環",
-      "description": "Gain a Jazz Emblem, a Recurve Bow, and a Bard.",
-      "description_zh": "獲得1枚爵士樂徽章、1把反曲弓及1個巴德。",
+      "description": "Gain a Jazz Emblem, a Recurve Bow, a Bard, and a 2-star Lucian.",
+      "description_zh": "獲得1枚爵士樂徽章、1把反曲弓、1個巴德及1個2星路西恩。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -18126,8 +18371,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Jazz Emblem, a Recurve Bow, and a Bard.",
-        "description_zh": "獲得1枚爵士樂徽章、1把反曲弓及1個巴德。",
+        "description": "Gain a Jazz Emblem, a Recurve Bow, a Bard, and a 2-star Lucian.",
+        "description_zh": "獲得1枚爵士樂徽章、1把反曲弓、1個巴德及1個2星路西恩。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -18137,8 +18382,8 @@
       "apiName": "DA_19_JazzCrown",
       "name": "Jazz Crown",
       "name_zh": "爵士樂之冠",
-      "description": "Gain a Jazz Emblem, a Spirit Visage, and a Galio.",
-      "description_zh": "獲得1枚爵士樂徽章、1副振奮盔甲及1個加里歐。",
+      "description": "Gain a Jazz Emblem, a Spirit Visage, a Galio, and a Lucian.",
+      "description_zh": "獲得1枚爵士樂徽章、1副振奮盔甲、1個加里歐及1個路西恩。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -18157,8 +18402,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Jazz Emblem, a Spirit Visage, and a Galio.",
-        "description_zh": "獲得1枚爵士樂徽章、1副振奮盔甲及1個加里歐。",
+        "description": "Gain a Jazz Emblem, a Spirit Visage, a Galio, and a Lucian.",
+        "description_zh": "獲得1枚爵士樂徽章、1副振奮盔甲、1個加里歐及1個路西恩。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -18168,8 +18413,8 @@
       "apiName": "DA_Jazz19_DigOnThis",
       "name": "Dig on This",
       "name_zh": "全心享受",
-      "description": "Your Jazz champions gain 150% increased Health and Damage Amp from the Jazz trait. Gain a Lucian and a Galio.",
-      "description_zh": "我方爵士樂英雄透過爵士樂特性獲得150%額外生命和傷害增幅。獲得1個路西恩及1個加里歐。",
+      "description": "Your Jazz champions gain 220% increased Health and Damage Amp from the Jazz trait. Gain a Lucian and a Galio.",
+      "description_zh": "我方爵士樂英雄透過爵士樂特性獲得220%額外生命和傷害增幅。獲得1個路西恩及1個加里歐。",
       "tier": "Gold",
       "type": "trait",
       "rounds": [
@@ -18195,7 +18440,7 @@
           "BonusPercent": [
             [
               1,
-              1.5
+              2.2
             ]
           ]
         },
@@ -18203,7 +18448,7 @@
           "BonusPercent": [
             [
               1,
-              1.5
+              2.2
             ]
           ]
         }
@@ -18246,8 +18491,8 @@
       "apiName": "DA_19_KDACrown",
       "name": "K/DA Crown",
       "name_zh": "K/DA之冠",
-      "description": "Gain a K/DA Emblem, a Needlessly Large Rod, and a Neeko.",
-      "description_zh": "獲得1枚K/DA徽章、1把巨型魔棒及1個妮可。",
+      "description": "Gain a K/DA Emblem, a Needlessly Large Rod, a Neeko, and a Gragas.",
+      "description_zh": "獲得1枚K/DA徽章、1把巨型魔棒、1個妮可及1個古拉格斯。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -18266,8 +18511,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a K/DA Emblem, a Needlessly Large Rod, and a Neeko.",
-        "description_zh": "獲得1枚K/DA徽章、1把巨型魔棒及1個妮可。",
+        "description": "Gain a K/DA Emblem, a Needlessly Large Rod, a Neeko, and a Gragas.",
+        "description_zh": "獲得1枚K/DA徽章、1把巨型魔棒、1個妮可及1個古拉格斯。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -18277,7 +18522,7 @@
       "apiName": "DA_19_KDAPrismaticTour",
       "name": "K/DA Prismatic Tour",
       "name_zh": "K/DA 稜鏡巡演",
-      "description": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold.\n\nReach 21 star levels of K/DA champions!",
+      "description": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold.\n\nReach 21 star levels of K/DA champions!",
       "description_zh": "獲得K/DA稜鏡任務、3名K/DA英雄、2個小小複製裝置、1個初級英雄複製裝置及10金錢。\n\nK/DA英雄總星等達到21！",
       "tier": "Prismatic",
       "type": "trait",
@@ -18297,20 +18542,63 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold.\r\n\r\n<rules>Reach </><TFTCurveTable row=\"RequiredStarLevels\" style=\"rules\"/> <rules>star levels of K/DA champions!</>",
-        "description_zh": "獲得K/DA稜鏡任務、3名K/DA英雄、2個小小複製裝置、1個初級英雄複製裝置及10金錢。\r\n\r\n<rules>K/DA英雄總星等達到</><TFTCurveTable row=\"RequiredStarLevels\" style=\"rules\"/><rules>！</>",
-        "curveValues": {},
-        "curveTable": {
-          "RequiredTraitLevelForProgress": [
+        "description": "Gain the K/DA Prismatic Quest, <TFTCurveTable row=\"KDAChampionCount\"/> K/DA champions, <TFTCurveTable row=\"TinyDupeCount\"/> Tiny Duplicators, a Lesser Champion Duplicator, and <TFTCurveTable row=\"GoldCount\"/> gold.\r\n\r\n<rules>Reach </><TFTCurveTable row=\"RequiredStarLevels\" style=\"rules\"/> <rules>star levels of K/DA champions!</>",
+        "description_zh": "獲得K/DA稜鏡任務、<TFTCurveTable row=\"KDAChampionCount\"/>名K/DA英雄、<TFTCurveTable row=\"TinyDupeCount\"/>個小小複製裝置、1個初級英雄複製裝置及<TFTCurveTable row=\"GoldCount\"/>金錢。\r\n\r\n<rules>K/DA英雄總星等達到</><TFTCurveTable row=\"RequiredStarLevels\" style=\"rules\"/><rules>！</>",
+        "curveValues": {
+          "KDAChampionCount": [
             [
               1,
-              0
+              3
+            ]
+          ],
+          "TinyDupeCount": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              10
             ]
           ],
           "RequiredStarLevels": [
             [
               1,
               21
+            ]
+          ]
+        },
+        "curveTable": {
+          "KDAChampionCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "TinyDupeCount": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              10
+            ]
+          ],
+          "RequiredStarLevels": [
+            [
+              1,
+              21
+            ]
+          ],
+          "LesserDupeCount": [
+            [
+              1,
+              1
             ]
           ]
         }
@@ -18321,8 +18609,8 @@
       "apiName": "DA_19_KDAPrismaticTourPlus",
       "name": "K/DA Prismatic Tour+",
       "name_zh": "K/DA稜鏡巡演+",
-      "description": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 1 Tiny Duplicators, 1 Lesser Champion Duplicators, and 6 free rerolls.\n\nReach 21 star levels of K/DA champions!",
-      "description_zh": "獲得K/DA稜鏡任務、3名K/DA英雄、1個小小複製裝置、1個初級英雄複製裝置及6次免費重抽。\n\nK/DA英雄總星等達到21！",
+      "description": "Gain the K/DA Prismatic Quest, 3 K/DA champions, a Lesser Champion Duplicator, and 8 free rerolls.\n\nReach 21 star levels of K/DA champions!",
+      "description_zh": "獲得K/DA稜鏡任務、3名K/DA英雄、1個初級英雄複製裝置及8次免費重抽。\n\nK/DA英雄總星等達到21！",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -18341,19 +18629,19 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain the K/DA Prismatic Quest, 3 K/DA champions, <TFTCurveTable row=\"TinyDupeCount\"/> Tiny Duplicators, <TFTCurveTable row=\"LesserDupeCount\"/> Lesser Champion Duplicators, and 6 free rerolls.\r\n\r\n<rules>Reach </><TFTCurveTable row=\"RequiredStarLevels\" style=\"rules\"/> <rules>star levels of K/DA champions!</>",
-        "description_zh": "獲得K/DA稜鏡任務、3名K/DA英雄、<TFTCurveTable row=\"TinyDupeCount\"/>個小小複製裝置、<TFTCurveTable row=\"LesserDupeCount\"/>個初級英雄複製裝置及6次免費重抽。\r\n\r\nK/DA英雄總星等<rules>達到</><TFTCurveTable row=\"RequiredStarLevels\" style=\"rules\"/><rules>！</>",
+        "description": "Gain the K/DA Prismatic Quest, <TFTCurveTable row=\"KDAChampionCount\"/> K/DA champions, a Lesser Champion Duplicator, and <TFTCurveTable row=\"FreeRerollCount\"/> free rerolls.\r\n\r\n<rules>Reach </><TFTCurveTable row=\"RequiredStarLevels\" style=\"rules\"/> <rules>star levels of K/DA champions!</>",
+        "description_zh": "獲得K/DA稜鏡任務、<TFTCurveTable row=\"KDAChampionCount\"/>名K/DA英雄、1個初級英雄複製裝置及<TFTCurveTable row=\"FreeRerollCount\"/>次免費重抽。\r\n\r\n<rules>K/DA英雄總星等達到</><TFTCurveTable row=\"RequiredStarLevels\" style=\"rules\"/><rules>！</>",
         "curveValues": {
-          "TinyDupeCount": [
+          "KDAChampionCount": [
             [
               1,
-              1
+              3
             ]
           ],
-          "LesserDupeCount": [
+          "FreeRerollCount": [
             [
               1,
-              1
+              8
             ]
           ],
           "RequiredStarLevels": [
@@ -18370,16 +18658,22 @@
               1
             ]
           ],
-          "TinyDupeCount": [
-            [
-              1,
-              1
-            ]
-          ],
           "RequiredStarLevels": [
             [
               1,
               21
+            ]
+          ],
+          "FreeRerollCount": [
+            [
+              1,
+              8
+            ]
+          ],
+          "KDAChampionCount": [
+            [
+              1,
+              3
             ]
           ]
         }
@@ -18450,68 +18744,6 @@
             [
               1,
               2
-            ]
-          ]
-        }
-      }
-    },
-    {
-      "id": "DA_KDA19_StarPower|CT_KDA19_StarPower|Gold|2-1",
-      "apiName": "DA_KDA19_StarPower",
-      "name": "Star Power",
-      "name_zh": "星光力量",
-      "description": "When you 2-star a K/DA champion, gain a free K/DA champion. Gain a Lillia and a Neeko.",
-      "description_zh": "當你將一名K/DA英雄升到2星時，獲得一名免費的K/DA英雄。獲得1個莉莉亞及1個妮可。",
-      "tier": "Gold",
-      "type": "trait",
-      "rounds": [
-        "2-1"
-      ],
-      "traits": [
-        {
-          "id": "DA_KDA19",
-          "name": "K|DA",
-          "name_zh": null
-        }
-      ],
-      "image": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_star_power.png",
-      "missing_values": [],
-      "missing_values_zh": [],
-      "conflicting_values": [],
-      "dynamic": false,
-      "source_data": {
-        "description": "When you 2-star a K/DA champion, gain a free K/DA champion. Gain a Lillia and a Neeko.",
-        "description_zh": "當你將一名K/DA英雄升到2星時，獲得一名免費的K/DA英雄。獲得1個莉莉亞及1個妮可。",
-        "curveValues": {},
-        "curveTable": {
-          "SameCostChance": [
-            [
-              0,
-              50
-            ]
-          ],
-          "CopyCapCount": [
-            [
-              0,
-              5
-            ]
-          ],
-          "CopyCapMinCost": [
-            [
-              0,
-              4
-            ]
-          ],
-          "MinCost": [
-            [
-              0,
-              1
-            ]
-          ],
-          "CopiesToStarUp": [
-            [
-              0,
-              3
             ]
           ]
         }
@@ -18591,8 +18823,8 @@
       "apiName": "DA_Augment19_Manager_ManagementTrackPlus",
       "name": "Management Track+",
       "name_zh": "管理進度+",
-      "description": "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 50% chance to gain 1 gold. \n\nAfter collecting 25 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor.",
-      "description_zh": "獲得1枚經紀人徽章及1個雷歐娜。當英雄從經紀人獲得加成時，有50%機率獲得1金錢。\n\n從經紀人特性取得25金錢後，獲得1個蒙多醫生和1件好戰者鎧甲。",
+      "description": "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 50% chance to gain 1 gold. \n\nAfter collecting 20 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor.",
+      "description_zh": "獲得1枚經紀人徽章及1個雷歐娜。當英雄從經紀人獲得加成時，有50%機率獲得1金錢。\n\n從經紀人特性取得20金錢後，獲得1個蒙多醫生和1件好戰者鎧甲。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -18629,7 +18861,7 @@
           "GoldReq": [
             [
               1,
-              25
+              20
             ]
           ]
         },
@@ -18643,7 +18875,7 @@
           "GoldReq": [
             [
               1,
-              25
+              20
             ]
           ],
           "GoldToGrant": [
@@ -18855,8 +19087,8 @@
       "apiName": "DA_19_OceanSongCirclet",
       "name": "Beach Pop Circlet",
       "name_zh": "海灘流行樂之環",
-      "description": "Gain a Beach Pop Emblem, a Sparring Gloves, and a Syndra.",
-      "description_zh": "獲得1枚海灘流行樂徽章、1副格鬥手套及1個星朵拉。",
+      "description": "Gain a Beach Pop Emblem, a Sparring Gloves, and a Renekton.",
+      "description_zh": "獲得1枚海灘流行樂徽章、1副格鬥手套及1個雷尼克頓。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -18876,8 +19108,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Beach Pop Emblem, a Sparring Gloves, and a Syndra.",
-        "description_zh": "獲得1枚海灘流行樂徽章、1副格鬥手套及1個星朵拉。",
+        "description": "Gain a Beach Pop Emblem, a Sparring Gloves, and a Renekton.",
+        "description_zh": "獲得1枚海灘流行樂徽章、1副格鬥手套及1個雷尼克頓。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -18887,8 +19119,8 @@
       "apiName": "DA_19_OceanSongCrown",
       "name": "Beach Pop Crown",
       "name_zh": "海灘流行樂之冠",
-      "description": "Gain a Beach Pop Emblem, a Blue Buff, and a Syndra.",
-      "description_zh": "獲得1枚海灘流行樂徽章、1個藍Buff及1個星朵拉。",
+      "description": "Gain a Beach Pop Emblem, a Tear Of The Goddess, and a Syndra.",
+      "description_zh": "獲得1枚海灘流行樂徽章、1個女神之淚及1個星朵拉。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -18907,8 +19139,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Beach Pop Emblem, a Blue Buff, and a Syndra.",
-        "description_zh": "獲得1枚海灘流行樂徽章、1個藍Buff及1個星朵拉。",
+        "description": "Gain a Beach Pop Emblem, a Tear Of The Goddess, and a Syndra.",
+        "description_zh": "獲得1枚海灘流行樂徽章、1個女神之淚及1個星朵拉。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -19004,8 +19236,8 @@
       "apiName": "DA_19_PentakillCirclet",
       "name": "Pentakill Circlet",
       "name_zh": "殺五社之環",
-      "description": "Gain a Pentakill Emblem, a Negatron Cloak, and a Viego.",
-      "description_zh": "獲得1枚殺五社徽章、1件負極斗篷及1個維爾戈。",
+      "description": "Gain a Pentakill Emblem, a Negatron Cloak, and a Karthus.",
+      "description_zh": "獲得1枚殺五社徽章、1件負極斗篷及1個卡爾瑟斯。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -19025,8 +19257,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Pentakill Emblem, a Negatron Cloak, and a Viego.",
-        "description_zh": "獲得1枚殺五社徽章、1件負極斗篷及1個維爾戈。",
+        "description": "Gain a Pentakill Emblem, a Negatron Cloak, and a Karthus.",
+        "description_zh": "獲得1枚殺五社徽章、1件負極斗篷及1個卡爾瑟斯。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -19067,8 +19299,8 @@
       "apiName": "DA_Pentakill19_GatheringStorm",
       "name": "Gathering Storm",
       "name_zh": "天寒地凍",
-      "description": "Your Pentakill champions gain 8 Health permanently every time the Pentakill trait executes an enemy. Gain an Olaf, a Gnar, and a Karthus.",
-      "description_zh": "每次殺五社特性處決敵軍，我方殺五社英雄永久增加8生命。獲得1個歐拉夫、1個吶兒及1個卡爾瑟斯。",
+      "description": "Your Pentakill champions gain 6 Health permanently every time the Pentakill trait executes an enemy. Gain an Olaf, a Gnar, and a Karthus.",
+      "description_zh": "每次殺五社特性處決敵軍，我方殺五社英雄永久增加6生命。獲得1個歐拉夫、1個吶兒及1個卡爾瑟斯。",
       "tier": "Gold",
       "type": "trait",
       "rounds": [
@@ -19093,7 +19325,7 @@
           "HealthPerSummon": [
             [
               1,
-              8
+              6
             ]
           ]
         },
@@ -19101,7 +19333,7 @@
           "HealthPerSummon": [
             [
               1,
-              8
+              6
             ]
           ],
           "StartingHealth": [
@@ -19118,8 +19350,8 @@
       "apiName": "DA_19_PentakillPrismaticTour",
       "name": "Pentakill Prismatic Tour",
       "name_zh": "殺五社稜鏡巡演",
-      "description": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold.\n\nWith 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
-      "description_zh": "獲得殺五社稜鏡任務、3名殺五社英雄、1個幸運道具寶箱及7金錢。\n\n啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！",
+      "description": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold.\n\nWith 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
+      "description_zh": "獲得殺五社稜鏡任務、3名殺五社英雄、1個幸運道具寶箱及7金錢。\n\n在隊伍中有7名殺五社單位時，讓光之使者取得多次擊殺並達到等級10！",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -19138,10 +19370,36 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold.\r\n\r\n<rules>With 7 Pentakill active, have the Lightbringer get kills and reach level 10!</>",
-        "description_zh": "獲得殺五社稜鏡任務、3名殺五社英雄、1個幸運道具寶箱及7金錢。\r\n\r\n<rules>啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！</>",
-        "curveValues": {},
-        "curveTable": {}
+        "description": "Gain the Pentakill Prismatic Quest, <TFTCurveTable row=\"ChampionsCount\" column=\"1\"/> Pentakill champions, a Lucky Item Chest, and <TFTCurveTable row=\"GoldCount\" column=\"1\"/> gold.\r\n\r\n<rules>With 7 Pentakill active, have the Lightbringer get kills and reach level 10!</>",
+        "description_zh": "獲得殺五社稜鏡任務、<TFTCurveTable row=\"ChampionsCount\" column=\"1\"/>名殺五社英雄、1個幸運道具寶箱及<TFTCurveTable row=\"GoldCount\" column=\"1\"/>金錢。\r\n\r\n<rules>在隊伍中有7名殺五社單位時，讓光之使者取得多次擊殺並達到等級10！</>",
+        "curveValues": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              7
+            ]
+          ]
+        },
+        "curveTable": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              7
+            ]
+          ]
+        }
       }
     },
     {
@@ -19149,8 +19407,8 @@
       "apiName": "DA_19_PentakillPrismaticTourPlus",
       "name": "Pentakill Prismatic Tour+",
       "name_zh": "殺五社稜鏡巡演+",
-      "description": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 10 gold.\n\nWith 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
-      "description_zh": "獲得殺五社稜鏡任務、3名殺五社英雄、2個組件及10金錢。\n\n啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！",
+      "description": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 6 gold.\n\nWith 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
+      "description_zh": "獲得殺五社稜鏡任務、3名殺五社英雄、2個組件及6金錢。\n\n在隊伍中有7名殺五社單位時，讓光之使者取得多次擊殺並達到等級10！",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -19170,10 +19428,48 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 10 gold.\r\n\r\n<rules>With 7 Pentakill active, have the Lightbringer get kills and reach level 10!</>",
-        "description_zh": "獲得殺五社稜鏡任務、3名殺五社英雄、2個組件及10金錢。\r\n\r\n<rules>啟動7殺五社特性時，讓光之使者取得多次擊殺並達到等級10！</>",
-        "curveValues": {},
-        "curveTable": {}
+        "description": "Gain the Pentakill Prismatic Quest, <TFTCurveTable row=\"ChampionsCount\" column=\"1\"/> Pentakill champions, <TFTCurveTable row=\"ComponentCount\" column=\"1\"/> components, and <TFTCurveTable row=\"GoldCount\" column=\"1\"/> gold.\r\n\r\n<rules>With 7 Pentakill active, have the Lightbringer get kills and reach level 10!</>",
+        "description_zh": "獲得殺五社稜鏡任務、<TFTCurveTable row=\"ChampionsCount\" column=\"1\"/>名殺五社英雄、<TFTCurveTable row=\"ComponentCount\" column=\"1\"/>個組件及<TFTCurveTable row=\"GoldCount\" column=\"1\"/>金錢。\r\n\r\n<rules>在隊伍中有7名殺五社單位時，讓光之使者取得多次擊殺並達到等級10！</>",
+        "curveValues": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "ComponentCount": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              6
+            ]
+          ]
+        },
+        "curveTable": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "ComponentCount": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              6
+            ]
+          ]
+        }
       }
     },
     {
@@ -19213,8 +19509,8 @@
       "apiName": "DA_19_RenegadeCrown",
       "name": "Renegade Crown",
       "name_zh": "叛徒之冠",
-      "description": "Gain a Renegade Emblem, a Hand of Justice, and a Qiyana.",
-      "description_zh": "獲得1枚叛徒徽章、1副正義手套及1個姬亞娜。",
+      "description": "Gain a Renegade Emblem, a Hand of Justice, and 2 Qiyanas.",
+      "description_zh": "獲得1枚叛徒徽章、1副正義手套及2個姬亞娜。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -19233,8 +19529,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Renegade Emblem, a Hand of Justice, and a Qiyana.",
-        "description_zh": "獲得1枚叛徒徽章、1副正義手套及1個姬亞娜。",
+        "description": "Gain a Renegade Emblem, a Hand of Justice, and 2 Qiyanas.",
+        "description_zh": "獲得1枚叛徒徽章、1副正義手套及2個姬亞娜。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -19379,8 +19675,8 @@
       "apiName": "DA_19_SwiftstrikerCirclet",
       "name": "Swiftstriker Circlet",
       "name_zh": "迅捷先鋒之環",
-      "description": "Gain a Swiftstriker Emblem, a Recurve Bow, and a Bard.",
-      "description_zh": "獲得1枚迅捷先鋒徽章、1把反曲弓及1個巴德。",
+      "description": "Gain a Swiftstriker Emblem, a Recurve Bow, a Bard, and a 2-star Yunara.",
+      "description_zh": "獲得1枚迅捷先鋒徽章、1把反曲弓、1個巴德及1個2星尤娜拉。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -19400,8 +19696,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Swiftstriker Emblem, a Recurve Bow, and a Bard.",
-        "description_zh": "獲得1枚迅捷先鋒徽章、1把反曲弓及1個巴德。",
+        "description": "Gain a Swiftstriker Emblem, a Recurve Bow, a Bard, and a 2-star Yunara.",
+        "description_zh": "獲得1枚迅捷先鋒徽章、1把反曲弓、1個巴德及1個2星尤娜拉。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -19411,8 +19707,8 @@
       "apiName": "DA_19_SwiftstrikerCrown",
       "name": "Swiftstriker Crown",
       "name_zh": "迅捷先鋒之冠",
-      "description": "Gain a Swiftstriker Emblem, a Rabadon's Deathcap, and a Bard.",
-      "description_zh": "獲得1枚迅捷先鋒徽章、1頂死亡之帽及1個巴德。",
+      "description": "Gain a Swiftstriker Emblem, a Rabadon's Deathcap, a Bard, and a Jax.",
+      "description_zh": "獲得1枚迅捷先鋒徽章、1頂死亡之帽、1個巴德及1個賈克斯。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -19431,8 +19727,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Swiftstriker Emblem, a Rabadon's Deathcap, and a Bard.",
-        "description_zh": "獲得1枚迅捷先鋒徽章、1頂死亡之帽及1個巴德。",
+        "description": "Gain a Swiftstriker Emblem, a Rabadon's Deathcap, a Bard, and a Jax.",
+        "description_zh": "獲得1枚迅捷先鋒徽章、1頂死亡之帽、1個巴德及1個賈克斯。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -19442,8 +19738,8 @@
       "apiName": "DA_Swiftstriker19_DeathByAThousandCuts",
       "name": "Death by a Thousand Cuts",
       "name_zh": "千刀萬剮",
-      "description": "After 250 and 1000 Swiftstriker attacks, gain a Completed Item Anvil and 12 Gold. Gain a Ziggs and a Yunara.",
-      "description_zh": "經過250與1000次迅捷先鋒普攻後，獲得1個完整道具鐵砧及12金錢。獲得1個希格斯及1個尤娜拉。",
+      "description": "After 250 and 1000 Swiftstriker attacks, gain a Completed Item Anvil and 7 Gold. Gain a Ziggs and a Yunara.",
+      "description_zh": "經過250與1000次迅捷先鋒普攻後，獲得1個完整道具鐵砧及7金錢。獲得1個希格斯及1個尤娜拉。",
       "tier": "Gold",
       "type": "trait",
       "rounds": [
@@ -19480,7 +19776,7 @@
           "GoldPerCashout": [
             [
               0,
-              12
+              7
             ]
           ]
         },
@@ -19506,7 +19802,7 @@
           "GoldPerCashout": [
             [
               0,
-              12
+              7
             ]
           ],
           "NumThresholds": [
@@ -19523,8 +19819,8 @@
       "apiName": "DA_19_TrueDamageCirclet",
       "name": "True Damage Circlet",
       "name_zh": "True Damage之環",
-      "description": "Gain a True Damage Emblem, a Giant's Belt, and an Ekko.",
-      "description_zh": "獲得1枚True Damage徽章、1條巨人腰帶及1個艾克。",
+      "description": "Gain a True Damage Emblem, a Giant's Belt, an Ekko, and a Qiyana.",
+      "description_zh": "獲得1枚True Damage徽章、1條巨人腰帶、1個艾克及1個姬亞娜。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -19544,8 +19840,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a True Damage Emblem, a Giant's Belt, and an Ekko.",
-        "description_zh": "獲得1枚True Damage徽章、1條巨人腰帶及1個艾克。",
+        "description": "Gain a True Damage Emblem, a Giant's Belt, an Ekko, and a Qiyana.",
+        "description_zh": "獲得1枚True Damage徽章、1條巨人腰帶、1個艾克及1個姬亞娜。",
         "curveValues": {},
         "curveTable": {}
       }
@@ -19667,8 +19963,8 @@
       "apiName": "DA_19_TrueDamagePrismaticTour",
       "name": "True Damage Prismatic Tour",
       "name_zh": "True Damage稜鏡巡演",
-      "description": "Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold.\n\nHit the right sequence of wins and losses with 5 True Damage active!",
-      "description_zh": "獲得True Damage稜鏡任務、3名True Damage英雄、3個組件和2金錢。\n\n在5名True Damage成員位於隊伍中時，達成正確的勝負順序！",
+      "description": "Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold.\n\nHit the right sequence of wins and losses with 5 True Damage active!",
+      "description_zh": "獲得True Damage稜鏡任務、3名True Damage英雄、3個組件及2金錢。\n\n在隊伍中有5名True Damage單位時，達成正確的勝負順序！",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -19687,10 +19983,48 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold.\r\n\r\n<rules>Hit the right sequence of wins and losses with 5 True Damage active!</>",
-        "description_zh": "獲得True Damage稜鏡任務、3名True Damage英雄、3個組件和2金錢。\r\n\r\n<rules>在5名True Damage成員位於隊伍中時，達成正確的勝負順序！</>",
-        "curveValues": {},
-        "curveTable": {}
+        "description": "Gain the True Damage Prismatic Quest, <TFTCurveTable row=\"ChampionsCount\" column=\"1\"/> True Damage champions, <TFTCurveTable row=\"ComponentCount\" column=\"1\"/> components, and <TFTCurveTable row=\"GoldCount\" column=\"1\"/> gold.\r\n\r\n<rules>Hit the right sequence of wins and losses with 5 True Damage active!</>",
+        "description_zh": "獲得True Damage稜鏡任務、<TFTCurveTable row=\"ChampionsCount\" column=\"1\"/>名True Damage英雄、<TFTCurveTable row=\"ComponentCount\" column=\"1\"/>個組件及<TFTCurveTable row=\"GoldCount\" column=\"1\"/>金錢。\r\n\r\n<rules>在隊伍中有5名True Damage單位時，達成正確的勝負順序！</>",
+        "curveValues": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "ComponentCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "curveTable": {
+          "ChampionsCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "ComponentCount": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GoldCount": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
       }
     },
     {
@@ -19757,8 +20091,8 @@
       "apiName": "DA_19_VirtuososCirclet",
       "name": "Classical Circlet",
       "name_zh": "古典樂之環",
-      "description": "Gain a Classical Emblem, a Tear of the Goddess, and a 2-star Renata.",
-      "description_zh": "獲得1枚經典徽章、1滴女神之淚及1個2星睿娜妲。",
+      "description": "Gain a Classical Emblem, a Tear Of The Goddess, and a 2-star Renata.",
+      "description_zh": "獲得1枚古典樂徽章、1滴女神之淚及1個2星睿娜妲。",
       "tier": "Prismatic",
       "type": "trait",
       "rounds": [
@@ -19778,8 +20112,8 @@
       "conflicting_values": [],
       "dynamic": false,
       "source_data": {
-        "description": "Gain a Classical Emblem, a Tear of the Goddess, and a 2-star Renata.",
-        "description_zh": "獲得1枚經典徽章、1滴女神之淚及1個2星睿娜妲。",
+        "description": "Gain a Classical Emblem, a Tear Of The Goddess, and a 2-star Renata.",
+        "description_zh": "獲得1枚古典樂徽章、1滴女神之淚及1個2星睿娜妲。",
         "curveValues": {},
         "curveTable": {}
       }

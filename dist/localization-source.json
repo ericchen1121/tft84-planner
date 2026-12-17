@@ -1,14 +1,14 @@
 {
-  "source": "https://data.metatft.com/lookups/TFTSet19_pbe_zh_tw.json",
-  "snapshot_date": "2026-12-01",
+  "source": "https://data.metatft.com/lookups/TFTSet19_latest_zh_tw.json",
+  "snapshot_date": "2026-12-17",
   "metadata": {
     "set": "TFTSet19",
     "setName": "Set 19",
     "patch": "pbe",
-    "generated": "2026-12-01T09:41:07.660Z",
-    "coreHash": "d934355b694e30daca35ca6cd4e0d832949bbc4f",
-    "release": "rls-19.1.0.6056524.Set19.Shipping.pbe",
-    "manifest": "531D4B0E09D27E8A",
+    "generated": "2026-12-15T01:39:20.527Z",
+    "coreHash": "c2e389952cbba7f86a83405a1a2d803cc0973800",
+    "release": "rls-19.2.0.6144448.Set19.Shipping.pbe",
+    "manifest": "7A77970F3509BF77",
     "tooltips": "curvetable"
   },
   "units": {

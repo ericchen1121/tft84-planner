@@ -40,7 +40,7 @@ function renderAugments(reset=false){
  }
  $('augment-grid').replaceChildren(fragment);$('augment-total').textContent=String(AUGMENTS.augments.length);$('augment-count').textContent=t('{n} / {total} augments',{n:rows.length,total:AUGMENTS.augments.length});$('augment-empty').hidden=rows.length>0;
  $('augment-page').textContent=t('Page {page} / {total}',{page:augmentUI.page+1,total:pages});$('augment-prev').disabled=augmentUI.page===0;$('augment-next').disabled=augmentUI.page>=pages-1;
- $('augment-snapshot').textContent='PBE / '+AUGMENTS.patch+' · '+AUGMENTS.snapshot_date;
+ $('augment-snapshot').textContent=AUGMENTS.mode+' / '+AUGMENTS.patch+' · '+AUGMENTS.snapshot_date;
 }
 function showAugment(id){
  const a=AUGMENTS.augments.find(a=>a.id===id);if(!a)return;augmentUI.selected=id;

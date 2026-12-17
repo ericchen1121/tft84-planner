@@ -18,7 +18,7 @@ assert.deepEqual(values('普攻造成58/87/130.5物理傷害。','u67'),[['58/87
 const info=JSON.parse(fs.readFileSync(new URL('../dist/info.json',import.meta.url),'utf8'));
 for(const field of ['full_description','full_description_zh']){
  const yone=values(info.units.u67[field],'u67');
- assert.deepEqual(yone.filter(([number])=>['42/63/350','200/300/1500'].includes(number)),[['42/63/350','ad-ap'],['200/300/1500','ad-ap']]);
+ assert.deepEqual(yone.filter(([number])=>['42/63/350','235/350/1500'].includes(number)),[['42/63/350','ad-ap'],['235/350/1500','ad-ap']]);
 }
 const counts={};
 for(const [id,u]of Object.entries(info.units)){

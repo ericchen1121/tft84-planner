@@ -3,7 +3,7 @@ import {rankRecommendations} from './metatft-recommendations.mjs';
 
 const path=new URL('../dist/item-recommendations.json',import.meta.url);
 const previous=JSON.parse(fs.readFileSync(path,'utf8'));
-const mode='Ranked',queue=1100,basePatch='19.1',hotfix='b',patch=basePatch+hotfix,days=3,numItems=3;
+const mode='Ranked',queue=1100,basePatch='19.2',hotfix='',patch=basePatch+hotfix,days=3,numItems=3;
 const rank='CHALLENGER,DIAMOND,EMERALD,GRANDMASTER,MASTER,PLATINUM';
 const cache=process.argv[2]&&JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 const allowed=new Set(previous.craftable_items),units={},kept=[];
@@ -37,22 +37,20 @@ await Promise.all(Array.from({length:6},async()=>{
    }
    const {item_games,build_games,artifact_count,num_items,updated}=items.data;
    if(artifact_count!==0||num_items!==numItems||!Number.isFinite(updated)||
-      !overall.data.games.some(g=>g.patch[0]===basePatch&&g.patch[1]===hotfix)||!item_games.length||
-      [...item_games,...build_games].some(g=>g.patch!==basePatch||g.b_patch_version!==hotfix))throw Error('Missing or mismatched patch or filters');
+      !overall.data.games.some(g=>g.patch[0]===basePatch&&(g.patch[1]||'')===hotfix)||!item_games.length||
+      [...item_games,...build_games].some(g=>g.patch!==basePatch||(g.b_patch_version||'')!==hotfix))throw Error('Missing or mismatched patch or filters');
    const ranked=rankRecommendations(overall.data,items.data,allowed);
    if(!ranked.popular_items.length)throw Error('No qualifying items');
    units[key]={apiName,unit_id:unit.unit_id,request_urls:{unit_detail_items:items.url,unit_detail_overall:overall.url},updated,...ranked};
   }catch(error){
    kept.push(`${key}: ${error.message}`);
-   units[key]=unit;
+   units[key]={...unit,retained_from_patch:unit.retained_from_patch||previous.patch};
   }
  }
 }));
 
-// Start a ranked snapshot only when all units have that source. Within the same
-// profile, an unavailable unit keeps its earlier sample and original timestamp.
-const sameProfile=previous.mode===mode&&previous.patch===patch;
-if(!sameProfile&&kept.length)throw Error('Incomplete ranked snapshot\n'+kept.join('\n'));
+// An unavailable unit keeps its previous Ranked sample, including patch and timestamp.
+if(previous.mode!==mode&&kept.length)throw Error('Incomplete ranked snapshot\n'+kept.join('\n'));
 if(kept.length)console.warn('Retained previous samples:\n'+kept.join('\n'));
 if(kept.length===entries.length)process.exit(0);
 const latest=Math.max(...Object.values(units).map(u=>u.updated));

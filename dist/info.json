@@ -1,5 +1,5 @@
 {
-  "snapshot_date": "2026-12-05",
+  "snapshot_date": "2026-12-17",
   "sources": [
     "https://www.metatft.com/new-set",
     "https://tactics.tools/info/set-update",
@@ -10,9 +10,10 @@
     "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
     "https://data.metatft.com/lookups/TFTSet19_latest_zh_tw.json",
     "https://www.metatft.com/units/Galio19?set=TFTSet19",
-    "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/"
+    "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+    "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/"
   ],
-  "notes": "MetaTFT Set 19 ability descriptions, mana and available Traditional Chinese, with official Riot 19.1b changes applied. Slash-separated values are for one, two, and three stars. Unresolved source values are shown as unavailable. Unlock text uses its recorded sources. Recommended items use the Ranked / 19.1b snapshot dated 2026-12-05. The display uses the five highest-ranked normal craftable items. The highest-ranked suitable startup item appears in the first three when available.",
+  "notes": "Set 19 version 19.2 ability and mana data from the matched MetaTFT English and Traditional Chinese lookups. Slash-separated values cover one to three stars. Missing source values are marked. Unlock conditions and equipment recommendations record their sources separately. Recommended items use the Ranked / 19.2 snapshot dated 2026-12-17. The display uses the five highest-ranked normal craftable items. The highest-ranked suitable startup item appears in the first three when available.",
   "units": {
     "u0": {
       "name_zh": "伊莉絲",
@@ -31,7 +32,7 @@
         "DA_HandOfJustice",
         "DA_StrikersFlail",
         "DA_Bloodthirster",
-        "DA_GiantSlayer"
+        "DA_EdgeOfNight"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Elise19?set=TFTSet19",
@@ -51,11 +52,11 @@
       "full_mana": "0/3",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_GiantSlayer",
         "DA_RedBuff",
-        "DA_LastWhisper",
-        "DA_Deathblade",
+        "DA_ArchangelsStaff",
         "DA_HextechGunblade",
-        "DA_GiantSlayer"
+        "DA_BlueBuff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Gnar19?set=TFTSet19",
@@ -76,10 +77,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_JeweledGauntlet",
-        "DA_EdgeOfNight",
         "DA_HandOfJustice",
-        "DA_HextechGunblade",
-        "DA_IonicSpark"
+        "DA_EdgeOfNight",
+        "DA_RabadonsDeathcap",
+        "DA_Bloodthirster"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Katarina19?set=TFTSet19",
@@ -99,11 +100,11 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_InfinityEdge",
         "DA_HandOfJustice",
         "DA_SteraksGage",
-        "DA_AdaptiveHelm",
-        "DA_Deathblade"
+        "DA_InfinityEdge",
+        "DA_Deathblade",
+        "DA_TitansResolve"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Kayn19?set=TFTSet19",
@@ -123,11 +124,11 @@
       "full_mana": "0/0",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_IonicSpark",
         "DA_JeweledGauntlet",
-        "DA_HandOfJustice",
-        "DA_StrikersFlail",
-        "DA_Bloodthirster",
-        "DA_IonicSpark"
+        "DA_SteadfastHeart",
+        "DA_BrambleVest",
+        "DA_Bloodthirster"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Kennen19?set=TFTSet19",
@@ -148,10 +149,10 @@
       "source_missing_values": true,
       "recommended_items": [
         "DA_GargoyleStoneplate",
-        "DA_Crownguard",
         "DA_SpiritVisage",
+        "DA_Crownguard",
         "DA_WarmogsArmor",
-        "DA_BrambleVest"
+        "DA_DragonsClaw"
       ],
       "full_unlock": [
         "2-star Ziggs with 1 item"
@@ -169,20 +170,20 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Heal 305/375/575 Health and strike the target, dealing 120/180/270 magic damage to enemies in a 1 hex radius and 10% Weakening them for 5 seconds. \n\nWeaken: reduce Damage Amp",
+      "full_description": "Heal 330/400/600 Health and strike the target, dealing 120/180/270 magic damage to enemies in a 1 hex radius and 10% Weakening them for 5 seconds. \n\nWeaken: reduce Damage Amp",
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ArchangelsStaff",
-        "DA_Bloodthirster",
         "DA_IonicSpark",
-        "DA_TitansResolve",
-        "DA_AdaptiveHelm"
+        "DA_AdaptiveHelm",
+        "DA_SteadfastHeart",
+        "DA_ProtectorsVow",
+        "DA_TitansResolve"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Lillia19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "回復305/375/575生命並攻擊目標，對1格範圍內的敵軍造成120/180/270魔法傷害，以及10%虛弱效果，持續5秒。\n\n虛弱：降低傷害增幅"
+      "full_description_zh": "回復330/400/600生命並攻擊目標，對1格範圍內的敵軍造成120/180/270魔法傷害，以及10%虛弱效果，持續5秒。\n\n虛弱：降低傷害增幅"
     },
     "u7": {
       "name_zh": "妮可",
@@ -193,7 +194,7 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Convene the K/DA fan club, throwing 3 confetti streams at the target that each deal 70/105/155 magic damage. If they kill, permanently gain 1% Ability Power.\n\nCurrent Bonus: [unavailable] Ability Power",
+      "full_description": "Convene the K/DA fan club, throwing 3 confetti streams at the target that each deal 74/110/165 magic damage. If they kill, permanently gain 1% Ability Power.\n\nCurrent Bonus: [unavailable] Ability Power",
       "full_mana": "0/40",
       "source_missing_values": true,
       "recommended_items": [
@@ -201,12 +202,12 @@
         "DA_JeweledGauntlet",
         "DA_SpearOfShojin",
         "DA_RabadonsDeathcap",
-        "DA_GiantSlayer"
+        "DA_NashorsTooth"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Neeko19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "召集K/DA粉絲俱樂部，朝目標拋撒3條彩帶，每條彩帶造成70/105/155魔法傷害。若造成擊殺，永久獲得1%魔攻。\n\n目前加成：[unavailable]魔攻"
+      "full_description_zh": "召集K/DA粉絲俱樂部，朝目標拋撒3條彩帶，每條彩帶造成74/110/165魔法傷害。若造成擊殺，永久獲得1%魔攻。\n\n目前加成：[unavailable]魔攻"
     },
     "u8": {
       "name_zh": "歐拉夫",
@@ -225,7 +226,7 @@
         "DA_InfinityEdge",
         "DA_KrakensFury",
         "DA_Deathblade",
-        "DA_IonicSpark"
+        "DA_GiantSlayer"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Olaf19?set=TFTSet19",
@@ -248,8 +249,8 @@
         "DA_InfinityEdge",
         "DA_HandOfJustice",
         "DA_StrikersFlail",
-        "DA_SteraksGage",
-        "DA_TitansResolve"
+        "DA_TitansResolve",
+        "DA_Bloodthirster"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Sett19?set=TFTSet19",
@@ -269,11 +270,11 @@
       "full_mana": "30/90",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_Evenshroud",
+        "DA_WarmogsArmor",
         "DA_SunfireCape",
-        "DA_IonicSpark",
-        "DA_SteadfastHeart",
-        "DA_SpiritVisage"
+        "DA_Evenshroud",
+        "DA_SpiritVisage",
+        "DA_SteadfastHeart"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Taric19?set=TFTSet19",
@@ -284,20 +285,20 @@
       "name_zh": "法洛士",
       "ability": "One Thousand Arrows",
       "ability_zh": "千箭齊發",
-      "mana": "30/70",
+      "mana": "30/65",
       "description": "Fire a hail of arrows, dealing physical damage to the target and damage to adjacent enemies. Slow them, reducing their Attack Speed.",
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
       "full_description": "Fire a hail of arrows, dealing 275/415/660 physical damage to the target and 137.5/207.5/330 damage to adjacent enemies. 20% Slow them for 4 seconds.\n\nSlow: Reduce Attack Speed",
-      "full_mana": "30/70",
+      "full_mana": "30/65",
       "source_missing_values": false,
       "recommended_items": [
         "DA_SpearOfShojin",
         "DA_InfinityEdge",
-        "DA_LastWhisper",
+        "DA_Deathblade",
         "DA_RedBuff",
-        "DA_Deathblade"
+        "DA_BlueBuff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Varus19?set=TFTSet19",
@@ -319,9 +320,9 @@
       "recommended_items": [
         "DA_GuinsoosRageblade",
         "DA_KrakensFury",
+        "DA_GiantSlayer",
         "DA_Deathblade",
-        "DA_LastWhisper",
-        "DA_NashorsTooth"
+        "DA_InfinityEdge"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yunara19?set=TFTSet19",
@@ -337,20 +338,20 @@
       "description_zh": "普攻附帶額外魔法傷害。主動向目標投擲炸彈，傷害目標及相鄰敵軍；來源尚有未公開數值。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: Attacks deal 37/56/84 bonus magic damage.\n\nActive: Throw a bomb at the target that deals 155/235/355 magic damage to them and 70/105/160 magic damage to adjacent enemies.",
+      "full_description": "Passive: Attacks deal 33/50/75 bonus magic damage.\n\nActive: Throw a bomb at the target that deals 155/235/355 magic damage to them and 70/105/160 magic damage to adjacent enemies.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_GuinsoosRageblade",
-        "DA_HextechGunblade",
-        "DA_StrikersFlail",
         "DA_RabadonsDeathcap",
-        "DA_GiantSlayer"
+        "DA_StrikersFlail",
+        "DA_GuinsoosRageblade",
+        "DA_GiantSlayer",
+        "DA_HextechGunblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Ziggs19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：普攻造成37/56/84額外魔法傷害。\n\n主動：向目標投擲炸彈，對其造成155/235/355魔法傷害，並對相鄰敵軍造成70/105/160魔法傷害。"
+      "full_description_zh": "被動：普攻造成33/50/75額外魔法傷害。\n\n主動：向目標投擲炸彈，對其造成155/235/355魔法傷害，並對相鄰敵軍造成70/105/160魔法傷害。"
     },
     "u14": {
       "name_zh": "柔依",
@@ -365,11 +366,11 @@
       "full_mana": "15/90",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_RabadonsDeathcap",
-        "DA_BlueBuff",
-        "DA_AdaptiveHelm",
         "DA_NashorsTooth",
-        "DA_HextechGunblade"
+        "DA_JeweledGauntlet",
+        "DA_StrikersFlail",
+        "DA_GiantSlayer",
+        "DA_RabadonsDeathcap"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Zoe19?set=TFTSet19",
@@ -389,11 +390,11 @@
       "full_mana": "20/80",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_GargoyleStoneplate",
         "DA_Crownguard",
-        "DA_WarmogsArmor",
+        "DA_GargoyleStoneplate",
         "DA_SpiritVisage",
-        "DA_SpearOfShojin"
+        "DA_WarmogsArmor",
+        "DA_DragonsClaw"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Annie19?set=TFTSet19",
@@ -413,11 +414,11 @@
       "full_mana": "20/60",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_InfinityEdge",
         "DA_Deathblade",
         "DA_LastWhisper",
-        "DA_RedBuff",
         "DA_KrakensFury",
-        "DA_InfinityEdge"
+        "DA_GiantSlayer"
       ],
       "full_unlock": [
         "A Beach Pop champion with 2 items."
@@ -435,20 +436,20 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: When the target dies, hookshot to the next one and deal 90/135/210 physical damage to them.\n\nActive: Do a sweeping kick, dealing 240/360/585 physical damage in a cone.",
+      "full_description": "Passive: When the target dies, hookshot to the next one and deal 90/135/210 physical damage to them.\n\nActive: Do a sweeping kick, dealing 255/380/610 physical damage in a cone.",
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_NashorsTooth",
-        "DA_ProtectorsVow",
         "DA_InfinityEdge",
-        "DA_BrambleVest",
+        "DA_HandOfJustice",
+        "DA_TitansResolve",
+        "DA_SteraksGage",
         "DA_Evenshroud"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Camille19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：當目標死亡時，對下一個目標發動鋼鐵鉤射並造成90/135/210物理傷害。\n\n主動：使出掃踢，對扇形範圍內造成240/360/585物理傷害。"
+      "full_description_zh": "被動：當目標死亡時，對下一個目標發動鋼鐵鉤射並造成90/135/210物理傷害。\n\n主動：使出掃踢，對扇形範圍內造成255/380/610物理傷害。"
     },
     "u18": {
       "name_zh": "伊澤瑞爾",
@@ -464,10 +465,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_BlueBuff",
-        "DA_Deathblade",
-        "DA_InfinityEdge",
         "DA_StrikersFlail",
-        "DA_SpearOfShojin"
+        "DA_Deathblade",
+        "DA_SpearOfShojin",
+        "DA_NashorsTooth"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Ezreal19?set=TFTSet19",
@@ -483,20 +484,20 @@
       "description_zh": "短暫進入喧鬧狀態，持續回復生命並讓普攻附帶魔法傷害。三星K/DA友軍會提高這兩種效果。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Become boisterous for 5 seconds, restoring 79/85/93 Health per second and dealing 117/137/157 bonus magic damage on attack.\n\nFor every 3-star K/DA ally, increase both effects by 12%. (Total Increase: [unavailable])",
+      "full_description": "Become boisterous for 5 seconds, restoring 74/79/84 Health per second and dealing 117/137/157 bonus magic damage on attack.\n\nFor every 3-star K/DA ally, increase both effects by 12%. (Total Increase: [unavailable])",
       "full_mana": "30/80",
       "source_missing_values": true,
       "recommended_items": [
+        "DA_Evenshroud",
+        "DA_SunfireCape",
+        "DA_IonicSpark",
         "DA_GargoyleStoneplate",
-        "DA_WarmogsArmor",
-        "DA_Crownguard",
-        "DA_SpiritVisage",
-        "DA_BrambleVest"
+        "DA_WarmogsArmor"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Gragas19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "變得喧鬧5秒，每秒回復79/85/93生命，且普攻時會造成117/137/157額外魔法傷害。\n\n每擁有1位3星K/DA友軍，這兩個效果就會提升12%。(總提升：[unavailable])"
+      "full_description_zh": "變得喧鬧5秒，每秒回復74/79/84生命，且普攻時會造成117/137/157額外魔法傷害。\n\n每擁有1位3星K/DA友軍，這兩個效果就會提升12%。(總提升：[unavailable])"
     },
     "u20": {
       "name_zh": "伊羅旖",
@@ -507,20 +508,20 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Active: Heal 300/350/550 and deal 120/180/270 magic damage in a 2 hex line.\n\nQuest: On cast during player combat, Illaoi gains 2 Fame + 1 more for every 10g you have, up to 70g. At 185 Fame, Illaoi goes Platinum, gaining 15% Durability and dropping 1 gold on cast instead.",
+      "full_description": "Active: Heal 300/350/550 and deal 120/180/270 magic damage in a 2 hex line.\n\nQuest: On cast during player combat, Illaoi gains 3 Fame + 1 more for every 10g you have, up to 70g. At 175 Fame, Illaoi goes Platinum, gaining 15% Durability and dropping 1 gold on cast instead.",
       "full_mana": "30/90",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ProtectorsVow",
-        "DA_WarmogsArmor",
+        "DA_Evenshroud",
+        "DA_SunfireCape",
         "DA_SpiritVisage",
-        "DA_BrambleVest",
-        "DA_Evenshroud"
+        "DA_ProtectorsVow",
+        "DA_BrambleVest"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Illaoi19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "主動：回復300/350/550生命並在2格直線上造成120/180/270魔法傷害。\n\n任務：在玩家戰鬥期間施放時，伊羅旖獲得2點聲望，且每擁有10金錢再加1點，最多採計70金錢。達185點聲望時，伊羅旖晉升為白金，獲得15%續戰力，且施放時改為掉落1金錢。"
+      "full_description_zh": "主動：回復300/350/550生命並在2格直線上造成120/180/270魔法傷害。\n\n任務：在玩家戰鬥期間施放時，伊羅旖獲得3點聲望，且每擁有10金錢再加1點，最多採計70金錢。達175點聲望時，伊羅旖晉升為白金，獲得15%續戰力，且施放時改為掉落1金錢。"
     },
     "u21": {
       "name_zh": "賈克斯",
@@ -531,7 +532,7 @@
       "description_zh": "盾擊目標造成魔法傷害並依傷害治療自己，同時提高整場戰鬥的攻速。電子舞曲升級可向附近敵軍發射穿透光束。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Bash the current target, dealing 200/300/480 magic damage and healing for 20% of damage dealt. Gain 15% Attack Speed for the rest of combat.\n\nEDM Upgrade: Fire beams at the 2 nearest enemies that deal 50/75/11550/75/115 magic damage, reduced by 40% for each enemy they pass through.",
+      "full_description": "Bash the current target, dealing 200/300/480 magic damage and healing for 20% of damage dealt. Gain 15% Attack Speed for the rest of combat.\n\nEDM Upgrade: Fire beams at the 2 nearest enemies that deal 42/63/10042/63/100 magic damage, reduced by 40% for each enemy they pass through.",
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
@@ -539,12 +540,12 @@
         "DA_TitansResolve",
         "DA_Bloodthirster",
         "DA_HextechGunblade",
-        "DA_EdgeOfNight"
+        "DA_HandOfJustice"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Jax19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "盾擊當前目標，造成200/300/480魔法傷害，並回復所造成傷害20%的生命。提升15%攻速，持續到戰鬥結束。\n\n電子舞曲升級：向2名最靠近的敵軍發射光束，造成50/75/11550/75/115魔法傷害，光束每穿透一名敵軍，傷害減少40%。"
+      "full_description_zh": "盾擊當前目標，造成200/300/480魔法傷害，並回復所造成傷害20%的生命。提升15%攻速，持續到戰鬥結束。\n\n電子舞曲升級：向2名最靠近的敵軍發射光束，造成42/63/10042/63/100魔法傷害，光束每穿透一名敵軍，傷害減少40%。"
     },
     "u22": {
       "name_zh": "卡爾瑟斯",
@@ -559,11 +560,11 @@
       "full_mana": "10/50",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_BlueBuff",
         "DA_JeweledGauntlet",
-        "DA_SpearOfShojin",
+        "DA_RabadonsDeathcap",
         "DA_StrikersFlail",
-        "DA_GiantSlayer",
-        "DA_HextechGunblade"
+        "DA_ArchangelsStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Karthus19?set=TFTSet19",
@@ -583,11 +584,11 @@
       "full_mana": "0/20",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_KrakensFury",
+        "DA_GiantSlayer",
+        "DA_RedBuff",
+        "DA_HextechGunblade",
         "DA_StrikersFlail",
-        "DA_HandOfJustice",
-        "DA_Deathblade",
-        "DA_GiantSlayer"
+        "DA_KrakensFury"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Lucian19?set=TFTSet19",
@@ -610,8 +611,8 @@
         "DA_SpearOfShojin",
         "DA_BlueBuff",
         "DA_ArchangelsStaff",
-        "DA_AdaptiveHelm",
-        "DA_RabadonsDeathcap"
+        "DA_RabadonsDeathcap",
+        "DA_AdaptiveHelm"
       ],
       "full_unlock": [
         "Have your Hyperpop champions cast 10 times with the trait active."
@@ -634,10 +635,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_JeweledGauntlet",
-        "DA_StrikersFlail",
         "DA_RabadonsDeathcap",
-        "DA_HextechGunblade",
-        "DA_GiantSlayer"
+        "DA_GiantSlayer",
+        "DA_StrikersFlail",
+        "DA_VoidStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Lux19?set=TFTSet19",
@@ -657,11 +658,11 @@
       "full_mana": "25/75",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_IonicSpark",
-        "DA_SunfireCape",
-        "DA_SpiritVisage",
         "DA_Crownguard",
-        "DA_WarmogsArmor"
+        "DA_SpiritVisage",
+        "DA_WarmogsArmor",
+        "DA_GargoyleStoneplate",
+        "DA_SteadfastHeart"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Nasus19?set=TFTSet19",
@@ -684,8 +685,8 @@
         "DA_EdgeOfNight",
         "DA_HandOfJustice",
         "DA_Deathblade",
-        "DA_StrikersFlail",
-        "DA_SteraksGage"
+        "DA_InfinityEdge",
+        "DA_StrikersFlail"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Qiyana19?set=TFTSet19",
@@ -701,20 +702,20 @@
       "description_zh": "向目標與附近敵軍施加持續造成魔法傷害的毒素，優先選擇未中毒敵軍。毒素也會迷倒敵軍，目標星級不高於睿娜妲時持續較久。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Fire a musical bar at the target, applying 2 stacks of Toxin. Toxin stacks deal 160/240/580 magic damage over 15 seconds. Additionally, apply 1 stack of Toxin to 2 nearby enemies, prioritizing unpoisoned enemies. \n\nEnemies are Captivated for 3 seconds upon Toxin application, increased to 6 seconds if their star level is less than Renata's.\n\nCaptivated enemies grant bonuses to Classical champions.",
+      "full_description": "Fire a musical bar at the target, applying 2 stacks of Toxin. Toxin stacks deal 175/260/600 magic damage over 15 seconds. Additionally, apply 1 stack of Toxin to 2 nearby enemies, prioritizing unpoisoned enemies. \n\nEnemies are Captivated for 3 seconds upon Toxin application, increased to 6 seconds if their star level is less than Renata's.\n\nCaptivated enemies grant bonuses to Classical champions.",
       "full_mana": "0/45",
       "source_missing_values": false,
       "recommended_items": [
         "DA_HextechGunblade",
         "DA_ArchangelsStaff",
         "DA_BlueBuff",
-        "DA_SpearOfShojin",
-        "DA_VoidStaff"
+        "DA_VoidStaff",
+        "DA_SpearOfShojin"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/RenataGlasc19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "向目標射出一個音樂小節，施加2層毒素。毒素層數會在15秒內造成160/240/580魔法傷害。此外，對2名鄰近敵軍施加1層毒素，優先選擇未中毒的敵軍。\n\n敵軍被施加毒素後會被迷倒3秒，如果他們的星等低於睿娜妲，時間增加至6秒。\n\n被迷倒的敵軍會賦予古典樂英雄加成效果。"
+      "full_description_zh": "向目標射出一個音樂小節，施加2層毒素。毒素層數會在15秒內造成175/260/600魔法傷害。此外，對2名鄰近敵軍施加1層毒素，優先選擇未中毒的敵軍。\n\n敵軍被施加毒素後會被迷倒3秒，如果他們的星等低於睿娜妲，時間增加至6秒。\n\n被迷倒的敵軍會賦予古典樂英雄加成效果。"
     },
     "u29": {
       "name_zh": "雷尼克頓",
@@ -730,10 +731,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_InfinityEdge",
-        "DA_HandOfJustice",
         "DA_SteraksGage",
-        "DA_Bloodthirster",
-        "DA_Deathblade"
+        "DA_HandOfJustice",
+        "DA_Evenshroud",
+        "DA_Bloodthirster"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Renekton19?set=TFTSet19",
@@ -754,10 +755,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_SpearOfShojin",
-        "DA_LastWhisper",
         "DA_StrikersFlail",
-        "DA_Deathblade",
-        "DA_RedBuff"
+        "DA_RedBuff",
+        "DA_GiantSlayer",
+        "DA_BlueBuff"
       ],
       "full_unlock": [
         "2 items on a Classical, Renegade, or Trickshot champion."
@@ -775,14 +776,14 @@
       "description_zh": null,
       "unlock": "Reroll 4 times before Stage 2 Carousel.",
       "unlock_zh": "在階段2聯合徵召前重抽4次。",
-      "full_description": "Indie: Release a stream of notes at the target while posing for the fans, dealing 550/825/1160 magic damage over 2.5 seconds.\n\nRising Star: Release bonus notes at nearby enemies.\n\nSuperstar: Toss high notes at every enemy.",
+      "full_description": "Indie: Release a stream of notes at the target while posing for the fans, dealing 520/780/1150 magic damage over 2.5 seconds.\n\nRising Star: Release bonus notes at nearby enemies.\n\nSuperstar: Toss high notes at every enemy.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
         "DA_VoidStaff",
         "DA_Morellonomicon",
-        "DA_BlueBuff",
         "DA_SpearOfShojin",
+        "DA_BlueBuff",
         "DA_RedBuff"
       ],
       "full_unlock": [
@@ -790,7 +791,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Seraphine19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "硬地音樂：向目標釋放一連串音符，同時為粉絲擺出姿勢，在2.5秒內造成550/825/1160魔法傷害。\n\n閃耀新星：向鄰近敵軍釋放額外音符。\n\n超級巨星：向所有敵軍投擲高音音符。"
+      "full_description_zh": "硬地音樂：向目標釋放一連串音符，同時為粉絲擺出姿勢，在2.5秒內造成520/780/1150魔法傷害。\n\n閃耀新星：向鄰近敵軍釋放額外音符。\n\n超級巨星：向所有敵軍投擲高音音符。"
     },
     "u32": {
       "name_zh": "崔絲塔娜",
@@ -801,22 +802,22 @@
       "description_zh": null,
       "unlock": "Get 5 kills with Hyperpop active.",
       "unlock_zh": "啟動超流行特性並取得5次擊殺。",
-      "full_description": "Throw bombs at 3 nearby enemies and detonate them, each dealing 150/225/340 physical damage. The final blast deals 300/450/680 damage instead.",
+      "full_description": "Throw bombs at 3 nearby enemies and detonate them, each dealing 155/230/345 physical damage. The final blast deals 310/460/690 damage instead.",
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
         "DA_Deathblade",
-        "DA_GiantSlayer",
         "DA_InfinityEdge",
-        "DA_LastWhisper",
-        "DA_GuinsoosRageblade"
+        "DA_GiantSlayer",
+        "DA_GuinsoosRageblade",
+        "DA_LastWhisper"
       ],
       "full_unlock": [
         "Get 5 kills with Hyperpop active."
       ],
       "recommendation_source": "https://www.metatft.com/units/Tristana19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "向3名鄰近敵軍投擲炸彈並引爆，每顆炸彈造成150/225/340物理傷害。最後一擊會造成300/450/680傷害。"
+      "full_description_zh": "向3名鄰近敵軍投擲炸彈並引爆，每顆炸彈造成155/230/345物理傷害。最後一擊會造成310/460/690傷害。"
     },
     "u33": {
       "name_zh": "阿姆姆",
@@ -834,8 +835,8 @@
         "DA_GargoyleStoneplate",
         "DA_SpiritVisage",
         "DA_Crownguard",
-        "DA_ProtectorsVow",
-        "DA_WarmogsArmor"
+        "DA_WarmogsArmor",
+        "DA_ProtectorsVow"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Amumu19?set=TFTSet19",
@@ -855,10 +856,10 @@
       "full_mana": "20/80",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_RedBuff",
-        "DA_Morellonomicon",
         "DA_VoidStaff",
-        "DA_ArchangelsStaff",
+        "DA_Morellonomicon",
+        "DA_RedBuff",
+        "DA_SpearOfShojin",
         "DA_JeweledGauntlet"
       ],
       "full_unlock": [],
@@ -875,20 +876,20 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Gain 385/435/485 Shield for 4 seconds. Then slam the ground, dealing 120/180/300 magic damage to adjacent enemies and Stunning them for 1.5 seconds.",
+      "full_description": "Gain 385/435/485 Shield for 4 seconds. Then slam the ground, dealing 120/180/300 magic damage to adjacent enemies and Stunning them for 1 second.",
       "full_mana": "75/135",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_WarmogsArmor",
-        "DA_SpiritVisage",
         "DA_GargoyleStoneplate",
         "DA_Crownguard",
+        "DA_WarmogsArmor",
+        "DA_SpiritVisage",
         "DA_ProtectorsVow"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Braum19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "獲得385/435/485護盾，持續4秒。然後猛擊地面，對相鄰敵軍造成120/180/300魔法傷害並使其暈眩1.5秒。"
+      "full_description_zh": "獲得385/435/485護盾，持續4秒。然後猛擊地面，對相鄰敵軍造成120/180/300魔法傷害並使其暈眩1秒。"
     },
     "u36": {
       "name_zh": "布蕾爾",
@@ -899,20 +900,20 @@
       "description_zh": "治療自己並向遠處敵軍踢出點心，接著衝向目標造成範圍傷害。隨後數次攻擊獲得高攻速並轉為揮砍。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Heal 80/120/160 and kick a snack at the furthest enemy within 3 hexes. Dash toward it, dealing 95/145/230 physical damage in a 1 hex area.\n\nThen chow down, gaining 200% Attack Speed for the next 3 attacks and replacing them with slashes that deal 80/120/190 physical damage.",
+      "full_description": "Heal 80/120/160 and kick a snack at the furthest enemy within 3 hexes. Dash toward it, dealing 95/145/230 physical damage in a 1 hex area.\n\nThen chow down, gaining 200% Attack Speed for the next 3 attacks and replacing them with slashes that deal 83/125/210 physical damage.",
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
         "DA_SteraksGage",
         "DA_TitansResolve",
-        "DA_Bloodthirster",
         "DA_Deathblade",
-        "DA_HandOfJustice"
+        "DA_Bloodthirster",
+        "DA_InfinityEdge"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Briar19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "治療80/120/160，並朝3格內距離最遠的敵軍踢出一個點心。衝向點心，在1格範圍內造成95/145/230物理傷害。\n\n接著大快朵頤，增加200%攻速，持續3次普攻，並將這些普攻替換為揮砍，造成80/120/190物理傷害。"
+      "full_description_zh": "治療80/120/160，並朝3格內距離最遠的敵軍踢出一個點心。衝向點心，在1格範圍內造成95/145/230物理傷害。\n\n接著大快朵頤，增加200%攻速，持續3次普攻，並將這些普攻替換為揮砍，造成83/125/210物理傷害。"
     },
     "u37": {
       "name_zh": "達瑞文",
@@ -927,11 +928,11 @@
       "full_mana": "0/60",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_Deathblade",
-        "DA_StrikersFlail",
-        "DA_SpearOfShojin",
         "DA_InfinityEdge",
-        "DA_LastWhisper"
+        "DA_SpearOfShojin",
+        "DA_StrikersFlail",
+        "DA_Deathblade",
+        "DA_BlueBuff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Draven19?set=TFTSet19",
@@ -947,20 +948,20 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: Rewind 30% of damage taken over 4 seconds.\n\nActive: Instantly heal all damage being rewinded + 125/150/200 Health. Then whack the current target for 230/345/675 magic damage.",
+      "full_description": "Passive: Rewind 35% of damage taken over 4 seconds.\n\nActive: Instantly heal all damage being rewinded + 125/150/200 Health. Then whack the current target for 230/345/675 magic damage.",
       "full_mana": "30/120",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_Evenshroud",
+        "DA_SunfireCape",
         "DA_Crownguard",
-        "DA_ProtectorsVow",
-        "DA_SpiritVisage",
-        "DA_TitansResolve",
-        "DA_BrambleVest"
+        "DA_IonicSpark",
+        "DA_GargoyleStoneplate"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Ekko19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：倒轉4秒內所承受傷害的30%。\n\n主動：立即回復所有正在倒轉的傷害，並額外回復125/150/200生命。然後攻擊目前目標，造成230/345/675魔法傷害。"
+      "full_description_zh": "被動：倒轉4秒內所承受傷害的35%。\n\n主動：立即回復所有正在倒轉的傷害，並額外回復125/150/200生命。然後攻擊目前目標，造成230/345/675魔法傷害。"
     },
     "u39": {
       "name_zh": "伊芙琳",
@@ -971,22 +972,22 @@
       "description_zh": "開戰時傳送至目標背後並進入迷霧。其他友軍足夠時，迷霧可讓她避開普攻鎖定並提高續戰力。主動攻擊目標與半圓範圍敵軍，無視部分魔防。",
       "unlock": "3 unique K/DA or Renegade champions.",
       "unlock_zh": "3名不同的K/DA或叛徒英雄。",
-      "full_description": "Passive: At combat start, teleport behind the current target, then become enshrouded for 15 seconds. While enshrouded, become untargetable to attacks and gain 50% Durability if at least 3 other allies are alive.\n\nActive: Deal 230/345/550 magic damage to the current target and 90/135/215 magic damage to other enemies in a semicircle. Ignore 40% of enemy Magic Resist.",
+      "full_description": "Passive: At combat start, teleport behind the current target, then become enshrouded for 15 seconds. While enshrouded, become untargetable to attacks and gain 50% Durability if at least 3 other allies are alive.\n\nActive: Deal 230/345/550 magic damage to the current target and 90/135/215 magic damage to other enemies in a semicircle. Ignore 35% of enemy Magic Resist.",
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_JeweledGauntlet",
+        "DA_NashorsTooth",
+        "DA_StrikersFlail",
         "DA_RabadonsDeathcap",
-        "DA_HandOfJustice",
-        "DA_GiantSlayer",
-        "DA_StrikersFlail"
+        "DA_JeweledGauntlet",
+        "DA_HandOfJustice"
       ],
       "full_unlock": [
         "3 unique K/DA or Renegade champions."
       ],
       "recommendation_source": "https://www.metatft.com/units/Evelynn19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：戰鬥開始時，傳送到當前目標的背後，隨後進入迷霧籠罩狀態，持續15秒。迷霧籠罩期間，若至少有3名其他友軍存活，則無法被普攻指定，並可獲得50%續戰力。\n\n主動：對當前目標造成230/345/550魔法傷害，並對半圓範圍內的其他敵軍造成90/135/215魔法傷害。無視敵軍40%魔防。"
+      "full_description_zh": "被動：戰鬥開始時，傳送到當前目標的背後，隨後進入迷霧籠罩狀態，持續15秒。迷霧籠罩期間，若至少有3名其他友軍存活，則無法被普攻指定，並可獲得50%續戰力。\n\n主動：對當前目標造成230/345/550魔法傷害，並對半圓範圍內的其他敵軍造成90/135/215魔法傷害。無視敵軍35%魔防。"
     },
     "u40": {
       "name_zh": "加里歐",
@@ -1001,11 +1002,11 @@
       "full_mana": "50/120",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_Evenshroud",
         "DA_IonicSpark",
+        "DA_Evenshroud",
         "DA_SunfireCape",
-        "DA_SteadfastHeart",
-        "DA_ProtectorsVow"
+        "DA_ProtectorsVow",
+        "DA_SteadfastHeart"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Galio19?set=TFTSet19",
@@ -1021,20 +1022,20 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Gain 550/650/800 Shield for 4 seconds. Charge and push the target, Stunning them and other enemies hit for 1.25 seconds. Then slam them, dealing 150/225/360 physical damage. After charging, Taunt nearby enemies.\n\nHeartsteel Upgrade: Gain 2525 Armor and Magic Resist and deal 50/75/12050/75/120 bonus physical damage on attack.",
+      "full_description": "Gain 600/700/850 Shield for 4 seconds. Charge and push the target, Stunning them and other enemies hit for 1.25 seconds. Then slam them, dealing 150/225/360 physical damage. After charging, Taunt nearby enemies.\n\nHeartsteel Upgrade: Gain 2525 Armor and Magic Resist and deal 50/75/12050/75/120 bonus physical damage on attack.",
       "full_mana": "70/140",
       "source_missing_values": false,
       "recommended_items": [
         "DA_Evenshroud",
+        "DA_ProtectorsVow",
         "DA_IonicSpark",
         "DA_SunfireCape",
-        "DA_ProtectorsVow",
-        "DA_BrambleVest"
+        "DA_WarmogsArmor"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/KSante19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "獲得550/650/800護盾，持續4秒。向目標衝刺並對其推擊，對目標與其他命中的敵軍造成1.25秒暈眩效果。然後重擊目標，造成150/225/360物理傷害。蓄力後，嘲諷鄰近敵軍。\n\n心鋼之聲升級：獲得2525雙防，並在普攻時造成50/75/12050/75/120額外物理傷害。"
+      "full_description_zh": "獲得600/700/850護盾，持續4秒。向目標衝刺並對其推擊，對目標與其他命中的敵軍造成1.25秒暈眩效果。然後重擊目標，造成150/225/360物理傷害。蓄力後，嘲諷鄰近敵軍。\n\n心鋼之聲升級：獲得2525雙防，並在普攻時造成50/75/12050/75/120額外物理傷害。"
     },
     "u42": {
       "name_zh": "凱莎",
@@ -1045,20 +1046,20 @@
       "description_zh": "每第三次普攻發射額外飛彈，造成物理傷害。主動提高攻速，持續到戰鬥結束。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: Every 3 attacks, fire 3 missiles that deal 39/59/95 physical damage. \n\nActive: Gain 15% Attack Speed for the rest of combat.",
+      "full_description": "Passive: Every 3 attacks, fire 3 missiles that deal 41/62/100 physical damage. \n\nActive: Gain 15% Attack Speed for the rest of combat.",
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
         "DA_GuinsoosRageblade",
-        "DA_KrakensFury",
         "DA_LastWhisper",
+        "DA_KrakensFury",
         "DA_RedBuff",
         "DA_GiantSlayer"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Kaisa19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：每3次普攻，發射3枚飛彈，造成39/59/95物理傷害。\n\n主動：增加15%攻速，持續到戰鬥結束。"
+      "full_description_zh": "被動：每3次普攻，發射3枚飛彈，造成41/62/100物理傷害。\n\n主動：增加15%攻速，持續到戰鬥結束。"
     },
     "u43": {
       "name_zh": "馬爾札哈",
@@ -1073,11 +1074,11 @@
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_StrikersFlail",
         "DA_RabadonsDeathcap",
+        "DA_StrikersFlail",
         "DA_JeweledGauntlet",
-        "DA_GiantSlayer",
-        "DA_ArchangelsStaff"
+        "DA_HextechGunblade",
+        "DA_GiantSlayer"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Malzahar19?set=TFTSet19",
@@ -1097,11 +1098,11 @@
       "full_mana": "0/20",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_Deathblade",
         "DA_SpearOfShojin",
         "DA_InfinityEdge",
-        "DA_LastWhisper",
-        "DA_GiantSlayer"
+        "DA_Deathblade",
+        "DA_BlueBuff",
+        "DA_LastWhisper"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Senna19?set=TFTSet19",
@@ -1121,11 +1122,11 @@
       "full_mana": "70/120",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_IonicSpark",
-        "DA_BrambleVest",
         "DA_SunfireCape",
-        "DA_DragonsClaw",
-        "DA_ProtectorsVow"
+        "DA_ProtectorsVow",
+        "DA_WarmogsArmor",
+        "DA_BrambleVest",
+        "DA_Crownguard"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Swain19?set=TFTSet19",
@@ -1145,11 +1146,11 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ArchangelsStaff",
-        "DA_HextechGunblade",
-        "DA_Quicksilver",
+        "DA_Morellonomicon",
         "DA_RabadonsDeathcap",
-        "DA_EdgeOfNight"
+        "DA_HextechGunblade",
+        "DA_JeweledGauntlet",
+        "DA_VoidStaff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Syndra19?set=TFTSet19",
@@ -1169,10 +1170,10 @@
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_SunfireCape",
         "DA_Evenshroud",
         "DA_IonicSpark",
         "DA_BrambleVest",
-        "DA_SteadfastHeart",
         "DA_SpiritVisage"
       ],
       "full_unlock": [
@@ -1197,9 +1198,9 @@
       "recommended_items": [
         "DA_InfinityEdge",
         "DA_HandOfJustice",
-        "DA_EdgeOfNight",
         "DA_StrikersFlail",
-        "DA_Deathblade"
+        "DA_Deathblade",
+        "DA_EdgeOfNight"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Viego19?set=TFTSet19",
@@ -1219,11 +1220,11 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_JeweledGauntlet",
         "DA_SpearOfShojin",
+        "DA_JeweledGauntlet",
         "DA_StrikersFlail",
         "DA_RabadonsDeathcap",
-        "DA_ArchangelsStaff"
+        "DA_NashorsTooth"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Ahri19?set=TFTSet19",
@@ -1244,8 +1245,8 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_ProtectorsVow",
-        "DA_WarmogsArmor",
         "DA_SpiritVisage",
+        "DA_WarmogsArmor",
         "DA_Crownguard",
         "DA_AdaptiveHelm"
       ],
@@ -1266,15 +1267,15 @@
       "description_zh": null,
       "unlock": "4 unique Heartsteel or Prodigy champions.\nLevel 7",
       "unlock_zh": "等級 7，4名不同的心鋼之聲或不世之才英雄。",
-      "full_description": "Call down a spotlight on the target, dealing 315/475/2250 magic damage. All enemies within 2 hexes of them split 340/510/2750 magic damage. If the target dies, split excess damage between the 2 nearest enemies.\n\nHeartsteel Upgrade: Fire 5 blasts at target that deal 35/52/72 magic damage.",
+      "full_description": "Call down a spotlight on the target, dealing 315/475/2250 magic damage. All enemies within 2 hexes of them split 340/510/2750 magic damage. If the target dies, split excess damage between the 2 nearest enemies.\n\nHeartsteel Upgrade: Fire 5 blasts at target that deal 35/52/7235/52/72 magic damage.",
       "full_mana": "20/65",
       "source_missing_values": false,
       "recommended_items": [
         "DA_Morellonomicon",
-        "DA_RedBuff",
-        "DA_AdaptiveHelm",
         "DA_VoidStaff",
-        "DA_ArchangelsStaff"
+        "DA_BlueBuff",
+        "DA_RedBuff",
+        "DA_SpearOfShojin"
       ],
       "full_unlock": [
         "Level 7",
@@ -1282,7 +1283,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Alune19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "召喚聚光燈照射目標，造成315/475/2250魔法傷害。2格內所有敵軍分攤340/510/2750魔法傷害。若目標死亡，溢出傷害會由最靠近的2名敵軍分攤。\n\n心鋼之聲升級：向目標發射5次爆破，分別造成35/52/72魔法傷害。"
+      "full_description_zh": "召喚聚光燈照射目標，造成315/475/2250魔法傷害。2格內所有敵軍分攤340/510/2750魔法傷害。若目標死亡，溢出傷害會由最靠近的2名敵軍分攤。\n\n心鋼之聲升級：向目標發射5次爆破，分別造成35/52/7235/52/72魔法傷害。"
     },
     "u52": {
       "name_zh": "歐羅拉",
@@ -1293,20 +1294,20 @@
       "description_zh": "閃現離場並朝最佳路線釋放衝擊，對生命最高的敵軍造成較高魔法傷害，波及其他敵軍後返回。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Blink away and fire a blast through the best line. The blast deals 320/480/2000 magic damage to the 2 highest Health enemies, and 95/145/1500 magic damage to the rest. Then, blink back.",
+      "full_description": "Blink up to 4 hexes away and fire a blast through the best line. The blast deals 320/480/2000 magic damage to the 2 highest Health enemies, and 95/145/1500 magic damage to the rest. Then, blink back.",
       "full_mana": "0/60",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_Morellonomicon",
+        "DA_VoidStaff",
+        "DA_BlueBuff",
         "DA_NashorsTooth",
-        "DA_SpearOfShojin",
-        "DA_RabadonsDeathcap",
-        "DA_StrikersFlail",
-        "DA_Morellonomicon"
+        "DA_RedBuff"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Aurora19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "瞬移離開，並沿著最佳路線射出一道魔法衝擊。衝擊波會對生命最高的2名敵軍造成320/480/2000魔法傷害，並對其餘敵軍造成95/145/1500魔法傷害。然後瞬移回到原本位置。"
+      "full_description_zh": "瞬移至最遠4格處，並沿著最佳路線射出一道魔法衝擊。衝擊波會對生命最高的2名敵軍造成320/480/2000魔法傷害，並對其餘敵軍造成95/145/1500魔法傷害。然後瞬移回到原本位置。"
     },
     "u53": {
       "name_zh": "蓋倫",
@@ -1317,20 +1318,20 @@
       "description_zh": "治療自己，隨後向目標發射能量波，造成物理傷害並降低敵軍造成的傷害。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Heal 531/591/2556, then fire a wave towards the current target, dealing 70/105/2800 physical damage to enemies hit and 10% Weakening them for 4 seconds. \n\nWeaken: Reduce Damage Dealt",
+      "full_description": "Heal 531/591/1656, then fire a wave towards the current target, dealing 70/105/1500 physical damage to enemies hit and 10% Weakening them for 4 seconds. \n\nWeaken: Reduce Damage Dealt",
       "full_mana": "30/100",
       "source_missing_values": false,
       "recommended_items": [
         "DA_SteraksGage",
         "DA_GargoyleStoneplate",
+        "DA_Crownguard",
         "DA_WarmogsArmor",
-        "DA_ProtectorsVow",
-        "DA_Crownguard"
+        "DA_ProtectorsVow"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Garen19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "治療531/591/2556，隨後向當前目標發射一道能量波，對命中的敵軍造成70/105/2800物理傷害和10%虛弱效果，持續4秒。\n\n虛弱：降低造成的傷害"
+      "full_description_zh": "治療531/591/1656，隨後向當前目標發射一道能量波，對命中的敵軍造成70/105/1500物理傷害和10%虛弱效果，持續4秒。\n\n虛弱：降低造成的傷害"
     },
     "u54": {
       "name_zh": "葛雷夫",
@@ -1347,9 +1348,9 @@
       "recommended_items": [
         "DA_StrikersFlail",
         "DA_SteraksGage",
-        "DA_HandOfJustice",
         "DA_Deathblade",
-        "DA_GiantSlayer"
+        "DA_GiantSlayer",
+        "DA_HandOfJustice"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Graves19?set=TFTSet19",
@@ -1373,7 +1374,7 @@
         "DA_LastWhisper",
         "DA_Deathblade",
         "DA_StrikersFlail",
-        "DA_GiantSlayer"
+        "DA_GuinsoosRageblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Jhin19?set=TFTSet19",
@@ -1389,7 +1390,7 @@
       "description_zh": null,
       "unlock": "3 items on an Ionic Spark or Hitmaker champion.\nLevel 7",
       "unlock_zh": "等級 7，Ionic Spark或金曲製造機英雄裝備3件道具。",
-      "full_description": "Rapidly fire [unavailable] missiles at nearby enemies, each dealing 49/74/380 physical damage.",
+      "full_description": "Rapidly fire [unavailable] missiles at nearby enemies, each dealing 51/77/380 physical damage.",
       "full_mana": "30/90",
       "source_missing_values": true,
       "recommended_items": [
@@ -1405,7 +1406,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Jinx19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "迅速向鄰近敵軍發射[unavailable]飛彈，每枚造成49/74/380物理傷害。"
+      "full_description_zh": "迅速向鄰近敵軍發射[unavailable]飛彈，每枚造成51/77/380物理傷害。"
     },
     "u57": {
       "name_zh": "凱爾",
@@ -1416,15 +1417,15 @@
       "description_zh": "普攻附帶魔法傷害。主動短暫獲得攻速與無限射程，普攻累積劍刃，最後降下劍雨，對目標及周圍敵軍造成傷害。",
       "unlock": "4 unique Pentakill or Swiftstriker champions.\nLevel 7",
       "unlock_zh": "等級 7，4名不同的殺五社或迅捷先鋒英雄。",
-      "full_description": "Passive: Attacks deal 45/67/500 bonus magic damage.\n\nActive: For 4 seconds, gain 80% Attack Speed, infinite range, and summon a sword with each attack. Afterwards, rain swords on the target, dealing 180/270/2000 to all enemies within 2 hexes, plus 45/68/480 magic damage to the target for each sword.",
+      "full_description": "Passive: Attacks deal 45/67/500 bonus magic damage.\n\nActive: For 4.5 seconds, gain 80% Attack Speed, infinite range, and summon a sword with each attack. Afterwards, rain swords on the target, dealing 180/270/2000 to all enemies within 2 hexes, plus 45/68/480 magic damage to the target for each sword.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_RabadonsDeathcap",
+        "DA_JeweledGauntlet",
         "DA_StrikersFlail",
-        "DA_GuinsoosRageblade",
-        "DA_VoidStaff",
-        "DA_JeweledGauntlet"
+        "DA_RedBuff",
+        "DA_RabadonsDeathcap",
+        "DA_GuinsoosRageblade"
       ],
       "full_unlock": [
         "Level 7",
@@ -1432,7 +1433,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Kayle19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：普攻會造成45/67/500額外魔法傷害。\n\n主動：在4秒內，獲得80%攻速、無限射程，且每次普攻都會召喚一把劍。接著，對目標降下劍雨，對2格內的所有敵軍造成180/270/2000傷害，且每把劍會對目標額外造成45/68/480魔法傷害。"
+      "full_description_zh": "被動：普攻會造成45/67/500額外魔法傷害。\n\n主動：在4.5秒內，獲得80%攻速、無限射程，且每次普攻都會召喚一把劍。接著，對目標降下劍雨，對2格內的所有敵軍造成180/270/2000傷害，且每把劍會對目標額外造成45/68/480魔法傷害。"
     },
     "u58": {
       "name_zh": "雷歐娜",
@@ -1443,20 +1444,20 @@
       "description_zh": "獲得護盾並召喚多道光束，攻擊附近敵軍，同時降低目標魔防。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Gain 625/775/2000 Shield for 4 seconds. Call down 7/7/25 beams of light on nearby enemies, each dealing 50/75/1500 magic damage and reducing their target's Magic Resist by 4.",
+      "full_description": "Gain 625/775/1500 Shield for 4 seconds. Call down 7/7/25 beams of light on nearby enemies, each dealing 50/75/1500 magic damage and reducing their target's Magic Resist by 4.",
       "full_mana": "60/115",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_ProtectorsVow",
         "DA_IonicSpark",
+        "DA_ProtectorsVow",
         "DA_Crownguard",
-        "DA_WarmogsArmor",
-        "DA_SpiritVisage"
+        "DA_SteadfastHeart",
+        "DA_WarmogsArmor"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Leona19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "獲得625/775/2000護盾，持續4秒。召喚7/7/25道光束轟擊鄰近敵軍，每道造成50/75/1500魔法傷害，並使目標的魔防降低4。"
+      "full_description_zh": "獲得625/775/1500護盾，持續4秒。召喚7/7/25道光束轟擊鄰近敵軍，每道造成50/75/1500魔法傷害，並使目標的魔防降低4。"
     },
     "u59": {
       "name_zh": "洛克",
@@ -1474,8 +1475,8 @@
         "DA_JeweledGauntlet",
         "DA_EdgeOfNight",
         "DA_HandOfJustice",
-        "DA_RabadonsDeathcap",
-        "DA_IonicSpark"
+        "DA_Bloodthirster",
+        "DA_RabadonsDeathcap"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Locke19?set=TFTSet19",
@@ -1515,20 +1516,20 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: At 70%/70%/95% Health, transform into Dragon Form. While transformed, gain 250/450/3000 max Health, 150%/150%/250% Attack Speed, and every 3rd attacks deals 100/150/3000 bonus magic damage in a 1 hex area.\n\nActive: Gain [unavailable] Shield for 4 seconds.",
+      "full_description": "Passive: At 70%/70%/95% Health, transform into Dragon Form. While transformed, gain 250/450/2000 max Health, 150%/150%/250% Attack Speed, and every 3rd attacks deals 100/150/3000 bonus magic damage in a 1 hex area.\n\nActive: Gain [unavailable] Shield for 4 seconds.",
       "full_mana": "40/100",
       "source_missing_values": true,
       "recommended_items": [
         "DA_GargoyleStoneplate",
         "DA_SpiritVisage",
-        "DA_Crownguard",
         "DA_WarmogsArmor",
+        "DA_Crownguard",
         "DA_ProtectorsVow"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Shyvana19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：生命降至70%/70%/95%時，變身為聖龍形態。變身期間獲得250/450/3000最大生命、150%/150%/250%攻速，且每3次普攻會在1格範圍內造成100/150/3000額外魔法傷害。\n\n主動：獲得[unavailable]護盾，持續4秒。"
+      "full_description_zh": "被動：生命降至70%/70%/95%時，變身為聖龍形態。變身期間獲得250/450/2000最大生命、150%/150%/250%攻速，且每3次普攻會在1格範圍內造成100/150/3000額外魔法傷害。\n\n主動：獲得[unavailable]護盾，持續4秒。"
     },
     "u62": {
       "name_zh": "瑟雷西",
@@ -1539,7 +1540,7 @@
       "description_zh": "生命低於瑟雷西的敵軍對其造成傷害時，會被迷倒。主動治療自己，並從附近敵軍汲取最大生命。",
       "unlock": "Enemies spend 275 seconds Captivated by Classical.",
       "unlock_zh": "敵軍被古典樂迷倒275秒。",
-      "full_description": "Passive: Every 6 seconds, Captivate the farthest enemy who is not already Captivated for 12 seconds.\n\nActive: Heal 320/440/2000. Then drain 50/75/1000 max Health from up to 3 nearby enemies over 3 seconds. While draining, gain 15% Durability.\n\nCaptivated enemies grant bonuses to Classical champions.",
+      "full_description": "Passive: Every 6 seconds, Captivate the farthest enemy who is not already Captivated for 12 seconds.\n\nActive: Heal 340/475/1500. Then drain 50/75/1000 max Health from up to 3 nearby enemies over 3 seconds. While draining, gain 15% Durability.\n\nCaptivated enemies grant bonuses to Classical champions.",
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
@@ -1554,7 +1555,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Thresh19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：每隔6秒，迷倒距離最遠且尚未被魅惑的敵軍，持續12秒。\n\n主動：回復320/440/2000生命。接著，在3秒內從最多3位鄰近敵軍汲取50/75/1000最大生命。汲取時，獲得15%續戰力。\n\n被迷倒的敵軍會賦予古典樂英雄加成效果。"
+      "full_description_zh": "被動：每隔6秒，迷倒距離最遠且尚未被魅惑的敵軍，持續12秒。\n\n主動：回復340/475/1500生命。接著，在3秒內從最多3位鄰近敵軍汲取50/75/1000最大生命。汲取時，獲得15%續戰力。\n\n被迷倒的敵軍會賦予古典樂英雄加成效果。"
     },
     "u63": {
       "name_zh": "汎",
@@ -1565,13 +1566,13 @@
       "description_zh": null,
       "unlock": "5 unique star levels of Rock or Trickshot.\nLevel 7",
       "unlock_zh": "等級 7，5個不重複星等的搖滾樂或炫技射手。",
-      "full_description": "Passive: On cast or when hit, tumble and gain 25% Durability for 2 seconds. (4 second cooldown)\n\nActive: Gain demonic power, enhancing the next 3 attacks to deal 175/265/2400 physical damage + 1.5%/2.5%/20% of the target's max Health as true damage.",
+      "full_description": "Passive: On cast or when hit, tumble and gain 22.22% Durability for 2 seconds. (4 second cooldown)\n\nActive: Gain demonic power, enhancing the next 3 attacks to deal 175/265/2400 physical damage + 1.5%/2.5%/20% of the target's max Health as true damage.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_GuinsoosRageblade",
         "DA_KrakensFury",
         "DA_LastWhisper",
+        "DA_GuinsoosRageblade",
         "DA_GiantSlayer",
         "DA_Deathblade"
       ],
@@ -1581,7 +1582,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Vayne19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：施放技能或受到攻擊時翻滾，並獲得25%續戰力，持續2秒。(冷卻時間4秒)\n\n主動：獲得惡魔力量，強化接下來3次普攻，造成175/265/2400物理傷害+1.5%/2.5%/20%目標最大生命的真實傷害。"
+      "full_description_zh": "被動：施放技能或受到攻擊時翻滾，並獲得22.22%續戰力，持續2秒。(冷卻時間4秒)\n\n主動：獲得惡魔力量，強化接下來3次普攻，造成175/265/2400物理傷害+1.5%/2.5%/20%目標最大生命的真實傷害。"
     },
     "u64": {
       "name_zh": "悟空",
@@ -1592,22 +1593,22 @@
       "description_zh": "治療自己並派出多個分身。分身穿透敵軍時造成物理傷害並竊取雙防，返回後將雙防交給悟空。",
       "unlock": "Allies deal 25000 damage while fielding Xayah.",
       "unlock_zh": "在場上派出剎雅時，友軍會造成25000傷害。",
-      "full_description": "Heal 483/558/2108 and send out 6 clones in a 2 Hex circle that quickly return. Clones steal 5 Armor and Magic Resist from enemies they pass through and deal 30/45/2500 physical damage. When they return, Wukong gains the stolen defenses.",
+      "full_description": "Heal 508/608/2108 and send out 6 clones in a 2 Hex circle that quickly return. Clones steal 5 Armor and Magic Resist from enemies they pass through and deal 30/45/2500 physical damage. When they return, Wukong gains the stolen defenses.",
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_Crownguard",
         "DA_GargoyleStoneplate",
         "DA_SpiritVisage",
+        "DA_ProtectorsVow",
         "DA_WarmogsArmor",
-        "DA_ProtectorsVow"
+        "DA_Crownguard"
       ],
       "full_unlock": [
         "Allies deal 25000 damage while fielding Xayah."
       ],
       "recommendation_source": "https://www.metatft.com/units/Wukong19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "回復483/558/2108生命並在2格範圍內派出6個分身，分身會迅速返回。分身穿透敵軍時會竊取5雙防，並造成30/45/2500物理傷害。分身返回時，悟空會獲得偷取來的雙防。"
+      "full_description_zh": "回復508/608/2108生命並在2格範圍內派出6個分身，分身會迅速返回。分身穿透敵軍時會竊取5雙防，並造成30/45/2500物理傷害。分身返回時，悟空會獲得偷取來的雙防。"
     },
     "u65": {
       "name_zh": "剎雅",
@@ -1622,11 +1623,11 @@
       "full_mana": "0/60",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_StrikersFlail",
         "DA_InfinityEdge",
+        "DA_StrikersFlail",
         "DA_SpearOfShojin",
         "DA_GiantSlayer",
-        "DA_BlueBuff"
+        "DA_LastWhisper"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Xayah19?set=TFTSet19",
@@ -1646,11 +1647,11 @@
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_GiantSlayer",
-        "DA_Deathblade",
-        "DA_RedBuff",
         "DA_SteraksGage",
-        "DA_Evenshroud"
+        "DA_HandOfJustice",
+        "DA_Bloodthirster",
+        "DA_InfinityEdge",
+        "DA_EdgeOfNight"
       ],
       "full_unlock": [
         "Level 7",
@@ -1669,20 +1670,20 @@
       "description_zh": "技能依物攻或魔攻中較高者調整。主動快速連擊目標與附近敵軍，最後施展強力斬擊；心鋼之聲升級增加斬擊並無視部分物防。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: This ability scales Attack Damage or Ability Power, whichever is higher. Attacks deal 58/87/130.5 physical damage.\n\nActive: Rapidly strike the target and up to 2 nearby enemies 10/10/30 times, each dealing 42/63/350 physical damage. After the assault, unleash a massive slash that deals 200/300/1500 physical damage to target.\n\nHeartsteel Upgrade: Casts strike 2 more times and ignore 25% of Armor.\n\n60% of the rapid strikes hit the primary target.",
+      "full_description": "Passive: This ability scales Attack Damage or Ability Power, whichever is higher. Attacks deal 58/87/130.5 physical damage.\n\nActive: Rapidly strike the target and up to 2 nearby enemies 10/10/30 times, each dealing 42/63/350 physical damage. After the assault, unleash a massive slash that deals 235/350/1500 physical damage to target.\n\nHeartsteel Upgrade: Casts strike 2 more times and ignore 30% of Armor.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_TitansResolve",
         "DA_Bloodthirster",
         "DA_EdgeOfNight",
-        "DA_GiantSlayer",
-        "DA_SteraksGage"
+        "DA_HandOfJustice",
+        "DA_SteraksGage",
+        "DA_TitansResolve"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yone19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：此技能會根據物攻或魔攻進行調整(取較高者)。普攻造成58/87/130.5物理傷害。\n\n主動：快速攻擊目標及最多2名鄰近敵軍共計10/10/30次，每次造成42/63/350物理傷害。突襲後，施放一次強力斬擊，對目標造成200/300/1500物理傷害。\n\n心鋼之聲升級：再施放2次斬擊，且無視25%的物防。\n\n其中60%的快速斬擊會命中主要目標。"
+      "full_description_zh": "被動：此技能會根據物攻或魔攻進行調整(取較高者)。普攻造成58/87/130.5物理傷害。\n\n主動：快速攻擊目標及最多2名鄰近敵軍共計10/10/30次，每次造成42/63/350物理傷害。突襲後，施放一次強力斬擊，對目標造成235/350/1500物理傷害。\n\n心鋼之聲升級：再施放2次斬擊，且無視30%的物防。"
     },
     "u68": {
       "name_zh": "約瑞科",
@@ -1693,20 +1694,20 @@
       "description_zh": "演奏獨奏並治療自己，在周圍形成持續造成魔法傷害的區域。最後的音符追加傷害並降低敵軍攻速。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Play an epic solo, restoring 579/669/2104 Health and creating a 2 Hex zone that deals 25/40/1250 magic damage each second to enemies. The final note deals 100/150/2400 damage to enemies within and 20% Slows them for 4 seconds.\n\nSlow: Reduce Attack Speed",
+      "full_description": "Play an epic solo, restoring 579/669/1604 Health and creating a 2 Hex zone that deals 25/40/1250 magic damage each second to enemies. The final note deals 100/150/2400 damage to enemies within and 20% Slows them for 4 seconds.\n\nSlow: Reduce Attack Speed",
       "full_mana": "50/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_Evenshroud",
-        "DA_SunfireCape",
         "DA_WarmogsArmor",
+        "DA_GargoyleStoneplate",
         "DA_ProtectorsVow",
-        "DA_Crownguard"
+        "DA_SpiritVisage",
+        "DA_SunfireCape"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yorick19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "演奏一段史詩獨奏，回復579/669/2104生命，並創造一個2格區域，每秒對敵軍造成25/40/1250魔法傷害。最後一個音符對範圍內的敵軍造成100/150/2400傷害，並使其緩速20%，持續4秒。\n\n緩速：降低攻速"
+      "full_description_zh": "演奏一段史詩獨奏，回復579/669/1604生命，並創造一個2格區域，每秒對敵軍造成25/40/1250魔法傷害。最後一個音符對範圍內的敵軍造成100/150/2400傷害，並使其緩速20%，持續4秒。\n\n緩速：降低攻速"
     },
     "u69": {
       "name_zh": "悠咪",
@@ -1717,20 +1718,20 @@
       "description_zh": "投擲唱片造成魔法傷害，並持續降低目標魔防。累積五張後唱片倒落，傷害目標及附近敵軍；目標死亡時，剩餘唱片轉移。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Throw a spinning disc that deals 195/295/1500 magic damage and stacks on the target's head, reducing their Magic Resist by 1 every second. \n\nWhen they have 5 discs, the stack topples over, dealing 40% of the stacked discs' total damage to the target and another 40% split among 4 nearby enemies.\n\nIf an enemy dies with a disc, it passes to another enemy.",
+      "full_description": "Throw a spinning disc that deals 200/300/1500 magic damage and stacks on the target's head, reducing their Magic Resist by 1 every second. \n\nWhen they have 5 discs, the stack topples over, dealing 45% of the stacked discs' total damage to the target and another 45% split among 4 nearby enemies.\n\nIf an enemy dies with a disc, it passes to another enemy.",
       "full_mana": "0/20",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_SpearOfShojin",
         "DA_VoidStaff",
-        "DA_RabadonsDeathcap",
-        "DA_JeweledGauntlet",
-        "DA_Morellonomicon"
+        "DA_Morellonomicon",
+        "DA_SpearOfShojin",
+        "DA_RedBuff",
+        "DA_RabadonsDeathcap"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Yuumi19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "投擲一枚旋轉唱片，造成195/295/1500魔法傷害，並在目標頭上堆疊，每秒降低目標1魔防。\n\n當目標頭上有5張唱片，唱片堆會倒下，對目標造成40%的堆疊唱片總傷害，並對4名鄰近敵軍造成合計40%的額外傷害。\n\n如果有敵軍死亡時頭上仍有唱片，唱片會轉移給另一名敵軍。"
+      "full_description_zh": "投擲一枚旋轉唱片，造成200/300/1500魔法傷害，並在目標頭上堆疊，每秒降低目標1魔防。\n\n當目標頭上有5張唱片，唱片堆會倒下，對目標造成45%的堆疊唱片總傷害，並對4名鄰近敵軍造成合計45%的額外傷害。\n\n如果有敵軍死亡時頭上仍有唱片，唱片會轉移給另一名敵軍。"
     },
     "u70": {
       "name_zh": "札克",
@@ -1741,14 +1742,14 @@
       "description_zh": "蓄力時提高續戰力並治療自己，隨後躍向目標，造成範圍魔法傷害與短暫擊飛。",
       "unlock": "5 unique Beach Pop or Juggernaut champions.\nLevel 7",
       "unlock_zh": "等級 7，5名不同的海灘流行樂或重裝戰士英雄。",
-      "full_description": "Charge up for 2/2/1 seconds, gaining 15%/15%/50% Durability and healing for 631/681/2656. Then leap and crash on the target, dealing 250/375/3500 magic damage to adjacent enemies and briefly knocking them up.",
+      "full_description": "Charge up for 2/2/1 seconds, gaining 15%/15%/50% Durability and healing for 631/681/1656. Then leap and crash on the target, dealing 250/375/3500 magic damage to adjacent enemies and briefly knocking them up.",
       "full_mana": "60/110",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_GargoyleStoneplate",
         "DA_WarmogsArmor",
-        "DA_SpiritVisage",
         "DA_ProtectorsVow",
+        "DA_SpiritVisage",
+        "DA_GargoyleStoneplate",
         "DA_Evenshroud"
       ],
       "full_unlock": [
@@ -1757,7 +1758,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Zac19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "蓄力2/2/1秒，獲得15%/15%/50%續戰力並回復631/681/2656生命。隨後飛躍並撞擊目標，對相鄰敵軍造成250/375/3500魔法傷害，並將其短暫擊飛。"
+      "full_description_zh": "蓄力2/2/1秒，獲得15%/15%/50%續戰力並回復631/681/1656生命。隨後飛躍並撞擊目標，對相鄰敵軍造成250/375/3500魔法傷害，並將其短暫擊飛。"
     },
     "u71": {
       "name_zh": "阿卡莉 (K|DA)",
@@ -1768,22 +1769,22 @@
       "description_zh": "沿最長的未上色敵軍直線滑行，造成物理傷害並噴漆。被噴漆或站在上色格上的敵軍受到易傷；每第三次施放點燃油漆，造成額外傷害。",
       "unlock": "12 unique star levels of K/DA without True Damage Akali unlocked.",
       "unlock_zh": "12個不重複星等的K/DA，且尚未解鎖True Damage 阿卡莉。",
-      "full_description": "Skateboard through the longest line of unpainted enemies, dealing 80/120/5999 physical damage to enemies hit and spray-painting them and any hexes along the path. Enemies covered in paint or standing in painted hexes are 10% Vulnerable.\n\nAfter every 3rd cast, ignite the paint, dealing 260/390/19496.75 physical damage to all enemies who are painted or are standing in a painted hex.\n\nVulnerable: Increase Damage Taken",
+      "full_description": "Skateboard through the longest line of unpainted enemies, dealing 80/120/5999 physical damage to enemies hit and spray-painting them and any hexes along the path. Enemies covered in paint or standing in painted hexes are 8% Vulnerable.\n\nAfter every 3rd cast, ignite the paint, dealing 260/390/19496.75 physical damage to all enemies who are painted or are standing in a painted hex.\n\nVulnerable: Increase Damage Taken",
       "full_mana": "0/45",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_InfinityEdge",
-        "DA_Bloodthirster",
-        "DA_SteraksGage",
+        "DA_EdgeOfNight",
         "DA_HandOfJustice",
-        "DA_EdgeOfNight"
+        "DA_SteraksGage",
+        "DA_Bloodthirster",
+        "DA_InfinityEdge"
       ],
       "full_unlock": [
         "12 unique star levels of K/DA without True Damage Akali unlocked."
       ],
       "recommendation_source": "https://www.metatft.com/units/AkaliKDA19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "踩著滑板穿越最長的一列未上色敵軍，對命中的敵軍造成80/120/5999物理傷害，並將他們及路徑上的所有格子噴上油漆。身上有油漆或站在上色格子上的敵軍會被施加10%易傷\n\n。每第3次施放時會點燃油漆，對所有身上有油漆或站在上色格子上的敵軍造成260/390/19496.75物理傷害。\n\n易傷：提升承受傷害"
+      "full_description_zh": "踩著滑板穿越最長的一列未上色敵軍，對命中的敵軍造成80/120/5999物理傷害，並將他們及路徑上的所有格子噴上油漆。身上有油漆或站在上色格子上的敵軍會被施加8%易傷\n\n。每第3次施放時會點燃油漆，對所有身上有油漆或站在上色格子上的敵軍造成260/390/19496.75物理傷害。\n\n易傷：提升承受傷害"
     },
     "u72": {
       "name_zh": "阿卡莉 (True Damage)",
@@ -1794,48 +1795,48 @@
       "description_zh": "B面被動會在累積參與擊殺後回復玩家生命。主動斬擊目前目標，對坦克傷害較高，施放時獲得續戰力並避開普攻鎖定；最後投擲範圍炸彈。",
       "unlock": "Earn 320 True Damage Bling without K/DA Akali unlocked.",
       "unlock_zh": "尚未解鎖 K/DA阿卡莉時，獲得320 True Damage閃光。",
-      "full_description": "B-Side Passive: After every 4 takedowns, gain 1/1/10 Player Health. ([unavailable]/4)\n\nActive: Rapidly slash through the current target, dealing 520/780/9999 magic damage, increased by 50% against Tanks. While casting, gain 25% Durability and become untargetable by attacks. \n\nAfterwards, blink over the target and throw a bomb that deals 560/875/9999 magic damage split amongst all enemies within 2/2/8 hexes.",
+      "full_description": "B-Side Passive: After every 4 takedowns, gain 1/1/10 Player Health. ([unavailable]/4)\n\nActive: Rapidly slash through the current target, dealing 550/835/9999 magic damage, increased by 50% against Tanks. While casting, gain 30% Durability and become untargetable by attacks. \n\nAfterwards, blink over the target and throw a bomb that deals 560/875/9999 magic damage split amongst all enemies within 2/2/8 hexes.",
       "full_mana": "0/50",
       "source_missing_values": true,
       "recommended_items": [
         "DA_RabadonsDeathcap",
-        "DA_VoidStaff",
-        "DA_Morellonomicon",
+        "DA_EdgeOfNight",
         "DA_HandOfJustice",
-        "DA_EdgeOfNight"
+        "DA_Morellonomicon",
+        "DA_Bloodthirster"
       ],
       "full_unlock": [
         "Earn 320 True Damage Bling without K/DA Akali unlocked."
       ],
       "recommendation_source": "https://www.metatft.com/units/Akali_TrueDamage19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "B面被動：每參與擊殺4次，獲得1/1/10玩家生命。([unavailable]/4)\n\n主動：迅速斬擊目前目標，造成520/780/9999魔法傷害，對坦克額外造成50%傷害。施放技能時，獲得25%續戰力，且不會成為普攻的目標。\n\n接著，瞬移到目標上方，投擲一顆炸彈，造成560/875/9999魔法傷害(由2/2/8格內所有敵軍分攤)。"
+      "full_description_zh": "B面被動：每參與擊殺4次，獲得1/1/10玩家生命。([unavailable]/4)\n\n主動：迅速斬擊目前目標，造成550/835/9999魔法傷害，對坦克額外造成50%傷害。施放技能時，獲得30%續戰力，且不會成為普攻的目標。\n\n接著，瞬移到目標上方，投擲一顆炸彈，造成560/875/9999魔法傷害(由2/2/8格內所有敵軍分攤)。"
     },
     "u73": {
       "name_zh": "亞菲利歐",
       "ability": "BANG BANG BANGERS",
       "ability_zh": "砰砰神曲",
-      "mana": "40/180",
+      "mana": "50/180",
       "description": "Passive: Gain a Chakram every set number of attacks, up to a maximum. Attacks deal bonus physical damage for each equipped Chakram. After reaching the maximum, gain bonus Attack Damage and infinite range.\n\nActive: Fire bolts at the nearest enemies, dealing physical damage, then split into bolts that damage enemies they pass through. Gain Attack Speed for a duration.\n\nHeartsteel Upgrade: Start combat with Chakrams equipped.",
       "description_zh": "普攻累積環型飛刃並提高普攻傷害，集滿後獲得物攻與無限射程。主動魔彈能分裂、穿透敵軍，並短暫提高攻速。心鋼之聲升級可提供起始飛刃。",
       "unlock": "2-star Alune or Yone.",
       "unlock_zh": "2星亞盧妮或犽凝。",
-      "full_description": "Passive: Gain a Chakram every 4 attacks, up to 15. Attacks deal 8/12/200 bonus physical damage for every Chakram equipped. After collecting 15, gain 30%/30%/500% Attack Damage and infinite range.\n\nActive: Fire bolts at the 3 nearest enemies that deal 375/565/3300 physical damage, then split into 16 bolts that deal 56.25/84.75/3300 physical damage to enemies they pass through. Gain 75% Attack Speed for 4 seconds.\n\nHeartsteel Upgrade: Start combat with 5 Chakrams equipped.",
-      "full_mana": "40/180",
+      "full_description": "Passive: Gain a Chakram every 4 attacks, up to 15. Attacks deal 9/14/200 bonus physical damage for every Chakram equipped. After collecting 15, gain 30%/30%/500% Attack Damage and infinite range.\n\nActive: Fire bolts at the 3 nearest enemies that deal 375/565/8300 physical damage, then split into 16 bolts that deal 56.25/84.75/8300 physical damage to enemies they pass through. Gain 75% Attack Speed for 4 seconds.\n\nHeartsteel Upgrade: Start combat with 5 Chakrams equipped.",
+      "full_mana": "50/180",
       "source_missing_values": false,
       "recommended_items": [
+        "DA_GuinsoosRageblade",
         "DA_RedBuff",
-        "DA_GiantSlayer",
-        "DA_KrakensFury",
-        "DA_LastWhisper",
-        "DA_Deathblade"
+        "DA_InfinityEdge",
+        "DA_Deathblade",
+        "DA_GiantSlayer"
       ],
       "full_unlock": [
         "2-star Alune or Yone."
       ],
       "recommendation_source": "https://www.metatft.com/units/Aphelios19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：每4次普攻獲得1枚環型飛刃，最多獲得15個。每裝備1枚環型飛刃，普攻便會造成額外8/12/200物理傷害。收集15枚後會增加30%/30%/500%物攻和無限射程。\n\n主動：向3個最靠近的敵軍射出魔彈，造成375/565/3300物理傷害，然後分裂成16發魔彈，對沿途穿透的敵軍造成56.25/84.75/3300物理傷害。提升75%攻速，持續4秒。\n\n心鋼之聲升級：戰鬥開始時裝備5枚環型飛刃。"
+      "full_description_zh": "被動：每4次普攻獲得1枚環型飛刃，最多獲得15個。每裝備1枚環型飛刃，普攻便會造成額外9/14/200物理傷害。收集15枚後會增加30%/30%/500%物攻和無限射程。\n\n主動：向3個最靠近的敵軍射出魔彈，造成375/565/8300物理傷害，然後分裂成16發魔彈，對沿途穿透的敵軍造成56.25/84.75/8300物理傷害。提升75%攻速，持續4秒。\n\n心鋼之聲升級：戰鬥開始時裝備5枚環型飛刃。"
     },
     "u74": {
       "name_zh": "蒙多醫生",
@@ -1846,7 +1847,7 @@
       "description_zh": "最大生命達到門檻後獲得額外最大生命與普攻魔法傷害。主動持續回復生命，並傷害周圍敵軍。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: While Dr. Mundo has 3000 max Health or more, he becomes Pumped Up, gaining 25%/25%/300% max Health and causing attacks to deal an additional 89/114/2300 magic damage.\n\nActive: Restore 555/605/4300 Health over 5/5/3.5 seconds and deal 25/29/102 magic damage each second to all enemies within 2/2/5 hexes.",
+      "full_description": "Passive: While Dr. Mundo has 3000 max Health or more, he becomes Pumped Up, gaining 25%/25%/300% max Health and causing attacks to deal an additional 89/114/2300 magic damage.\n\nActive: Restore 606/706/4300 Health over 5/5/3.5 seconds and deal 25/29/102 magic damage each second to all enemies within 2/2/5 hexes.",
       "full_mana": "20/80",
       "source_missing_values": false,
       "recommended_items": [
@@ -1854,12 +1855,12 @@
         "DA_GargoyleStoneplate",
         "DA_SpiritVisage",
         "DA_Crownguard",
-        "DA_ProtectorsVow"
+        "DA_SteadfastHeart"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/DrMundo19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：蒙多醫生擁有3000或更高最大生命期間，會進入「活力充沛」狀態，獲得25%/25%/300%最大生命，且普攻會額外造成89/114/2300魔法傷害。\n\n主動：在5/5/3.5秒內回復555/605/4300生命，每秒對2/2/5格內的所有敵軍造成25/29/102魔法傷害。"
+      "full_description_zh": "被動：蒙多醫生擁有3000或更高最大生命期間，會進入「活力充沛」狀態，獲得25%/25%/300%最大生命，且普攻會額外造成89/114/2300魔法傷害。\n\n主動：在5/5/3.5秒內回復606/706/4300生命，每秒對2/2/5格內的所有敵軍造成25/29/102魔法傷害。"
     },
     "u75": {
       "name_zh": "關",
@@ -1870,22 +1871,22 @@
       "description_zh": "普攻對目標及扇形範圍內敵軍造成額外魔法傷害。主動召喚巨型剪刀，造成範圍與分攤傷害；命中敵軍較少時返還魔力。",
       "unlock": "Ionic Spark fans cheer 250 times.",
       "unlock_zh": "Ionic Spark粉絲應援250次。",
-      "full_description": "Passive: Attacks deal 60/90/1000 bonus magic damage to the target and 22/35/500 to other enemies in a cone. Dash to new targets.\n\nActive: Summon a massive pair of scissors over the battlefield. After a short delay, snip a horizontal line on the target, dealing 90/135/4000 magic damage to all enemies hit + 830/1300/8000 split between them. If 1 or fewer enemies are hit, refund 50/50/200 Mana.",
+      "full_description": "Passive: Attacks deal 60/90/1000 bonus magic damage to the target and 22/35/500 to other enemies in a cone. Dash to new targets.\n\nActive: Summon a massive pair of scissors over the battlefield. After a short delay, snip a horizontal line on the target, dealing 90/135/4000 magic damage to all enemies hit + 870/1375/8000 split between them. If 1 or fewer enemies are hit, refund 50/50/200 Mana.",
       "full_mana": "0/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_JeweledGauntlet",
         "DA_VoidStaff",
+        "DA_JeweledGauntlet",
+        "DA_Morellonomicon",
         "DA_RabadonsDeathcap",
-        "DA_HandOfJustice",
-        "DA_Morellonomicon"
+        "DA_HandOfJustice"
       ],
       "full_unlock": [
         "Ionic Spark fans cheer 250 times."
       ],
       "recommendation_source": "https://www.metatft.com/units/Gwen19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：普攻會對目標造成60/90/1000額外魔法傷害，並對扇形範圍內的其他敵軍造成22/35/500魔法傷害。衝向新目標。\n\n主動：在戰場上召喚一把巨大的剪刀。短暫延遲後，對目標進行橫向剪擊，對所有被命中的敵軍造成90/135/4000魔法傷害，並外加830/1300/8000點傷害由他們分攤。若命中1個或更少敵軍，則返還50/50/200點魔力。"
+      "full_description_zh": "被動：普攻會對目標造成60/90/1000額外魔法傷害，並對扇形範圍內的其他敵軍造成22/35/500魔法傷害。衝向新目標。\n\n主動：在戰場上召喚一把巨大的剪刀。短暫延遲後，對目標進行橫向剪擊，對所有被命中的敵軍造成90/135/4000魔法傷害，並外加870/1375/8000點傷害由他們分攤。若命中1個或更少敵軍，則返還50/50/200點魔力。"
     },
     "u76": {
       "name_zh": "珍娜",
@@ -1900,11 +1901,11 @@
       "full_mana": "0/45",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_AdaptiveHelm",
-        "DA_BlueBuff",
-        "DA_RedBuff",
         "DA_Morellonomicon",
-        "DA_SpearOfShojin"
+        "DA_BlueBuff",
+        "DA_SpearOfShojin",
+        "DA_AdaptiveHelm",
+        "DA_VoidStaff"
       ],
       "full_unlock": [
         "Earn 25 interest while fielding Xayah."
@@ -1922,22 +1923,22 @@
       "description_zh": "依序施展神龍猛擊、狂風旋擊與星界重拳，後續施放延長連招。招式包含範圍傷害、擊飛與標記；再次命中已標記目標時造成額外真實傷害。",
       "unlock": "Deal 40 player damage while fielding Xayah.",
       "unlock_zh": "在場上派出剎雅時，對玩家造成40傷害。",
-      "full_description": "Unleash a devastating 2/2/99-part combo attack, starting from Dragon Slam and performing moves in sequence. Subsequent casts increase the length of the combo.\n\nDragon Slam: Deal 190/300/10560 physical damage to the target. Other enemies within 2 hexes take 40% of the damage.\n\nTempest Spin: Deal 256.5/405/14256 physical damage to the target, knocking them up for 1/1/10 second. Other enemies within 1 hex take 50% of the damage.\n\nCelestial Punch: Deal 475/750/26400 physical damage to the target and mark them. If they are already marked, the punch strikes their core, dealing 400% bonus true damage.",
+      "full_description": "Unleash a devastating 2/2/99-part combo attack, starting from Dragon Slam and performing moves in sequence. Subsequent casts increase the length of the combo.\n\nDragon Slam: Deal 215/340/10560 physical damage to the target. Other enemies within 2 hexes take 40% of the damage.\n\nTempest Spin: Deal 290.25/459/14256 physical damage to the target, knocking them up for 1/1/10 second. Other enemies within 1 hex take 50% of the damage.\n\nCelestial Punch: Deal 483.75/765/23760 physical damage to the target and mark them. If they are already marked, the punch strikes their core, dealing 400% bonus true damage.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_EdgeOfNight",
         "DA_SteraksGage",
+        "DA_EdgeOfNight",
         "DA_Bloodthirster",
-        "DA_TitansResolve",
-        "DA_HandOfJustice"
+        "DA_HandOfJustice",
+        "DA_TitansResolve"
       ],
       "full_unlock": [
         "Deal 40 player damage while fielding Xayah."
       ],
       "recommendation_source": "https://www.metatft.com/units/LeeSin19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "釋放毀滅性的2/2/99連招攻擊，從「神龍猛擊」開始，依序施展招式。後續施放會延長連招長度。\n\n神龍猛擊：對目標造成190/300/10560物理傷害。2格範圍內的其他敵軍會受到40%傷害。\n\n狂風旋擊：對目標造成256.5/405/14256物理傷害，並將其擊飛1/1/10秒。1格範圍內的其他敵軍會受到50%傷害。\n\n星界重拳：對目標造成475/750/26400物理傷害並標記目標。若目標已被標記，這一拳會擊中其核心，造成400%額外真實傷害。"
+      "full_description_zh": "釋放毀滅性的2/2/99連招攻擊，從「神龍猛擊」開始，依序施展招式。後續施放會延長連招長度。\n\n神龍猛擊：對目標造成215/340/10560物理傷害。2格範圍內的其他敵軍會受到40%傷害。\n\n狂風旋擊：對目標造成290.25/459/14256物理傷害，並將其擊飛1/1/10秒。1格範圍內的其他敵軍會受到50%傷害。\n\n星界重拳：對目標造成483.75/765/23760物理傷害並標記目標。若目標已被標記，這一拳會擊中其核心，造成400%額外真實傷害。"
     },
     "u78": {
       "name_zh": "好運姐",
@@ -1953,10 +1954,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_RedBuff",
-        "DA_Deathblade",
         "DA_LastWhisper",
-        "DA_GiantSlayer",
-        "DA_StrikersFlail"
+        "DA_SpearOfShojin",
+        "DA_Deathblade",
+        "DA_GiantSlayer"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/MissFortune19?set=TFTSet19",
@@ -1972,22 +1973,22 @@
       "description_zh": "施放時短暫提高續戰力，以巨爪傷害並拉近前方敵軍；之後獲得全能吸血、攻擊距離及範圍猛擊。",
       "unlock": "9 unique star levels of Pentakill.",
       "unlock_zh": "9個不重複星等的殺五社單位。",
-      "full_description": "Briefly gain 40% Durability. Summon a claw that deals 100/150/800 magic damage in a massive line. The 4 closest enemies take 25% more damage and are pulled towards Mordekaiser.\n\nFor the rest of combat, gain 20% Omnivamp, +1 Attack Range, and replace attacks with a slam that deals 300/480/3000 magic damage to the target and 70/105/1500 damage to other enemies within 2 hexes.",
+      "full_description": "Briefly gain 40% Durability. Summon a claw that deals 100/150/800 magic damage in a massive line. The 4 closest enemies take 25% more damage and are pulled towards Mordekaiser.\n\nFor the rest of combat, gain 20% Omnivamp, +1 Attack Range, and replace attacks with a slam that deals 315/500/3000 magic damage to the target and 70/105/1500 damage to other enemies within 2 hexes.",
       "full_mana": "0/60",
       "source_missing_values": false,
       "recommended_items": [
         "DA_GuinsoosRageblade",
         "DA_EdgeOfNight",
         "DA_Bloodthirster",
-        "DA_Quicksilver",
-        "DA_JeweledGauntlet"
+        "DA_TitansResolve",
+        "DA_Quicksilver"
       ],
       "full_unlock": [
         "9 unique star levels of Pentakill."
       ],
       "recommendation_source": "https://www.metatft.com/units/Mordekaiser19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "短暫獲得40%續戰力。召喚一隻巨爪，在一條寬廣直線範圍內造成100/150/800魔法傷害。距離最近的4位敵軍會受到額外25%傷害並被拉向魔鬥凱薩。\n\n獲得20%全能吸血、+1攻擊距離，並將普攻替換為猛擊，對目標造成300/480/3000魔法傷害，並對2格內的其他敵軍造成70/105/1500傷害，持續到戰鬥結束。"
+      "full_description_zh": "短暫獲得40%續戰力。召喚一隻巨爪，在一條寬廣直線範圍內造成100/150/800魔法傷害。距離最近的4位敵軍會受到額外25%傷害並被拉向魔鬥凱薩。\n\n獲得20%全能吸血、+1攻擊距離，並將普攻替換為猛擊，對目標造成315/500/3000魔法傷害，並對2格內的其他敵軍造成70/105/1500傷害，持續到戰鬥結束。"
     },
     "u80": {
       "name_zh": "奈德麗",
@@ -1998,20 +1999,20 @@
       "description_zh": "美洲獅形態會連續猛撲，逐次提高傷害；人類形態會治療自己、投擲標槍，並以落花傷害附近敵軍。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Pounce Party: Pounce 4/4/99 times on enemies, dealing 150/225/2000 magic damage, increased by 40%/40%/75% each pounce.\n\nDance of Life: Heal 350/525/2000. Hurl a javelin at the target, dealing 360/540/3000 magic damage and scattering 3 flowers around them. Flowers deal 80/120/500 magic damage to enemies in a 1 Hex radius after a brief delay.\n\nCasts Pounce Party in Cougar Form and Dance of Life in Human form.",
+      "full_description": "Pounce Party: Pounce 4/4/99 times on enemies, dealing 150/225/4000 magic damage, increased by 40%/40%/75% each pounce.\n\nDance of Life: Heal 350/525/2000. Hurl a javelin at the target, dealing 360/540/8000 magic damage and scattering 3 flowers around them. Flowers deal 80/120/500 magic damage to enemies in a 1 Hex radius after a brief delay.\n\nCasts Pounce Party in Cougar Form and Dance of Life in Human form.",
       "full_mana": "20/45",
       "source_missing_values": false,
       "recommended_items": [
         "DA_JeweledGauntlet",
         "DA_RabadonsDeathcap",
         "DA_HandOfJustice",
-        "DA_GiantSlayer",
-        "DA_SpearOfShojin"
+        "DA_SpearOfShojin",
+        "DA_GiantSlayer"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Nidalee19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "撲擊派對：朝敵軍猛撲4/4/99次，造成150/225/2000魔法傷害，傷害逐次+ 40%/40%/75%。\n\n生命之舞：回復350/525/2000生命。朝目標投擲標槍，造成360/540/3000魔法傷害，並在目標周圍撒落3朵花。片刻後，花朵對1格範圍內的敵軍造成80/120/500魔法傷害。\n\n處於美洲獅形態時施放「撲擊派對」，處於人類形態時施放「生命之舞」。"
+      "full_description_zh": "撲擊派對：朝敵軍猛撲4/4/99次，造成150/225/4000魔法傷害，傷害逐次+ 40%/40%/75%。\n\n生命之舞：回復350/525/2000生命。朝目標投擲標槍，造成360/540/8000魔法傷害，並在目標周圍撒落3朵花。片刻後，花朵對1格範圍內的敵軍造成80/120/500魔法傷害。\n\n處於美洲獅形態時施放「撲擊派對」，處於人類形態時施放「生命之舞」。"
     },
     "u81": {
       "name_zh": "努努和威朗普",
@@ -2027,10 +2028,10 @@
       "source_missing_values": true,
       "recommended_items": [
         "DA_Morellonomicon",
-        "DA_IonicSpark",
         "DA_AdaptiveHelm",
-        "DA_VoidStaff",
-        "DA_RedBuff"
+        "DA_IonicSpark",
+        "DA_SunfireCape",
+        "DA_ProtectorsVow"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Nunu19?set=TFTSet19",
@@ -2046,13 +2047,13 @@
       "description_zh": "生命低於處決門檻的敵軍會觸發派克施放技能。主動攻擊目標與X形範圍內敵軍，並處決低生命目標。",
       "unlock": "Have 85 or more gold at the end of combat.\nLevel 7",
       "unlock_zh": "等級 7，戰鬥結束時擁有85或更多金錢。",
-      "full_description": "Passive: Whenever an enemy drops below 10%/10%/93% max Health, instantly cast on them, then dash back to the current target.\n\nActive: Deal 300/470/4000 physical damage to the target and 90/135/800 to all other enemies in an X shape. Execute any enemies below 10%/10%/93% Health.",
+      "full_description": "Passive: Whenever an enemy drops below 10%/10%/93% max Health, instantly cast on them, then dash back to the current target.\n\nActive: Deal 300/470/8000 physical damage to the target and 90/135/1000 to all other enemies in an X shape. Execute any enemies below 10%/10%/93% Health.",
       "full_mana": "0/30",
       "source_missing_values": false,
       "recommended_items": [
         "DA_EdgeOfNight",
-        "DA_SteraksGage",
         "DA_HandOfJustice",
+        "DA_SteraksGage",
         "DA_Bloodthirster",
         "DA_InfinityEdge"
       ],
@@ -2062,7 +2063,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Pyke19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：每當敵軍生命低於最大生命的10%/10%/93%，立即對其施放技能，然後衝刺回目前目標。\n\n主動：對目標造成300/470/4000物理傷害，並對X形範圍內所有其他敵軍造成90/135/800物理傷害。處決任何生命低於10%/10%/93%的敵軍。"
+      "full_description_zh": "被動：每當敵軍生命低於最大生命的10%/10%/93%，立即對其施放技能，然後衝刺回目前目標。\n\n主動：對目標造成300/470/8000物理傷害，並對X形範圍內所有其他敵軍造成90/135/1000物理傷害。處決任何生命低於10%/10%/93%的敵軍。"
     },
     "u83": {
       "name_zh": "銳兒",
@@ -2077,11 +2078,11 @@
       "full_mana": "40/100",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_GargoyleStoneplate",
-        "DA_Crownguard",
-        "DA_ProtectorsVow",
         "DA_SpiritVisage",
-        "DA_WarmogsArmor"
+        "DA_WarmogsArmor",
+        "DA_GargoyleStoneplate",
+        "DA_ProtectorsVow",
+        "DA_Crownguard"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Rell19?set=TFTSet19",
@@ -2102,10 +2103,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_RabadonsDeathcap",
-        "DA_JeweledGauntlet",
-        "DA_BlueBuff",
+        "DA_ArchangelsStaff",
         "DA_SpearOfShojin",
-        "DA_ArchangelsStaff"
+        "DA_Morellonomicon",
+        "DA_StrikersFlail"
       ],
       "full_unlock": [
         "A champion of each cost starts in a Beach Pop hex."
@@ -2149,20 +2150,20 @@
       "description_zh": null,
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Passive: At Combat Start, draw a card for each champion in the shop. If your shop has refreshed this round, gain loot based on the cards drawn!\n\n1 or 2 of a Kind: 1/1/100 Gold\n3 of a Kind: Random champion\n4 of a Kind: Mystery Box\n5 of a Kind: Royale Mystery Box!\n\nActive: The next 5 attacks gain 100% Attack Speed and are replaced with cards that deal 110/165/2000 magic damage to the target and 30/45/1000 magic damage to 2 nearby enemies.",
+      "full_description": "Passive: At Combat Start, draw a card for each champion in the shop. If your shop has refreshed this round, gain loot based on the cards drawn!\n\n1 or 2 of a Kind: 1/1/100 Gold\n3 of a Kind: Random champion\n4 of a Kind: Mystery Box\n5 of a Kind: Royale Mystery Box!\n\nActive: The next 5 attacks gain 100% Attack Speed and are replaced with cards that deal 125/190/2000 magic damage to the target and 30/45/1000 magic damage to 2 nearby enemies.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
         "DA_GuinsoosRageblade",
-        "DA_GiantSlayer",
         "DA_VoidStaff",
         "DA_JeweledGauntlet",
+        "DA_GiantSlayer",
         "DA_RabadonsDeathcap"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/TwistedFate19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：戰鬥開始時，每有一位商店中的英雄，便抽一張牌。如果你的商店在本回合已刷新，將根據抽到的卡牌獲得戰利品！\n\n1或2張相同：1/1/100金錢\n3張相同：隨機英雄\n4張相同：神祕禮盒\n5張相同：皇家神祕禮盒！\n\n主動：接下來5次普攻獲得100%攻速，並改為對目標造成110/165/2000魔法傷害，以及對2名鄰近敵軍造成30/45/1000魔法傷害的卡牌。"
+      "full_description_zh": "被動：戰鬥開始時，每有一位商店中的英雄，便抽一張牌。如果你的商店在本回合已刷新，將根據抽到的卡牌獲得戰利品！\n\n1或2張相同：1/1/100金錢\n3張相同：隨機英雄\n4張相同：神祕禮盒\n5張相同：皇家神祕禮盒！\n\n主動：接下來5次普攻獲得100%攻速，並改為對目標造成125/190/2000魔法傷害，以及對2名鄰近敵軍造成30/45/1000魔法傷害的卡牌。"
     },
     "u87": {
       "name_zh": "菲艾",
@@ -2173,20 +2174,20 @@
       "description_zh": "召喚全像拳頭，為自己及鄰近友軍提供護盾，再連續猛擊目標並波及周圍敵軍。電子舞曲升級增加打擊次數與治療。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Summon 2 giant hologram fists. Gain 300/400/2500 Shield for 2 seconds and grant 125/165/215 Shield to 2/2/10 nearby allies. Slam the target 5/5/40 times, each dealing 130/200/1500 physical damage to them and 35/55/500 damage to all other enemies within 2 hexes.\n\nEDM Upgrade: Slam one more time and heal 15% of damage dealt by this ability.",
+      "full_description": "Summon 2 giant hologram fists. Gain 300/400/2500 Shield for 2 seconds and grant 125/165/215 Shield to 2/2/10 nearby allies. Slam the target 5/5/40 times, each dealing 130/200/8000 physical damage to them and 35/55/500 damage to all other enemies within 2 hexes.\n\nEDM Upgrade: Slam one more time and heal 15% of damage dealt by this ability.",
       "full_mana": "0/50",
       "source_missing_values": false,
       "recommended_items": [
         "DA_SteraksGage",
-        "DA_TitansResolve",
         "DA_Bloodthirster",
+        "DA_TitansResolve",
         "DA_HandOfJustice",
         "DA_EdgeOfNight"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Vi19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "召喚2個巨型全像投影拳頭。獲得300/400/2500護盾，持續2秒，並賦予125/165/215護盾給2/2/10名鄰近友軍。猛擊目標5/5/40次，每次造成130/200/1500物理傷害，並對2格內其他所有敵軍造成35/55/500傷害。\n\n電子舞曲升級：額外猛擊一次，並回復相當於此技能所造成傷害的15%生命。"
+      "full_description_zh": "召喚2個巨型全像投影拳頭。獲得300/400/2500護盾，持續2秒，並賦予125/165/215護盾給2/2/10名鄰近友軍。猛擊目標5/5/40次，每次造成130/200/8000物理傷害，並對2格內其他所有敵軍造成35/55/500傷害。\n\n電子舞曲升級：額外猛擊一次，並回復相當於此技能所造成傷害的15%生命。"
     },
     "u88": {
       "name_zh": "弗拉迪米爾",
@@ -2197,15 +2198,15 @@
       "description_zh": "敵軍進入削抗狀態時會被迷倒。主動傷害並削抗附近敵軍，同時治療自身；每第五次施放會掉落吊燈，傷害全場敵軍，中心附近傷害較高。",
       "unlock": "Only 1 champion in the 2 front rows of the battlefield.\nLevel 8",
       "unlock_zh": "等級 8，戰場前2排只部署1位英雄。",
-      "full_description": "Passive: Gain 30%/30%/100% Omnivamp. Debuffed enemies are Captivated.\n\nActive: Deal 110/165/999 magic damage to the 3 nearest enemies and Captivate them for 3 seconds. \n\nEvery 5/5/1th cast, drop a chandelier on the board. It deals 400/640/9999 magic damage to all enemies, reduced by 10% per hex they are away from the epicenter.\n\nDebuffs: Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, Vunerable",
+      "full_description": "Passive: Gain 30%/30%/100% Omnivamp. Debuffed enemies are Captivated.\n\nActive: Deal 110/165/1500 magic damage to the 3 nearest enemies and Captivate them for 3 seconds. \n\nEvery 5/5/1th cast, drop a chandelier on the board. It deals 400/640/9999 magic damage to all enemies, reduced by 10% per hex they are away from the epicenter.\n\nDebuffs: Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, Vunerable",
       "full_mana": "0/40",
       "source_missing_values": false,
       "recommended_items": [
         "DA_BlueBuff",
+        "DA_Morellonomicon",
         "DA_AdaptiveHelm",
         "DA_SpearOfShojin",
-        "DA_Morellonomicon",
-        "DA_JeweledGauntlet"
+        "DA_RabadonsDeathcap"
       ],
       "full_unlock": [
         "Level 8",
@@ -2213,7 +2214,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Vladimir19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：獲得30%/30%/100%全能吸血。受到減益效果影響的敵軍會被迷倒。\n\n主動：對最靠近的3名敵軍造成110/165/999魔法傷害，並對他們施加迷倒，持續3秒。\n\n每第5/5/1次施放時，會在盤面上掉下一盞吊燈。吊燈會對所有敵軍造成400/640/9999魔法傷害，每遠離中心1格，傷害降低10%。\n\n減益效果：燃燒、重創、削抗、破甲、魔力掠奪、虛弱、緩速、易傷"
+      "full_description_zh": "被動：獲得30%/30%/100%全能吸血。受到減益效果影響的敵軍會被迷倒。\n\n主動：對最靠近的3名敵軍造成110/165/1500魔法傷害，並對他們施加迷倒，持續3秒。\n\n每第5/5/1次施放時，會在盤面上掉下一盞吊燈。吊燈會對所有敵軍造成400/640/9999魔法傷害，每遠離中心1格，傷害降低10%。\n\n減益效果：燃燒、重創、削抗、破甲、魔力掠奪、虛弱、緩速、易傷"
     },
     "u89": {
       "name_zh": "婕莉",
@@ -2224,20 +2225,20 @@
       "description_zh": "四處衝刺，快速向目前目標發射多道雷射，造成物理傷害並無視部分物防。",
       "unlock": null,
       "unlock_zh": null,
-      "full_description": "Quickly dash around the arena, aiming 6 lasers at the current target. Lasers fire in rapid succession, each dealing 155/235/1500 physical damage to enemies hit and ignoring 40% of their Armor.",
+      "full_description": "Quickly dash around the arena, aiming 6 lasers at the current target. Lasers fire in rapid succession, each dealing 155/235/1500 physical damage to enemies hit and ignoring 35% of their Armor.",
       "full_mana": "0/150",
       "source_missing_values": false,
       "recommended_items": [
-        "DA_SpearOfShojin",
-        "DA_InfinityEdge",
+        "DA_GiantSlayer",
         "DA_StrikersFlail",
         "DA_Deathblade",
-        "DA_BlueBuff"
+        "DA_RedBuff",
+        "DA_HextechGunblade"
       ],
       "full_unlock": [],
       "recommendation_source": "https://www.metatft.com/units/Zeri19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "在競技場中四處衝刺，瞄準目前目標發射6道雷射。雷射會快速連續發射，每道雷射對命中的敵軍造成155/235/1500物理傷害，並無視其40%物防。"
+      "full_description_zh": "在競技場中四處衝刺，瞄準目前目標發射6道雷射。雷射會快速連續發射，每道雷射對命中的敵軍造成155/235/1500物理傷害，並無視其35%物防。"
     },
     "u90": {
       "name_zh": "巴龍納什",
@@ -2253,10 +2254,10 @@
       "source_missing_values": false,
       "recommended_items": [
         "DA_InfinityEdge",
-        "DA_Deathblade",
-        "DA_HextechGunblade",
+        "DA_GiantSlayer",
+        "DA_HandOfJustice",
         "DA_SteraksGage",
-        "DA_Bloodthirster"
+        "DA_Deathblade"
       ],
       "full_unlock": [
         "Collect all 5 members of Baron's ensemble.",
@@ -2276,15 +2277,15 @@
       "unlock": "Win 4 combats in a row at Level 8+\nLose 3 combats in a row at Level 8+",
       "unlock_zh": "在等級8以上時連贏4場戰鬥，或在等級8以上時連輸3場戰鬥。",
       "image": "https://cdn.metatft.com/cdn-cgi/image/width=256,height=152,format=auto/https://cdn.metatft.com/file/metatft/championsplashes/da_rakan19.png",
-      "full_description": "Dash to a nearby group of enemies, then fling 8/8/32 feathers split amongst enemies within 1 hex, each dealing 125/210/2400 magic damage.\n\nThe main Rakan hits enemies within 2 hexes and knocks them up for 0.75 seconds.",
+      "full_description": "Dash to a nearby group of enemies, then fling 8/8/32 feathers split amongst enemies within 1 hex, each dealing 125/210/2400 magic damage.\n\nThe main Rakan hits enemies within 2 hexes and briefly knocks up them up.",
       "full_mana": "0/55",
       "source_missing_values": false,
       "recommended_items": [
         "DA_Morellonomicon",
+        "DA_ProtectorsVow",
+        "DA_JeweledGauntlet",
         "DA_AdaptiveHelm",
-        "DA_VoidStaff",
-        "DA_IonicSpark",
-        "DA_ProtectorsVow"
+        "DA_VoidStaff"
       ],
       "full_unlock": [
         "Win 4 combats in a row at Level 8+",
@@ -2292,7 +2293,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Rakan19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "衝向鄰近的敵軍群體，然後猛擲8/8/32根羽毛，分散在1格內的敵軍身上；每根羽毛造成125/210/2400魔法傷害。\n\n銳空主要會擊中2格內的敵軍，並將其擊飛 0.75 秒。"
+      "full_description_zh": "衝向鄰近的敵軍群體，然後猛擲8/8/32根羽毛，分散在1格內的敵軍身上；每根羽毛造成125/210/2400魔法傷害。\n\n銳空主要會擊中2格內的敵軍，並將其短暫擊飛。"
     },
     "u92": {
       "name_zh": "斯米奇",
@@ -2304,13 +2305,13 @@
       "unlock": "Activate 9 or more non-unique traits.\nLevel 9",
       "unlock_zh": "等級 9，啟動9項以上非唯一特性。",
       "image": "https://cdn.metatft.com/cdn-cgi/image/width=256,height=152,format=auto/https://cdn.metatft.com/file/metatft/championsplashes/da_smeech19.png",
-      "full_description": "Passive: Gain between 1/1/4 and 4/4/10 Beats per attack. Every 4 seconds, cast.\n\nActive: Gain 200/300/40000 Shield for 3/3/10 seconds and deal 100/150/4000 physical damage to all enemies within 2 hexes. Then strike the current target 4 times, each dealing 215/325/2600 physical damage + 10/15/350 per Beat.\n\nAfter unleashing 15 Beats, gain an emblem of a trait you don't have active and increase the number of Beats required.\n\n(Unleashed Beats: [unavailable]/15)",
+      "full_description": "Passive: Gain between 1/1/4 and 4/4/10 Beats per attack. Every 4 seconds, cast.\n\nActive: Gain 250/325/40000 Shield for 3/3/10 seconds and deal 225/350/6600 physical damage to all enemies within 2 hexes. Then strike the current target 4 times, each dealing 215/330/2600 physical damage + 10/15/350 per Beat.\n\nAfter unleashing 15 Beats, gain an emblem of a trait you don't have active and increase the number of Beats required.\n\n(Unleashed Beats: [unavailable]/15)",
       "full_mana": "0/4",
       "source_missing_values": true,
       "recommended_items": [
         "DA_SteraksGage",
-        "DA_Bloodthirster",
         "DA_EdgeOfNight",
+        "DA_Bloodthirster",
         "DA_TitansResolve",
         "DA_HandOfJustice"
       ],
@@ -2320,7 +2321,7 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Smeech19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：每次普攻獲得1/1/4至4/4/10節奏。每4秒施放。\n\n主動：獲得200/300/40000護盾，持續3/3/10秒，並對2格內所有敵軍造成100/150/4000物理傷害。然後攻擊當前目標4次，每次造成215/325/2600物理傷害 + 每層節奏額外造成10/15/350傷害。\n\n每當釋放15層節奏後，獲得一個你尚未啟動的特性徽章，並提高所需節奏層數。\n\n(已釋放節奏：[unavailable]/15)"
+      "full_description_zh": "被動：每次普攻獲得1/1/4至4/4/10節奏。每4秒施放。\n\n主動：獲得250/325/40000護盾，持續3/3/10秒，並對2格內所有敵軍造成225/350/6600物理傷害。然後攻擊當前目標4次，每次造成215/330/2600物理傷害 + 每層節奏額外造成10/15/350傷害。\n\n每當釋放15層節奏後，獲得一個你尚未啟動的特性徽章，並提高所需節奏層數。\n\n(已釋放節奏：[unavailable]/15)"
     },
     "u93": {
       "name_zh": "索娜",
@@ -2332,15 +2333,15 @@
       "unlock": "Collab champions are inspired 20 times during player combat.\nLevel 10",
       "unlock_zh": "等級 10，合作英雄會在玩家戰鬥期間受到20次鼓舞。",
       "image": "https://cdn.metatft.com/cdn-cgi/image/width=256,height=152,format=auto/https://cdn.metatft.com/file/metatft/championsplashes/da_sona19.png",
-      "full_description": "Passive: Cannot attack, instead every 3 seconds, gain [unavailable] Mana, deal 120/180/1000 magic damage to the 3/3/10 nearest enemies, and 2/2/5 allies gain 40/65/9999 Shield for 3/3/10 seconds. Sona is Unstoppable.\n\nActive: Unleash a sonic wave across the battlefield, dealing 1750/2750/9999999 magic damage split between all enemies and Stunning them for 2/2/30 seconds. Allies gain 300/650/99999 Shield split amongst allies for 5/5/10 seconds.\n\nWith K/DA featured, Sona restores 22 Mana every 3 seconds.",
+      "full_description": "Passive: Cannot attack, instead every 3 seconds, gain [unavailable] Mana, deal 120/180/1000 magic damage to the 3/3/10 nearest enemies, and 2/2/5 allies gain 40/65/9999 Shield for 3/3/10 seconds. Sona is Unstoppable.\n\nActive: Unleash a sonic wave across the battlefield, dealing 1750/2750/9999999 magic damage split between all enemies and Stunning them for 2/2/30 seconds. Allies gain 300/650/99999 Shield split amongst allies for 5/5/10 seconds.",
       "full_mana": "0/240",
       "source_missing_values": true,
       "recommended_items": [
         "DA_BlueBuff",
-        "DA_AdaptiveHelm",
-        "DA_RabadonsDeathcap",
         "DA_ArchangelsStaff",
-        "DA_Morellonomicon"
+        "DA_AdaptiveHelm",
+        "DA_Morellonomicon",
+        "DA_VoidStaff"
       ],
       "full_unlock": [
         "Level 10",
@@ -2348,11 +2349,11 @@
       ],
       "recommendation_source": "https://www.metatft.com/units/Sona19?set=TFTSet19",
       "recommendation_status": "available",
-      "full_description_zh": "被動：無法普攻，改為每3秒獲得[unavailable]魔力，對3/3/10名最靠近的敵軍造成120/180/1000魔法傷害，並賦予2/2/5名友軍40/65/9999護盾，持續3/3/10秒。索娜進入無人能擋狀態。\n\n主動：在戰場上釋放一道音波，造成1750/2750/9999999魔法傷害(由所有敵軍均分)，並使其暈眩2/2/30秒。友軍獲得300/650/99999護盾(由所有友軍均分)，持續5/5/10秒。\n\n選擇 K/DA 時，索娜每3秒回復22魔力。"
+      "full_description_zh": "被動：無法普攻，改為每3秒獲得[unavailable]魔力，對3/3/10名最靠近的敵軍造成120/180/1000魔法傷害，並賦予2/2/5名友軍40/65/9999護盾，持續3/3/10秒。索娜進入無人能擋狀態。\n\n主動：在戰場上釋放一道音波，造成1750/2750/9999999魔法傷害(由所有敵軍均分)，並使其暈眩2/2/30秒。友軍獲得300/650/99999護盾(由所有友軍均分)，持續5/5/10秒。"
     }
   },
-  "patch": "19.1b",
-  "numeric_source": "https://data.metatft.com/lookups/TFTSet19_pbe_en_us.json",
+  "patch": "19.2",
+  "numeric_source": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
   "equipment_source": {
     "mode": "PBE",
     "patch": "19.1",
@@ -2363,60 +2364,42 @@
   "recommendations": {
     "source": "https://www.metatft.com/units",
     "mode": "Ranked",
-    "patch": "19.1b",
+    "patch": "19.2",
     "set": "TFTSet19",
-    "snapshot_date": "2026-12-05",
+    "snapshot_date": "2026-12-17",
     "window": "Last 3 Days"
   },
   "localization": {
-    "source": "https://data.metatft.com/lookups/TFTSet19_pbe_zh_tw.json",
-    "snapshot_date": "2026-12-01"
+    "source": "https://data.metatft.com/lookups/TFTSet19_latest_zh_tw.json",
+    "snapshot_date": "2026-12-17"
   },
-  "ability_release": "rls-19.1.0.6056524.Set19.Shipping.pbe",
+  "ability_release": "rls-19.2.0.6144448.Set19.Shipping.pbe",
   "balance_update": {
-    "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+    "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
     "entries": [
       [
-        "Collab",
-        "Reward value reduced in stages 3–5. Three-cost rewards are less likely in stages 3 and 4.",
-        "合作",
-        "第 3～5 階段的獎勵價值降低，第 3、4 階段較不容易獲得三費棋。"
+        "Traits",
+        "Jazz champions gain 50% more from Jazz at the four-unit tier. Arcanist, Classical, Heartsteel, Hitmaker, Illbeats, Ionic Spark and True Damage also received balance changes.",
+        "羈絆",
+        "4 爵士樂讓爵士樂棋子從羈絆獲得的加成提高 50%。奧術大師、古典樂、心鋼之聲、金曲製造機、Illbeats、離子火花和 True Damage也有平衡調整。"
       ],
       [
-        "Seraphine",
-        "Three-star ability damage is now 1160 AP.",
-        "瑟菈紛",
-        "三星技能傷害的魔攻係數改為 1160。"
+        "Champions",
+        "Varus now has 30/65 Mana. Aurora’s spell leap is capped at 4 hexes, and Kayle’s cast lasts 4.5 seconds.",
+        "棋子",
+        "法洛士的魔力改為 30/65。歐羅拉的技能跳躍上限為 4 格，凱爾的技能持續 4.5 秒。"
       ],
       [
-        "Ahri",
-        "Foxfire damage at one and two stars is now 27/40 AP.",
-        "阿璃",
-        "一、二星魅火傷害的魔攻係數改為 27/40。"
+        "Augments",
+        "100% Chance of Slay is available. Star Power is temporarily disabled.",
+        "增幅裝置",
+        "新增凱莎與伊芙琳的專屬增幅。Star Power 暫時停用。"
       ],
       [
-        "Kayle",
-        "Bonus damage per sword at one and two stars is now 45/68 AP.",
-        "凱爾",
-        "一、二星每把劍額外傷害的魔攻係數改為 45/68。"
-      ],
-      [
-        "Yone",
-        "60% of rapid strikes hit the primary target. At one and two stars, the rapid strikes scale at 42/63 AD or AP, and the final slash at 200/300.",
-        "犽凝",
-        "60% 的快速斬擊會命中主要目標。一、二星的快速斬擊係數改為 42/63，最後一擊為 200/300，採物攻或魔攻較高者。"
-      ],
-      [
-        "Sona",
-        "Total Mana increased to 240. The K/DA version restores 22 Mana every 3 seconds.",
-        "索娜",
-        "總魔力提高到 240。選擇 K/DA 時，每 3 秒回復 22 魔力。"
-      ],
-      [
-        "Combat fixes",
-        "Thresh now correctly captivates enemies. Fixed Rock’s Deathbringer bonus when Rock is already active. Locke and Briar skip targets that cannot be attacked, and Locke deals the intended spell damage when he does not dash.",
-        "戰鬥修正",
-        "瑟雷西的被動可正確迷倒敵軍。修正先啟動搖滾樂再選擇死亡使者時的加成。洛克與布蕾爾會略過無法被普攻鎖定的敵人，洛克未衝刺時也會造成正確的技能傷害。"
+        "Items",
+        "Dragon’s Claw grants 9% max Health, Nashor’s Tooth grants 15% Attack Speed, and Steadfast Heart grants 300 Health.",
+        "裝備",
+        "龍之爪提供 9% 最大生命，納什之牙提供 15% 攻速，堅定之心提供 300 生命。"
       ]
     ]
   },
