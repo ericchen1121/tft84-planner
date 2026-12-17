@@ -125,7 +125,7 @@ Alternatively, select **GitHub Actions** as the Pages source and manually run **
 
 ## Data and artwork
 
-Source: [tactics.tools Set Update](https://tactics.tools/info/set-update). Champion artwork belongs to Riot Games. Artwork URLs are exact links observed in the reference page; three champions have no image link in that page. No Riot or tactics.tools credentials or private API endpoints are used.
+Champion artwork belongs to Riot Games. All 94 portraits use the [MetaTFT Set 19 unit catalog](https://www.metatft.com/units?set=TFTSet19) and were verified on December 17, 2026. Trait icon references come from the [tactics.tools Set Update](https://tactics.tools/info/set-update) snapshot.
 
 
 ## Champion Info / 棋子圖鑑
