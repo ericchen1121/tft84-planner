@@ -1,6 +1,6 @@
 {
   "set": "TFTSet19",
-  "reviewed_at": "2026-12-01",
+  "reviewed_at": "2026-12-17",
   "source": "https://www.metatft.com/new-set",
   "notes": "Editorial multi-label classification reviewed against the MetaTFT effects and visible categories. Reference tags are retained as provenance, not blindly treated as effect labels. Growth means later-round rewards or permanent scaling, not a timed trigger within combat. Prismatic-cap means an explicit Prismatic trait quest, not augment rarity. Equipment subtypes describe possible grants, including conditional or temporary grants; normal item stats do not automatically add Combat. Generic unknown loot is not guessed into equipment subtypes. Labels are maintained by full variant identity and reviewed description hash.",
   "entries": {
@@ -40,17 +40,20 @@
     },
     "DA_19_AimHigh|CT_19_AimHigh|Gold|4-2": {
       "name": "Aim High",
-      "description_hash": "dce8d892cb7af55a36d264305e5a64b825fb589f67160d7fd0f3a6d348b38506",
+      "description_hash": "a3b4d448177fd27071d908ccc7014110410e2d571350ce29c444b678603feac7",
       "tags": [
         "equipment",
         "growth",
-        "strategy"
+        "strategy",
+        "economy"
       ],
       "details": {
         "equipment": [
           "completed"
         ],
-        "economy": []
+        "economy": [
+          "gold"
+        ]
       },
       "reference_tags": [
         "Combat"
@@ -144,7 +147,7 @@
     },
     "DA_Ascension|CT_Ascension|Gold|3-2,4-2": {
       "name": "Ascension",
-      "description_hash": "dc5457bf1ba741d57be5e2d1f122847226dce90104faa29481b5fdbe0c551e5d",
+      "description_hash": "9af9e5af803b00f79ab0719c5417071b0ff28731e2c8284001b656defee8795e",
       "tags": [
         "combat"
       ],
@@ -158,7 +161,7 @@
     },
     "DA_PartialAscension|CT_PartialAscension|Silver|3-2,4-2": {
       "name": "Partial Ascension",
-      "description_hash": "7fb0d590ce2e15d95342163151c968432cfc85d3826967583832416682d20ba8",
+      "description_hash": "3af1993af5607262b657feedfb9af9c12817c5ba695352e99f916b3d9b93ef54",
       "tags": [
         "combat"
       ],
@@ -344,7 +347,7 @@
     },
     "DA_BonusGift|CT_BonusGift|Gold|2-1": {
       "name": "Bonus Gifts",
-      "description_hash": "cd00c87142cb2dc0b5b56a05c7a24c222e3e961041d73cd80bbf7e6cb2f22272",
+      "description_hash": "dc52b7acadf685c340ae2013c644c257375a34e6bf8f2db7117dfbc04d0f59f2",
       "tags": [
         "economy"
       ],
@@ -358,7 +361,7 @@
     },
     "DA_BonusGiftPlus|CT_BonusGiftPlus|Gold|3-2": {
       "name": "Bonus Gifts+",
-      "description_hash": "1cfb9c5161bf802d2528499caf6628c2903b6e46cd4fbdd5e41b1bb7ceb3f470",
+      "description_hash": "3fa60ae977fb02e6b8c254c4b698b3a3b6ab4acad1a2ac7f9e9eae152b2225d3",
       "tags": [
         "economy"
       ],
@@ -1370,7 +1373,7 @@
     },
     "DA_Epoch|CT_Epoch|Gold|2-1": {
       "name": "Epoch",
-      "description_hash": "55926dc1bfe840683c7e4dd805f031b9307bc4478c53f5678f60bef5b8b79aae",
+      "description_hash": "ea9cc8543d7689de0b6644488c275b52c41976bcc871e03730a52ef19492c255",
       "tags": [
         "economy",
         "growth"
@@ -1388,7 +1391,7 @@
     },
     "DA_EpochPlus|CT_Epoch|Gold|3-2": {
       "name": "Epoch+",
-      "description_hash": "1cf0a03c45a29429a469a8e2f81e4922c165191dd1d2f7d2791eb3018f9adaed",
+      "description_hash": "20003c657be0c9da3a876250b10ed0532f985bfae61a1ce110e4abb1fc3bc0d7",
       "tags": [
         "economy",
         "growth"
@@ -1548,7 +1551,7 @@
     },
     "DA_18_FOURcing|CT_18_FOURcing|Gold|3-2": {
       "name": "FOURcing",
-      "description_hash": "648c26d32de2c4b42ccdc508cc22e64eed41c977f3c885398cb32ca7c08ae443",
+      "description_hash": "146910735eafcd3f68d74af263bebde54791e22634d3ce62a3a769b9157b35cc",
       "tags": [
         "combat",
         "strategy",
@@ -2142,7 +2145,7 @@
     },
     "DA_LevelUp|CT_LevelUp|Prismatic|2-1": {
       "name": "Level Up!",
-      "description_hash": "a23fac7b2bb1407e56164a62a4a1d9b6c664cbd3b9fd544707146b0a0716b5bb",
+      "description_hash": "39cb7124f5ab08645ff511d9cd44ec6c924d521475299757d2a2f31ca610a399",
       "tags": [
         "economy",
         "growth",
@@ -2177,7 +2180,7 @@
     },
     "DA_MadScience|CT_MadScience1|Prismatic|3-2,4-2": {
       "name": "Mad Science",
-      "description_hash": "c6e4b1ede9e5b02b642d06a1edb8b20b3bef96c01ba62d13fccf58a2d71d6e4c",
+      "description_hash": "dae1d5214827fa10ef6703208cf7e09062f88fc86cd8175911b977c83e76631c",
       "tags": [
         "combat"
       ],
@@ -2206,7 +2209,7 @@
     },
     "DA_MakeshiftArmorII|CT_MakeshiftArmor|Gold|3-2": {
       "name": "Makeshift Armor II",
-      "description_hash": "b9a920c13fbcc49e2876ac998b771c47b6ae967763fa50fc64ef74019a1367f0",
+      "description_hash": "d5181c6632bc7c16a0ac85f893aaded54d2cf51a972d28e3696c753e659cc3c7",
       "tags": [
         "combat",
         "strategy"
@@ -2390,7 +2393,7 @@
       ]
     },
     "DA_PandorasBox||Prismatic|3-2": {
-      "name": "Pandora's Box",
+      "name": "Supercombobulator",
       "description_hash": "18b161c4027f6070d6ea6d4bfba7f9ed0225af2079fc639a1e89148f5dbecb25",
       "tags": [
         "equipment",
@@ -2496,7 +2499,7 @@
     },
     "DA_19_PyramidScheme|CT_PyramidScheme|Prismatic|4-2": {
       "name": "Pyramid Scheme",
-      "description_hash": "13221ef6225d64a52ae95fff2318ed4df59022570c1ed13a1d08c0e1a0068895",
+      "description_hash": "cce59606ed1d824bfc5acbd4ccb0c120ba5888db625160890c6e725d9a863b1d",
       "tags": [
         "economy",
         "growth",
@@ -2515,7 +2518,7 @@
     },
     "DA_19_PyramidScheme_Level2|CT_PyramidScheme_Level2|Silver|": {
       "name": "Pyramid Scheme, Level 2",
-      "description_hash": "e4890f20a8deedd1a46a80da2cedff38e92944b1585ae5c8a858479cf84ec00c",
+      "description_hash": "ef355f31bacac174bcc15e523d6ccc4a67ad37764966c0f1b989d3adfa1c5d97",
       "tags": [
         "economy",
         "strategy"
@@ -2812,6 +2815,46 @@
         "Combat"
       ]
     },
+    "DA_SpreadingRoots|CT_SpreadingRoots|Gold|2-1": {
+      "name": "Spreading Roots",
+      "description_hash": "43f5e3cce79fbda94748af63369d9cd89f0b17580e88e8cdd55ea825ea39bb62",
+      "tags": [
+        "equipment",
+        "trait",
+        "growth"
+      ],
+      "details": {
+        "equipment": [
+          "emblem"
+        ],
+        "economy": []
+      },
+      "reference_tags": [
+        "Items",
+        "Traits"
+      ]
+    },
+    "DA_SpreadingRootsPlus|CT_SpreadingRoots|Gold|3-2": {
+      "name": "Spreading Roots+",
+      "description_hash": "b12b7379a8679b2a1dd3d0160bd54295dc88b7a16bfa59c503105d5f7578e422",
+      "tags": [
+        "equipment",
+        "trait",
+        "economy"
+      ],
+      "details": {
+        "equipment": [
+          "emblem"
+        ],
+        "economy": [
+          "gold"
+        ]
+      },
+      "reference_tags": [
+        "Items",
+        "Traits"
+      ]
+    },
     "DA_StandUnited|CT_StandUnited|Silver|3-2,4-2": {
       "name": "Stand United",
       "description_hash": "d032d5f713b4914ea1a70cf27b962784c2735d6d216da47db09cec14ebeb9848",
@@ -2926,7 +2969,7 @@
     },
     "DA_SubmitToThePit|CT_SubmitToThePit|Gold|3-2,4-2": {
       "name": "Submit to the Pit",
-      "description_hash": "92a9732d8ed81dce5cefc7e9e6b6f222d5e68be55262b86b7f570514970e15db",
+      "description_hash": "ba2142c5a626a3b10922cee370e096d448fa67f51f16dce0c1f5650c8ca772f1",
       "tags": [
         "combat",
         "strategy"
@@ -2958,7 +3001,7 @@
     },
     "DA_RanduinsOmenAugment|CT_RanduinsOmen|Gold|3-2,4-2": {
       "name": "Randuin's Omen",
-      "description_hash": "2820bb91f09399f37d010cd380c9a2b8cc2fc9ea9b0c16426b25a0196df54581",
+      "description_hash": "857dde12172f4876aea163aa7c8b12191bfab8bb9c2d85954fc41da41027c1b6",
       "tags": [
         "equipment",
         "combat"
@@ -3070,6 +3113,47 @@
         "Combat"
       ]
     },
+    "DA_TheTraitTree|CT_TheTraitTree|Prismatic|2-1": {
+      "name": "The Trait Tree",
+      "description_hash": "5e4476dff8711f6519f4afbaa4a8b116714d8da1015d4caaaefbeefc668cce01",
+      "tags": [
+        "equipment",
+        "trait",
+        "economy"
+      ],
+      "details": {
+        "equipment": [
+          "emblem"
+        ],
+        "economy": [
+          "gold"
+        ]
+      },
+      "reference_tags": [
+        "Items"
+      ]
+    },
+    "DA_TheTraitTreePlus|CT_TheTraitTree|Prismatic|3-2": {
+      "name": "The Trait Tree+",
+      "description_hash": "dbc4a97d1cba07af7b99e4903e52bcf03f05a0f923ed2b80fe12df7a0f4ffdf6",
+      "tags": [
+        "equipment",
+        "trait",
+        "economy"
+      ],
+      "details": {
+        "equipment": [
+          "emblem",
+          "utility"
+        ],
+        "economy": [
+          "gold"
+        ]
+      },
+      "reference_tags": [
+        "Items"
+      ]
+    },
     "DA_ThreeStepsAhead|CT_ThreeStepsAhead|Prismatic|4-2": {
       "name": "Three Steps Ahead",
       "description_hash": "f78b31e6e7e8be5bccaf01b5d8fc8759f34b3ed17bf90cf4015d4e9b1357a8d0",
@@ -3169,6 +3253,25 @@
       },
       "reference_tags": [
         "Econ"
+      ]
+    },
+    "DA_TraitLadder|CT_TraitLadder|Prismatic|2-1": {
+      "name": "Trait Ladder",
+      "description_hash": "12ea7a322c931912982eabb97fac7be713ccb694d1098598f5dcdb98f6682347",
+      "tags": [
+        "equipment",
+        "trait",
+        "growth",
+        "strategy"
+      ],
+      "details": {
+        "equipment": [
+          "emblem"
+        ],
+        "economy": []
+      },
+      "reference_tags": [
+        "Strategic"
       ]
     },
     "DA_TwinGuardians|CT_TwinGuardians|Silver|3-2,4-2": {
@@ -3576,7 +3679,7 @@
     },
     "DA_CognitiveOverload|CT_CognitiveOverload|Gold|3-2": {
       "name": "Cognitive Overload",
-      "description_hash": "1a28045f723306e30655282ee4ae344d5f7495b03aa09bed82408e86da099437",
+      "description_hash": "1c8eb1fb2ffdc006456dabca2c2f5eb61ed1c322f5902cf0381c8fcaa9fbab0b",
       "tags": [
         "economy",
         "units"
@@ -3669,7 +3772,7 @@
     },
     "DA_CryMeARiver|CT_CryMeARiver|Gold|2-1,3-2": {
       "name": "Cry Me A River",
-      "description_hash": "fc80854b1574dd306e7d10b4b76bb7461204767f273e4bfff56fb016442e7925",
+      "description_hash": "6504dcddd32aec12be4a87d9a8e1745b5f9717720dffec0b7e0aad4ba8922364",
       "tags": [
         "equipment",
         "combat"
@@ -3704,7 +3807,7 @@
     },
     "DA_CyberneticUplink_Gold|CT_CyberneticUplink|Gold|3-2,4-2": {
       "name": "Cybernetic Uplink",
-      "description_hash": "7610e365ceed0bdfb3ca499266a01df7d2167c322f70e8fd2284f392fef91f7f",
+      "description_hash": "f232e1c5df5c924ffefd128d0e076f4c9d7f1745bc1d965ef4e88ea2a0f00f15",
       "tags": [
         "equipment",
         "combat",
@@ -3760,7 +3863,7 @@
     },
     "DA_Dummify|CT_Dummify|Silver|3-2": {
       "name": "Dummify",
-      "description_hash": "0c3e700e54ef734dc84e4f114df9dabf88421e7e58fbebec6bb45d120fb2f02d",
+      "description_hash": "266b19d7774f236b4e01862c773491b34c382d42f87c4a2f49b86ed45f75a354",
       "tags": [
         "combat",
         "growth",
@@ -3853,7 +3956,7 @@
     },
     "DA_FlowingTears|CT_FlowingTears|Silver|2-1": {
       "name": "Flowing Tears",
-      "description_hash": "fdf5c6c25aba27a39a7c7c092d4cbb8b3081bdc6d9398971de4d1da4dcde7632",
+      "description_hash": "85d472a765b870f98832cb18bd06b854b769604452a2804259b159bd316f8d5d",
       "tags": [
         "equipment",
         "growth",
@@ -4506,7 +4609,7 @@
     },
     "DA_PromisedProtection|CT_PromisedProtection|Gold|2-1,3-2": {
       "name": "Promised Protection",
-      "description_hash": "c4729165e670666976feab06daf08d804740fc9066249f38d2b0b242dd2ef50b",
+      "description_hash": "2240af798055c3286c1ee507622bef3c2c15364cd4e8d58a864c17d726c2fd6a",
       "tags": [
         "equipment",
         "combat"
@@ -4820,46 +4923,6 @@
         "Items"
       ]
     },
-    "DA_SpreadingRoots|CT_SpreadingRoots|Gold|2-1": {
-      "name": "Spreading Roots",
-      "description_hash": "a4ad88e0cb2b36ca03625d52483919ee258c5b55e2b2f37149ead3d7993389d9",
-      "tags": [
-        "equipment",
-        "trait",
-        "growth"
-      ],
-      "details": {
-        "equipment": [
-          "emblem"
-        ],
-        "economy": []
-      },
-      "reference_tags": [
-        "Items",
-        "Traits"
-      ]
-    },
-    "DA_SpreadingRootsPlus|CT_SpreadingRoots|Gold|3-2": {
-      "name": "Spreading Roots+",
-      "description_hash": "b12b7379a8679b2a1dd3d0160bd54295dc88b7a16bfa59c503105d5f7578e422",
-      "tags": [
-        "equipment",
-        "trait",
-        "economy"
-      ],
-      "details": {
-        "equipment": [
-          "emblem"
-        ],
-        "economy": [
-          "gold"
-        ]
-      },
-      "reference_tags": [
-        "Items",
-        "Traits"
-      ]
-    },
     "DA_SweetTreats|CT_SweetTreats|Prismatic|3-2,4-2": {
       "name": "Sweet Treats",
       "description_hash": "86b49a60bb6f16d1b677a7d31e5831e1aadd5726c30e93adf86065a9631701cb",
@@ -4965,66 +5028,6 @@
       },
       "reference_tags": [
         "Combat"
-      ]
-    },
-    "DA_TheTraitTree|CT_TheTraitTree|Prismatic|2-1": {
-      "name": "The Trait Tree",
-      "description_hash": "5e4476dff8711f6519f4afbaa4a8b116714d8da1015d4caaaefbeefc668cce01",
-      "tags": [
-        "equipment",
-        "trait",
-        "economy"
-      ],
-      "details": {
-        "equipment": [
-          "emblem"
-        ],
-        "economy": [
-          "gold"
-        ]
-      },
-      "reference_tags": [
-        "Items"
-      ]
-    },
-    "DA_TheTraitTreePlus|CT_TheTraitTree|Prismatic|3-2": {
-      "name": "The Trait Tree+",
-      "description_hash": "dbc4a97d1cba07af7b99e4903e52bcf03f05a0f923ed2b80fe12df7a0f4ffdf6",
-      "tags": [
-        "equipment",
-        "trait",
-        "economy"
-      ],
-      "details": {
-        "equipment": [
-          "emblem",
-          "utility"
-        ],
-        "economy": [
-          "gold"
-        ]
-      },
-      "reference_tags": [
-        "Items"
-      ]
-    },
-    "DA_TraitLadder|CT_TraitLadder|Prismatic|2-1": {
-      "name": "Trait Ladder",
-      "description_hash": "12ea7a322c931912982eabb97fac7be713ccb694d1098598f5dcdb98f6682347",
-      "tags": [
-        "equipment",
-        "trait",
-        "growth",
-        "strategy"
-      ],
-      "details": {
-        "equipment": [
-          "emblem"
-        ],
-        "economy": []
-      },
-      "reference_tags": [
-        "Strategic"
       ]
     },
     "DA_URF|CT_URF|Gold|2-1,3-2,4-2": {
@@ -5173,6 +5176,20 @@
         "Combat"
       ]
     },
+    "DA_19_HundredPercentChanceOfSlay|CT_19_HundredPercentChanceOfSlay|Gold|3-2": {
+      "tags": [
+        "combat",
+        "units",
+        "strategy"
+      ],
+      "details": {
+        "equipment": [],
+        "economy": []
+      },
+      "reference_tags": [],
+      "name": "100% Chance of Slay",
+      "description_hash": "b1a9ca2ef9a970f8c3c1e5335bae2881c2221fc5753896b06b786699d4311a3f"
+    },
     "DA_Kennen19_HeroAugment||Silver|2-1": {
       "name": "He's Electric",
       "description_hash": "98012461486255597cba06e5db5b25bab4805ff83eeb1ea53ac6386c6f722cab",
@@ -5256,7 +5273,7 @@
     },
     "DA_19_ArcanistCirclet||Prismatic|3-2,4-2": {
       "name": "Arcanist Circlet",
-      "description_hash": "7cc21fa4a69749638f6c7555e02319178fa1d84d99e114ff9f5e1de85ef31240",
+      "description_hash": "48b0e48203fbdf348ca68279eca317b3aea1fad8c4eab3a77e8f6497ae967627",
       "tags": [
         "equipment",
         "trait",
@@ -5275,7 +5292,7 @@
     },
     "DA_19_ArcanistCrown||Prismatic|2-1": {
       "name": "Arcanist Crown",
-      "description_hash": "7b98d2404b7bcf3fecba09f9909d81976864097af7568f560fe6b6c89e185158",
+      "description_hash": "53272c178a50fccb00f755486bccdd1050ecd2184282833f72027e74a217de74",
       "tags": [
         "equipment",
         "trait",
@@ -5462,7 +5479,7 @@
     },
     "DA_19_HeartsteelCirclet||Prismatic|3-2,4-2": {
       "name": "Heartsteel Circlet",
-      "description_hash": "37a88f118d2530a406798ab8b5d073a8872d9917b23e7255523d774673011a21",
+      "description_hash": "a1cb6a73bce9e60c5a0c0d57e9ba543ab205aacf8cefda9b3ede15fb45bac1ad",
       "tags": [
         "equipment",
         "trait",
@@ -5481,7 +5498,7 @@
     },
     "DA_19_HeartsteelCrown||Prismatic|2-1": {
       "name": "Heartsteel Crown",
-      "description_hash": "18780e33ea56f6bfdc8f66a681dcce42823cc0bfde444408f12f226a3735b7a2",
+      "description_hash": "13c04562a14010fbc034032b7d6c40e98855558c690b7e43fc4973fed3625ae4",
       "tags": [
         "equipment",
         "trait",
@@ -5500,7 +5517,7 @@
     },
     "DA_19_HeartsteelPrismaticTour||Prismatic|2-1": {
       "name": "Heartsteel Prismatic Tour",
-      "description_hash": "48730408a3c6854002b4e1430741f587cfe3d4ef0bc82c748f6230c8b9a464c5",
+      "description_hash": "730158c895ebb321cd011233606202c86015aa39b0dc7abe3aa665362dc223b3",
       "tags": [
         "equipment",
         "trait",
@@ -5523,7 +5540,7 @@
     },
     "DA_19_HeartsteelPrismaticTourPlus||Prismatic|3-2,4-2": {
       "name": "Heartsteel Prismatic Tour+",
-      "description_hash": "5326cd0ae1729d47e75772120f60650cd7498bfa4b1b40987ae73db4a0169650",
+      "description_hash": "e03d119a949338e28ec877b3d7ae9ffffeb6550bebb19ff057a70d832211d742",
       "tags": [
         "equipment",
         "trait",
@@ -5546,7 +5563,7 @@
     },
     "DA_Augment19_Heartsteel_SmallSquad|CT_Augment19_Heartsteel_SmallSquad|Gold|2-1,3-2,4-2": {
       "name": "Small Squad",
-      "description_hash": "e15d91168639817632904fa70118ccfd8cb37685ee6221332b617a04aa1b97f3",
+      "description_hash": "b9b50b734588bbc73ef6ec7031999bb8a9de8d73d253e1e9f76bd2b22f0a6810",
       "tags": [
         "trait",
         "combat",
@@ -5584,7 +5601,7 @@
     },
     "DA_19_HitmakerCirclet||Prismatic|3-2,4-2": {
       "name": "Hitmaker Circlet",
-      "description_hash": "dca275230b10f11fec714862aadbdb89b020cd37ea108e23c1926c256ddd336b",
+      "description_hash": "ee9c31562d8ecb32c09b3654df53f16efc66d6264de33f6ae5ceeb82d2bc957c",
       "tags": [
         "equipment",
         "trait",
@@ -5603,7 +5620,7 @@
     },
     "DA_19_HitmakerCrown||Prismatic|2-1": {
       "name": "Hitmaker Crown",
-      "description_hash": "23ae2430e4b81e8ee111a854b9861bd4c7b5cd0103b27388bce5246f082b2f60",
+      "description_hash": "473e696d87b410c7b09141baa4ae1e8440401906c1d11d2dcf2db3a72dfd0ce8",
       "tags": [
         "equipment",
         "trait",
@@ -5641,7 +5658,7 @@
     },
     "DA_19_IllBeatsCrown||Prismatic|2-1": {
       "name": "Illbeats Crown",
-      "description_hash": "1bf7027239c1969f0ffb07e3353a3f2ee23cd198b5ee56a83a54c24b992283f8",
+      "description_hash": "3df1a44ea1dce54fab531c74d34a5706f5a9178545e40495150205be9d8b7d83",
       "tags": [
         "equipment",
         "trait",
@@ -5679,7 +5696,7 @@
     },
     "DA_19_IonicSparkCrown||Prismatic|2-1": {
       "name": "Ionic Spark Crown",
-      "description_hash": "8f9a47254ea453ff52bb724bbb22af0f83c0137dda5c4e3c44654bb31fe19121",
+      "description_hash": "cc480cab8075eba8f321bbd4755c1f420459e34b07d2d9bc6fb7d1e84e897792",
       "tags": [
         "equipment",
         "trait",
@@ -5716,7 +5733,7 @@
     },
     "DA_19_IonicSparkPrismaticTour||Prismatic|2-1": {
       "name": "Ionic Spark Prismatic Tour",
-      "description_hash": "dc03f811c4e0232842ef98a678d4f8c0d0b85694a08bd2c5a3c17b1849fa2d0a",
+      "description_hash": "301271694ce8549e2baf12f6a9ce62c54ac314670fe00e638b43a8598c208707",
       "tags": [
         "equipment",
         "trait",
@@ -5740,7 +5757,7 @@
     },
     "DA_19_IonicSparkPrismaticTourPlus||Prismatic|3-2,4-2": {
       "name": "Ionic Spark Prismatic Tour+",
-      "description_hash": "fc45dd06764da3941a2c5ccaac5624fe48059d8ce1cfe7ac0256b445e6844bce",
+      "description_hash": "f36e5520d9615b01a0c1ee32c4cdf66f95008aecbf5585265b5aa0b4ccf3e742",
       "tags": [
         "equipment",
         "trait",
@@ -5798,7 +5815,7 @@
     },
     "DA_19_JazzCirclet||Prismatic|3-2,4-2": {
       "name": "Jazz Circlet",
-      "description_hash": "542a3599a8290ed7b3044c54890114c8c6ca767ff2f432ab3505971e78bb5a41",
+      "description_hash": "126b0bace9c198bfd88b58723f6e8d76e7745bd43cc3938024d56e6f34b26625",
       "tags": [
         "equipment",
         "trait",
@@ -5817,7 +5834,7 @@
     },
     "DA_19_JazzCrown||Prismatic|2-1": {
       "name": "Jazz Crown",
-      "description_hash": "5166d2dbb3fdc9a2322371fa63b83d33546f51005deeb086a4c0c608c3b77fc2",
+      "description_hash": "e9706de2b955177398361a623115ad78ccbc1061a5f6e7d45299632bf9f89d0e",
       "tags": [
         "equipment",
         "trait",
@@ -5836,7 +5853,7 @@
     },
     "DA_Jazz19_DigOnThis|CT_Jazz19_DigOnThis|Gold|2-1,3-2": {
       "name": "Dig on This",
-      "description_hash": "d1a71fcf3aa60976a1400743ba88228bbb9f2878a5c561f450677de862192435",
+      "description_hash": "cbacf168e29177705a456ecab17d92e63adab77f8af1ad6a1717dcf3e0aa1a05",
       "tags": [
         "trait",
         "combat",
@@ -5872,7 +5889,7 @@
     },
     "DA_19_KDACrown||Prismatic|2-1": {
       "name": "K/DA Crown",
-      "description_hash": "d790bde7e92cd64330957b335a9d28dd52095a1e3f4740597505cb2105c2e636",
+      "description_hash": "a694f1f0912fad7768c834f0f02478b48403c65a4db8624115672e9ce984301d",
       "tags": [
         "equipment",
         "trait",
@@ -5891,7 +5908,7 @@
     },
     "DA_19_KDAPrismaticTour|CT_KDA19_PrismaticQuest|Prismatic|2-1": {
       "name": "K/DA Prismatic Tour",
-      "description_hash": "e3b465166171d8942111f87d714712c1040f8276b474e8a6f3710b3910ae0c8c",
+      "description_hash": "a794df4ccd0e01b8bba2c712bc051df1a66a417697cc2dafa548dcdebd315c49",
       "tags": [
         "trait",
         "economy",
@@ -5912,7 +5929,7 @@
     },
     "DA_19_KDAPrismaticTourPlus|CT_19_KDAPrismaticTourPlus|Prismatic|3-2": {
       "name": "K/DA Prismatic Tour+",
-      "description_hash": "152c6624cecc9b03259f9837a11ad94c0bade59573255fa4836fd20e78bfc985",
+      "description_hash": "663b9bedf4a1f51ff5381f04e952e7c231b5e8bcb37d72ac242489a1e3f4b559",
       "tags": [
         "trait",
         "economy",
@@ -5951,23 +5968,6 @@
         "Traits"
       ]
     },
-    "DA_KDA19_StarPower|CT_KDA19_StarPower|Gold|2-1": {
-      "name": "Star Power",
-      "description_hash": "82c4aeeb2186b480a15eb72c5ea064baebab676c0f4e62c0620ee0c127ef7120",
-      "tags": [
-        "trait",
-        "growth",
-        "strategy",
-        "units"
-      ],
-      "details": {
-        "equipment": [],
-        "economy": []
-      },
-      "reference_tags": [
-        "Traits"
-      ]
-    },
     "DA_Augment19_Manager_ManagementTrack|CT_Augment19_Manager_ManagementTrack|Prismatic|3-2": {
       "name": "Management Track",
       "description_hash": "eac8401e9352bf2084be716e9577bf80860246ef8246e753fc0f679594cdb72d",
@@ -5994,7 +5994,7 @@
     },
     "DA_Augment19_Manager_ManagementTrackPlus|CT_Augment19_Manager_ManagementTrackPlus|Prismatic|4-2": {
       "name": "Management Track+",
-      "description_hash": "719f3679e166b62b60f95f833df30c49f7f45aaeede5b0afa6c6deac735b2257",
+      "description_hash": "396578f00a3012154e2554650655a388a69d3be9f29431f3ffb18314340dd337",
       "tags": [
         "equipment",
         "trait",
@@ -6091,7 +6091,7 @@
     },
     "DA_19_OceanSongCirclet||Prismatic|3-2,4-2": {
       "name": "Beach Pop Circlet",
-      "description_hash": "615a6668f5760a6769faf50e36213c7d3a4dda5dded475b147b445a51588212b",
+      "description_hash": "84a1635b2366f326632ab658c49295bfb5996c0d02e1f1e4b51b3f54ac1dd0ad",
       "tags": [
         "equipment",
         "trait",
@@ -6110,7 +6110,7 @@
     },
     "DA_19_OceanSongCrown||Prismatic|2-1": {
       "name": "Beach Pop Crown",
-      "description_hash": "41c997e5af8598b8c28834143290380a9215845842298e9a777747cf23bb6b35",
+      "description_hash": "20197cd876901434eea76dfd75c2ae327abc52851455162207c125275a549a03",
       "tags": [
         "equipment",
         "trait",
@@ -6147,7 +6147,7 @@
     },
     "DA_19_PentakillCirclet||Prismatic|3-2,4-2": {
       "name": "Pentakill Circlet",
-      "description_hash": "06eda3767466098eb69a3a77673f4a2f2c69acc75a5bb6394dd77ff2e924e164",
+      "description_hash": "dcdd399de7cf463bd539fe981b159ab51ce8fc293b65e003c5abdf1fc5d0548f",
       "tags": [
         "equipment",
         "trait",
@@ -6185,7 +6185,7 @@
     },
     "DA_Pentakill19_GatheringStorm|CT_Pentakill19_GatheringStorm|Gold|2-1": {
       "name": "Gathering Storm",
-      "description_hash": "8f78cea51524da82707cc9e8ed576a03011e91dde780a79db1c93e42814a219c",
+      "description_hash": "bc4b91e7bfbf8788206ad469de714491e51a847713d489c3d9a4555227a0bbb4",
       "tags": [
         "trait",
         "combat",
@@ -6203,7 +6203,7 @@
     },
     "DA_19_PentakillPrismaticTour||Prismatic|2-1": {
       "name": "Pentakill Prismatic Tour",
-      "description_hash": "1aa21fde419970608b93ca0544af848ee5171081866cbd3164379f7f3ba044c0",
+      "description_hash": "988bf29424774ab78bd798dd5e3ee0d4549c15d06211f6484113a16a633dc4bb",
       "tags": [
         "equipment",
         "trait",
@@ -6227,7 +6227,7 @@
     },
     "DA_19_PentakillPrismaticTourPlus||Prismatic|3-2,4-2": {
       "name": "Pentakill Prismatic Tour+",
-      "description_hash": "72054338a05da7d53005859a9cfb5d7df5fdb822c0ab2a0cd0f242c68a9d2bcf",
+      "description_hash": "9a507bd14df2773613875b6351db93fb193dc59c648a62a1f3abda7dc02a856b",
       "tags": [
         "equipment",
         "trait",
@@ -6270,7 +6270,7 @@
     },
     "DA_19_RenegadeCrown||Prismatic|2-1": {
       "name": "Renegade Crown",
-      "description_hash": "65966dc9d982b9db93b4e261f9acc8ecae66e68a51d3e04c49da19b1cb7401bb",
+      "description_hash": "858acc1b2f2645cf571bf74c2868f57698a89628a3238a5205b26276ef480410",
       "tags": [
         "equipment",
         "trait",
@@ -6307,7 +6307,7 @@
     },
     "DA_19_SwiftstrikerCirclet||Prismatic|3-2,4-2": {
       "name": "Swiftstriker Circlet",
-      "description_hash": "f25d23ee4afeb7aa529add20171960cabf99d17b1f26101736ac3b97b47d2e71",
+      "description_hash": "41dace63beecb335e58838f884bf32512ad6577907c21409df8e1fec2a78df11",
       "tags": [
         "equipment",
         "trait",
@@ -6326,7 +6326,7 @@
     },
     "DA_19_SwiftstrikerCrown||Prismatic|2-1": {
       "name": "Swiftstriker Crown",
-      "description_hash": "0ec2ee273eed1390f2f90f2f94e66061b41984e9639c3533c8011803f04cf924",
+      "description_hash": "67f5955de1c7d8a6a4051694301c56bd29e67981bdfd9775293ac2810d1f6349",
       "tags": [
         "equipment",
         "trait",
@@ -6345,7 +6345,7 @@
     },
     "DA_Swiftstriker19_DeathByAThousandCuts|CT_Swiftstriker19_DeathByAThousandCuts|Gold|2-1": {
       "name": "Death by a Thousand Cuts",
-      "description_hash": "79a39c7f75db58ac86e4ad357cddac89ed5923a030e5ec23d14fe860cbabc3bf",
+      "description_hash": "f60bde2b0667a390ed4a8a9a0d249ce3c3b97ec3f0454ff8c85ef347712f70ec",
       "tags": [
         "equipment",
         "trait",
@@ -6368,7 +6368,7 @@
     },
     "DA_19_TrueDamageCirclet||Prismatic|3-2,4-2": {
       "name": "True Damage Circlet",
-      "description_hash": "ae8def98902cae47c844cf5b1aac21157c66255d65f128ba8af5901d40395e6c",
+      "description_hash": "8d0a031348a9e86956937400d4f0a5b2983e59d90f77089a14824944d106bca0",
       "tags": [
         "equipment",
         "trait",
@@ -6427,7 +6427,7 @@
     },
     "DA_19_TrueDamagePrismaticTour||Prismatic|4-2": {
       "name": "True Damage Prismatic Tour",
-      "description_hash": "9d60edb06ca83bb98c025d3474e5fcab80fb9bcecd002ea2979dbb6d61e66875",
+      "description_hash": "3ecf5991bb43b922fa66b27078921f59ae143bc796d2d9c9a05f799e8bed8cd1",
       "tags": [
         "equipment",
         "trait",
@@ -6468,7 +6468,7 @@
     },
     "DA_19_VirtuososCirclet||Prismatic|3-2,4-2": {
       "name": "Classical Circlet",
-      "description_hash": "e93405287013c1d59183ede08ab096c1158512c2614eccec9e1094a084d19bd8",
+      "description_hash": "f38bf8da22f5e0f7d26a3746f3fd524e795232a1f807656d59538bef19758f58",
       "tags": [
         "equipment",
         "trait",

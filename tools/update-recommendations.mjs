@@ -8,6 +8,13 @@ for(const u of data.units){
  const source=snapshot.units[key(u)],a=info.units[u.id];
  a.recommendation_source=source?'https://www.metatft.com/units/'+key(u)+'?set=TFTSet19':null;
  a.recommendation_status=source?.popular_items.length?'available':'no-data';
+ if(source?.retained_from_patch){
+  a.recommendation_patch=source.retained_from_patch;
+  a.recommendation_date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(source.updated);
+ }else{
+  delete a.recommendation_patch;
+  delete a.recommendation_date;
+ }
  a.recommended_items=displayRecommendations(u,source?.popular_items,allowed);
 }
 info.recommendations={source:snapshot.source,mode:snapshot.mode,patch:snapshot.patch,set:snapshot.set,snapshot_date:snapshot.snapshot_date,window:snapshot.window};

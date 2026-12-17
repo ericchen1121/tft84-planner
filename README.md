@@ -181,7 +181,7 @@ Collapse and restore now reuse one opaque, resizable native window, instead of t
 
 ## PBE data refresh — 2026-11-21
 
-Recommendations cover all 94 solver units using MetaTFT Ranked / 19.1 (Platinum+, last three days, exactly three equipped items and no artifacts). The five displayed alternatives come from the individual ranking of first-copy craftable items. A suitable startup item already in the top five can move up to the third slot. Exact unit identities, filters, ranks, and counts are recorded in `dist/item-recommendations.json`. Run `npm run refresh:recommendations` to fetch and rebuild.
+Recommendations cover all 94 solver units using MetaTFT Ranked / 19.2 (Platinum+, last three days, exactly three equipped items and no artifacts). The five displayed alternatives come from the individual ranking of first-copy craftable items. A suitable startup item already in the top five can move up to the third slot. Exact unit identities, filters, ranks, and counts are recorded in `dist/item-recommendations.json`. Run `npm run refresh:recommendations` to fetch and rebuild.
 
 The Taiwan PBE lookup adds eight champion translations and eighteen trait translations, and corrects Hyperpop to 超流行 and Gu Feng to 古風. Both Akali variants retain their suffixes. Still-untranslated source names retain their existing labels. Only display metadata changes; unit IDs, canonical trait keys, preset results, abilities and solver rules remain intact.
 
@@ -222,3 +222,7 @@ The Simulator tab adds a 4 × 7 hex board with 94 champions, 1–4 stars, positi
 Equipment can be clicked onto the selected champion or dragged onto any placed champion. The board enforces three item slots, three-slot Thief’s Gloves, unique equipment and redundant emblem restrictions. Matching components combine from the source recipe table; equipment transfers are atomic. Emblems update trait counts. Traits count distinct champion identities, with K/DA using the highest star level for each identity. Sona’s featured band and per-game Collab assignments are editable. Population includes Baron’s two slots. This is a lineup planner: augment rewards are placed manually and combat/quest completion is not simulated.
 
 Augment selection supports bilingual name/effect/category search plus effect-label and rarity filters. Selections persist independently in all three slots, and the same exact augment cannot be selected twice. Local storage preserves the board and selections; an in-memory 40-step undo history covers edits and clearing. Saved state is validated against the current roster and equipment catalog before restoring.
+
+## Set 19.2 data refresh
+
+The matched English and Traditional Chinese MetaTFT latest lookups report release `rls-19.2.0.6144448.Set19.Shipping.pbe`. The 19.2 patch notes confirm Kayle’s 4.5-second duration, Aurora’s four-hex leap limit, Adaptive Helm’s 35 resistances, and Star Power’s temporary removal. The solver roster, unlock flags, and scoring breakpoints match the existing planner data. MetaTFT’s Beach Pop effect has a placeholder tier, so the verified 3/5/7 breakpoints still apply. Item recommendations use the live Ranked 19.2 sample.

@@ -52,7 +52,7 @@ for(const sample of [selected,sona,collab,kda,recipe,transfer,full])assert.deepE
 const corrupt=JSON.parse(JSON.stringify(kda));corrupt.board[1].uid=corrupt.board[0].uid;assert.throws(()=>restoreSimulator(corrupt,context),/Invalid saved/);
 const wrong=JSON.parse(JSON.stringify(selected));wrong.augments[1]=wrong.augments[0];assert.throws(()=>restoreSimulator(wrong,context),/already selected/);
 const retired=structuredClone(equipped);
-retired.augments=[context.rules.retiredAugmentIds[0],augments[0].id,null];
+retired.augments=['DA_KDA19_StarPower|CT_KDA19_StarPower|Gold|2-1',augments[0].id,null];
 const restored=restoreSimulator(retired,context);
 assert.deepEqual(restored.board,equipped.board);
 assert.deepEqual(restored.augments,[null,augments[0].id,null]);
