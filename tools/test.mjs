@@ -125,7 +125,13 @@ assert(fs.existsSync(new URL('.nojekyll',root)),'Branch Pages must skip Jekyll p
 assert.equal((html.match(/id="app-data"/g)||[]).length,1);
 const capture=id=>html.match(new RegExp('<script id="'+id+'"[^>]*>([\\s\\S]*?)<\\/script>'))?.[1];
 const embedded=JSON.parse(capture('app-data'));assert.equal(embedded.units.length,94);assert.equal(embedded.traits.length,47);
-const embeddedArt=JSON.parse(capture('art-data'));assert.equal(Object.keys(embeddedArt.units).length,94);assert.equal(Object.values(embeddedArt.units).filter(a=>a.url).length,91);
+const embeddedArt=JSON.parse(capture('art-data'));
+assert.deepEqual(Object.keys(embeddedArt.units).sort(),data.units.map(u=>u.id).sort());
+const portraitBindings=JSON.parse(get('dist/localization-source.json')).units;
+for(const u of data.units){
+ const key=portraitBindings[u.id].apiName.toLowerCase();
+ assert.equal(embeddedArt.units[u.id].url,'https://cdn.metatft.com/file/metatft/champions/'+key+'.png',u.name);
+}
 function verifyPreset(cost){
  const c=solverDefaults(cost),size=c.population+1,suffix=cost===4?'':'-'+cost,id='preset-data'+suffix;
  const bytes=zlib.gunzipSync(Buffer.from(capture(id),'base64'));
@@ -201,7 +207,7 @@ setLanguage('en');populate();assert.equal(selectNodes.get('emblem-trait').value,
 const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);new vm.Script(scripts.at(-1));
 new vm.Script(capture('solver-source').replace(/^export /gm,'')+'\nself.onmessage=e=>{const {data,c}=e.data;const r=solve(data,c);self.postMessage(r)}');
 assert(!html.includes('/*__'));assert(!html.includes('localhost'));
-console.log(JSON.stringify({status:'PASS',reference_cases:cases,preset_rows:presetRows,low_cost_preset_rows:lowCostRows,histogram:hist,artwork_urls:91,translated_traits:Object.keys(TRAIT_ZH).length,locales:['zh-Hant','en'],checks:'Independent brute-force sets and scores; emblem bonuses; every preset record; DOM selectors; script syntax; exact supplied translations; bilingual lookup; localized CSV; canonical data and selections preserved across language switches'},null,2));
+console.log(JSON.stringify({status:'PASS',reference_cases:cases,preset_rows:presetRows,low_cost_preset_rows:lowCostRows,histogram:hist,artwork_urls:Object.keys(embeddedArt.units).length,translated_traits:Object.keys(TRAIT_ZH).length,locales:['zh-Hant','en'],checks:'Independent brute-force sets and scores; emblem bonuses; every preset record; DOM selectors; script syntax; exact supplied translations; bilingual lookup; localized CSV; canonical data and selections preserved across language switches'},null,2));
 
 // Info metadata and display-only localization must preserve the full solver roster.
 const info=JSON.parse(capture('info-data'));

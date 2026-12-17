@@ -2,577 +2,481 @@
   "source": "https://tactics.tools/info/set-update",
   "snapshot_date": "2026-11-18",
   "notes": [
-    "Exact image hrefs were extracted by following the source page image links; none of the used URLs is merely guessed.",
-    "91 champion portrait hrefs and 44 trait icon hrefs were exposed. Rakan, Smeech, Sona and Boy Band, Producer, Collab had no linked image URLs in the retrieved page.",
-    "The missing source assets have null URLs. Use a clearly styled initials/neutral-icon fallback, not another champion's art.",
-    "Several portrait fetches timed out or returned transient Internal Error; their exact URLs are still observed source hrefs.",
-    "SVG source links were observed, but the retrieval tool does not render SVG. Browser img elements can request these URLs normally.",
-    "Copyright and trademark ownership remains with Riot Games and the image publisher. Provide source attribution; this manifest does not grant a separate redistribution license."
+    "Champion portraits are mapped by the Set 19 MetaTFT unit API IDs. All portrait URLs returned image responses on the verification date.",
+    "Trait icon references come from the tactics.tools Set Update snapshot. Boy Band, Producer and Collab had no linked trait icons there.",
+    "The application displays initials or a neutral icon when an image is unavailable.",
+    "Champion artwork belongs to Riot Games."
   ],
   "units": {
     "u0": {
       "name": "Elise",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Elise.jpg?w=290",
-      "source_ref": "turn299440071view0",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Elise19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_elise19.png"
     },
     "u1": {
       "name": "Gnar",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Gnar.jpg?w=290",
-      "source_ref": "turn170613744view0",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Gnar19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_gnar19.png"
     },
     "u2": {
       "name": "Katarina",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Katarina.jpg?w=290",
-      "source_ref": "turn170613744view1",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Katarina19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_katarina19.png"
     },
     "u3": {
       "name": "Kayn",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Kayn.jpg?w=290",
-      "source_ref": "turn170613744view2",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Kayn19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_kayn19.png"
     },
     "u4": {
       "name": "Kennen",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Kennen.jpg?w=290",
-      "source_ref": "turn170613744view3",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Kennen19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_kennen19.png"
     },
     "u5": {
       "name": "Kobuko",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Kobuko.jpg?w=290",
-      "source_ref": "turn170613744view4",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Kobuko19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_kobuko19.png"
     },
     "u6": {
       "name": "Lillia",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Lillia.jpg?w=290",
-      "source_ref": "turn170613744view5",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Lillia19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_lillia19.png"
     },
     "u7": {
       "name": "Neeko",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Neeko.jpg?w=290",
-      "source_ref": "turn170613744view6",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Neeko19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_neeko19.png"
     },
     "u8": {
       "name": "Olaf",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Olaf.jpg?w=290",
-      "source_ref": "turn170613744view7",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Olaf19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_olaf19.png"
     },
     "u9": {
       "name": "Sett",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Sett.jpg?w=290",
-      "source_ref": "turn170613744view8",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Sett19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_sett19.png"
     },
     "u10": {
       "name": "Taric",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Taric.jpg?w=290",
-      "source_ref": "turn170613744view9",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Taric19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_taric19.png"
     },
     "u11": {
       "name": "Varus",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Varus.jpg?w=290",
-      "source_ref": "turn170613744view10",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Varus19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_varus19.png"
     },
     "u12": {
       "name": "Yunara",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Yunara.jpg?w=290",
-      "source_ref": "turn170613744view11",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Yunara19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_yunara19.png"
     },
     "u13": {
       "name": "Ziggs",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Ziggs.jpg?w=290",
-      "source_ref": "turn170613744view12",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Ziggs19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_ziggs19.png"
     },
     "u14": {
       "name": "Zoe",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Zoe.jpg?w=290",
-      "source_ref": "turn170613744view13",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Zoe19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_zoe19.png"
     },
     "u15": {
       "name": "Annie",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Annie.jpg?w=290",
-      "source_ref": "turn170613744view14",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Annie19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_annie19.png"
     },
     "u16": {
       "name": "Ashe",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Ashe.jpg?w=290",
-      "source_ref": "turn170613744view15",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Ashe19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_ashe19.png"
     },
     "u17": {
       "name": "Camille",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Camille.jpg?w=290",
-      "source_ref": "turn170613744view16",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Camille19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_camille19.png"
     },
     "u18": {
       "name": "Ezreal",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Ezreal.jpg?w=290",
-      "source_ref": "turn170613744view17",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Ezreal19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_ezreal19.png"
     },
     "u19": {
       "name": "Gragas",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Gragas.jpg?w=290",
-      "source_ref": "turn170613744view18",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Gragas19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_gragas19.png"
     },
     "u20": {
       "name": "Illaoi",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Illaoi.jpg?w=290",
-      "source_ref": "turn170613744view19",
-      "status": "source_link_observed_fetch_error"
+      "apiName": "DA_Illaoi19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_illaoi19.png"
     },
     "u21": {
       "name": "Jax",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Jax.jpg?w=290",
-      "source_ref": "turn481600623view0",
-      "status": "source_link_observed_fetch_error"
+      "apiName": "DA_Jax19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_jax19.png"
     },
     "u22": {
       "name": "Karthus",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Karthus.jpg?w=290",
-      "source_ref": "turn481600623view1",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Karthus19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_karthus19.png"
     },
     "u23": {
       "name": "Lucian",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Lucian.jpg?w=290",
-      "source_ref": "turn481600623view2",
-      "status": "source_link_observed_fetch_error"
+      "apiName": "DA_Lucian19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_lucian19.png"
     },
     "u24": {
       "name": "Lulu",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Lulu.jpg?w=290",
-      "source_ref": "turn481600623view3",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Lulu19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_lulu19.png"
     },
     "u25": {
       "name": "Lux",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Lux.jpg?w=290",
-      "source_ref": "turn481600623view4",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Lux19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_lux19.png"
     },
     "u26": {
       "name": "Nasus",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Nasus.jpg?w=290",
-      "source_ref": "turn481600623view5",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Nasus19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_nasus19.png"
     },
     "u27": {
       "name": "Qiyana",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Qiyana.jpg?w=290",
-      "source_ref": "turn481600623view6",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Qiyana19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_qiyana19.png"
     },
     "u28": {
       "name": "Renata Glasc",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_RenataGlasc.jpg?w=290",
-      "source_ref": "turn299440071view3",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_RenataGlasc19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_renataglasc19.png"
     },
     "u29": {
       "name": "Renekton",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Renekton.jpg?w=290",
-      "source_ref": "turn481600623view7",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Renekton19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_renekton19.png"
     },
     "u30": {
       "name": "Samira",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Samira.jpg?w=290",
-      "source_ref": "turn481600623view8",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Samira19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_samira19.png"
     },
     "u31": {
       "name": "Seraphine",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Seraphine.jpg?w=290",
-      "source_ref": "turn481600623view9",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Seraphine19_Indie",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_seraphine19_indie.png"
     },
     "u32": {
       "name": "Tristana",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Tristana.jpg?w=290",
-      "source_ref": "turn481600623view10",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Tristana19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_tristana19.png"
     },
     "u33": {
       "name": "Amumu",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Amumu.jpg?w=290",
-      "source_ref": "turn481600623view11",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Amumu19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_amumu19.png"
     },
     "u34": {
       "name": "Bard",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Bard.jpg?w=290",
-      "source_ref": "turn481600623view12",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Bard19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_bard19.png"
     },
     "u35": {
       "name": "Braum",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Braum.jpg?w=290",
-      "source_ref": "turn481600623view13",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Braum19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_braum19.png"
     },
     "u36": {
       "name": "Briar",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Briar.jpg?w=290",
-      "source_ref": "turn481600623view14",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Briar19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_briar19.png"
     },
     "u37": {
       "name": "Draven",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Draven.jpg?w=290",
-      "source_ref": "turn481600623view15",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Draven19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_draven19.png"
     },
     "u38": {
       "name": "Ekko",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Ekko.jpg?w=290",
-      "source_ref": "turn481600623view16",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Ekko19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_ekko19.png"
     },
     "u39": {
       "name": "Evelynn",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Evelynn.jpg?w=290",
-      "source_ref": "turn481600623view17",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Evelynn19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_evelynn19.png"
     },
     "u40": {
       "name": "Galio",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Galio.jpg?w=290",
-      "source_ref": "turn481600623view18",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Galio19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_galio19.png"
     },
     "u41": {
       "name": "K'Sante",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_KSante.jpg?w=290",
-      "source_ref": "turn299440071view4",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_KSante19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_ksante19.png"
     },
     "u42": {
       "name": "Kai'Sa",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_KaiSa.jpg?w=290",
-      "source_ref": "turn299440071view5",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Kaisa19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_kaisa19.png"
     },
     "u43": {
       "name": "Malzahar",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Malzahar.jpg?w=290",
-      "source_ref": "turn481600623view19",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Malzahar19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_malzahar19.png"
     },
     "u44": {
       "name": "Senna",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Senna.jpg?w=290",
-      "source_ref": "turn941780144view0",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Senna19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_senna19.png"
     },
     "u45": {
       "name": "Swain",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Swain.jpg?w=290",
-      "source_ref": "turn941780144view1",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Swain19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_swain19.png"
     },
     "u46": {
       "name": "Syndra",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Syndra.jpg?w=290",
-      "source_ref": "turn941780144view2",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Syndra19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_syndra19.png"
     },
     "u47": {
       "name": "Tibbers",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Tibbers.jpg?w=290",
-      "source_ref": "turn941780144view3",
-      "status": "source_link_observed_fetch_error"
+      "apiName": "DA_Tibbers19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_tibbers19.png"
     },
     "u48": {
       "name": "Viego",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Viego.jpg?w=290",
-      "source_ref": "turn941780144view4",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Viego19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_viego19.png"
     },
     "u49": {
       "name": "Ahri",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Ahri.jpg?w=290",
-      "source_ref": "turn941780144view5",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_19_Ahri",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_19_ahri.png"
     },
     "u50": {
       "name": "Alistar",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Alistar.jpg?w=290",
-      "source_ref": "turn941780144view6",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Alistar19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_alistar19.png"
     },
     "u51": {
       "name": "Alune",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Alune.jpg?w=290",
-      "source_ref": "turn941780144view7",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Alune19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_alune19.png"
     },
     "u52": {
       "name": "Aurora",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Aurora.jpg?w=290",
-      "source_ref": "turn941780144view8",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Aurora19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_aurora19.png"
     },
     "u53": {
       "name": "Garen",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Garen.jpg?w=290",
-      "source_ref": "turn941780144view9",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Garen19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_garen19.png"
     },
     "u54": {
       "name": "Graves",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Graves.jpg?w=290",
-      "source_ref": "turn941780144view10",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Graves19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_graves19.png"
     },
     "u55": {
       "name": "Jhin",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Jhin.jpg?w=290",
-      "source_ref": "turn941780144view11",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Jhin19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_jhin19.png"
     },
     "u56": {
       "name": "Jinx",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Jinx.jpg?w=290",
-      "source_ref": "turn941780144view12",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Jinx19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_jinx19.png"
     },
     "u57": {
       "name": "Kayle",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Kayle.jpg?w=290",
-      "source_ref": "turn941780144view13",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Kayle19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_kayle19.png"
     },
     "u58": {
       "name": "Leona",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Leona.jpg?w=290",
-      "source_ref": "turn941780144view14",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Leona19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_leona19.png"
     },
     "u59": {
       "name": "Locke",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Locke.jpg?w=290",
-      "source_ref": "turn941780144view15",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Locke19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_locke19.png"
     },
     "u60": {
       "name": "Mel",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Mel.jpg?w=290",
-      "source_ref": "turn941780144view16",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Mel19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_mel19.png"
     },
     "u61": {
       "name": "Shyvana",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Shyvana.jpg?w=290",
-      "source_ref": "turn941780144view17",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Shyvana19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_shyvana19.png"
     },
     "u62": {
       "name": "Thresh",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Thresh.jpg?w=290",
-      "source_ref": "turn941780144view18",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Thresh19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_thresh19.png"
     },
     "u63": {
       "name": "Vayne",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Vayne.jpg?w=290",
-      "source_ref": "turn941780144view19",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Vayne19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_vayne19.png"
     },
     "u64": {
       "name": "Wukong",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Wukong.jpg?w=290",
-      "source_ref": "turn456035764view0",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Wukong19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_wukong19.png"
     },
     "u65": {
       "name": "Xayah",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Xayah.jpg?w=290",
-      "source_ref": "turn456035764view1",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Xayah19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_xayah19.png"
     },
     "u66": {
       "name": "Yasuo",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Yasuo.jpg?w=290",
-      "source_ref": "turn456035764view2",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Yasuo19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_yasuo19.png"
     },
     "u67": {
       "name": "Yone",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Yone.jpg?w=290",
-      "source_ref": "turn456035764view3",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Yone19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_yone19.png"
     },
     "u68": {
       "name": "Yorick",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Yorick.jpg?w=290",
-      "source_ref": "turn456035764view4",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Yorick19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_yorick19.png"
     },
     "u69": {
       "name": "Yuumi",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Yuumi.jpg?w=290",
-      "source_ref": "turn456035764view5",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Yuumi19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_yuumi19.png"
     },
     "u70": {
       "name": "Zac",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Zac.jpg?w=290",
-      "source_ref": "turn456035764view6",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Zac19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_zac19.png"
     },
     "u71": {
       "name": "Akali (K|DA)",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Akali_Kda.jpg?w=290",
-      "source_ref": "turn299440071view1",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_AkaliKDA19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_akalikda19.png"
     },
     "u72": {
       "name": "Akali (True Damage)",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Akali_TrueDamage.jpg?w=290",
-      "source_ref": "turn299440071view2",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Akali_TrueDamage19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_akali_truedamage19.png"
     },
     "u73": {
       "name": "Aphelios",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Aphelios.jpg?w=290",
-      "source_ref": "turn456035764view7",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Aphelios19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_aphelios19.png"
     },
     "u74": {
       "name": "Dr. Mundo",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_DrMundo.jpg?w=290",
-      "source_ref": "turn299440071view6",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_DrMundo19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_drmundo19.png"
     },
     "u75": {
       "name": "Gwen",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Gwen.jpg?w=290",
-      "source_ref": "turn456035764view8",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Gwen19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_gwen19.png"
     },
     "u76": {
       "name": "Janna",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Janna.jpg?w=290",
-      "source_ref": "turn456035764view9",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Janna19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_janna19.png"
     },
     "u77": {
       "name": "Lee Sin",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_LeeSin.jpg?w=290",
-      "source_ref": "turn299440071view7",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_LeeSin19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_leesin19.png"
     },
     "u78": {
       "name": "Miss Fortune",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_MissFortune.jpg?w=290",
-      "source_ref": "turn299440071view8",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_MissFortune19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_missfortune19.png"
     },
     "u79": {
       "name": "Mordekaiser",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Mordekaiser.jpg?w=290",
-      "source_ref": "turn456035764view10",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Mordekaiser19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_mordekaiser19.png"
     },
     "u80": {
       "name": "Nidalee",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Nidalee.jpg?w=290",
-      "source_ref": "turn456035764view11",
-      "status": "source_link_observed_fetch_error"
+      "apiName": "DA_Nidalee19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_nidalee19.png"
     },
     "u81": {
       "name": "Nunu & Willump",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Nunu.jpg?w=290",
-      "source_ref": "turn299440071view9",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Nunu19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_nunu19.png"
     },
     "u82": {
       "name": "Pyke",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Pyke.jpg?w=290",
-      "source_ref": "turn456035764view12",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Pyke19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_pyke19.png"
     },
     "u83": {
       "name": "Rell",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Rell.jpg?w=290",
-      "source_ref": "turn456035764view13",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Rell19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_rell19.png"
     },
     "u84": {
       "name": "Taliyah",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Taliyah.jpg?w=290",
-      "source_ref": "turn456035764view14",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Taliyah19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_taliyah19.png"
     },
     "u85": {
       "name": "Teemo",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Teemo.jpg?w=290",
-      "source_ref": "turn456035764view15",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Teemo19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_teemo19.png"
     },
     "u86": {
       "name": "Twisted Fate",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_TwistedFate.jpg?w=290",
-      "source_ref": "turn299440071view10",
-      "status": "source_link_observed_fetch_error"
+      "apiName": "DA_TwistedFate19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_twistedfate19.png"
     },
     "u87": {
       "name": "Vi",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Vi.jpg?w=290",
-      "source_ref": "turn456035764view16",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Vi19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_vi19.png"
     },
     "u88": {
       "name": "Vladimir",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Vladimir.jpg?w=290",
-      "source_ref": "turn456035764view17",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Vladimir19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_vladimir19.png"
     },
     "u89": {
       "name": "Zeri",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_Zeri.jpg?w=290",
-      "source_ref": "turn456035764view18",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_Zeri19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_zeri19.png"
     },
     "u90": {
       "name": "Baron Nashor",
-      "url": "https://ap.tft.tools/img/s99/face_full_ultrawide/DA_19_BaronNashor.jpg?w=290",
-      "source_ref": "turn299440071view11",
-      "status": "source_link_and_image_verified"
+      "apiName": "DA_BaronNashor19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_baronnashor19.png"
     },
     "u91": {
       "name": "Rakan",
-      "url": null,
-      "status": "no_image_href_in_source",
-      "source_ref": "turn355993385view0"
+      "apiName": "DA_Rakan19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_rakan19.png"
     },
     "u92": {
       "name": "Smeech",
-      "url": null,
-      "status": "no_image_href_in_source",
-      "source_ref": "turn355993385view0"
+      "apiName": "DA_Smeech19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_smeech19.png"
     },
     "u93": {
       "name": "Sona",
-      "url": null,
-      "status": "no_image_href_in_source",
-      "source_ref": "turn355993385view0"
+      "apiName": "DA_Sona19",
+      "url": "https://cdn.metatft.com/file/metatft/champions/da_sona19.png"
     }
   },
   "traits": {
@@ -811,5 +715,7 @@
       "status": "no_image_href_in_source",
       "source_ref": "turn355993385view0"
     }
-  }
+  },
+  "champion_source": "https://www.metatft.com/units?set=TFTSet19",
+  "champion_verified_date": "2026-12-17"
 }
